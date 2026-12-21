@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Doctor Buff — Somerton Park (unofficial preview concept)</title>
+<meta name="description" content="Unofficial preview concept for Doctor Buff, Unit 3/55 Oaklands Rd, Somerton Park SA: GYEON-certified ceramic coating, paint correction, cut and polish and premium detailing.">
+<meta name="theme-color" content="#E8EDEB">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style id="alp-preview-note">
+.alp-note{font:inherit;font-size:12.5px;line-height:1.45;color:inherit;opacity:.82;margin:0;padding:2px 0 2px 10px;border-left:2px solid currentColor;max-width:62ch}
+</style>
+<style>
+:root{
+  --gown:#E8EDEB;   /* consulting-room wall, cool clinical white */
+  --sheet:#F7F9F8;  /* chart paper */
+  --ink:#101413;    /* bonnet black */
+  --mute:#59625F;
+  --buff:#E0141E;   /* the red of their "BUFF" wordmark */
+  --rule:#C9D2CE;
+  --pad:clamp(18px,5vw,64px);
+  --air:clamp(72px,9vw,128px);   /* one breathing scale */
+  --air-l:clamp(96px,13vw,184px); /* dark + red sections breathe more */
+  --air-s:clamp(28px,3.4vw,48px); /* text-to-image / block spacing */
+  --curve:28px;                   /* every new background opens with this gesture */
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gown);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wide{font-variation-settings:"wdth" 125}
+.narrow{font-variation-settings:"wdth" 70}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px var(--pad);pointer-events:none}
+.top>*{pointer-events:auto}
+.top .mark{display:block;text-decoration:none;border-radius:10px}
+.top .mark img{height:46px;width:auto;border-radius:10px}
+.call{background:var(--buff);color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;font-variation-settings:"wdth" 80;white-space:nowrap}
+.call:active{transform:scale(.97)}
+.call{transition:background-color .25s,color .25s;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.top.on-red .call{background:#fff;color:var(--buff)}
+
+/* hero */
+.hero{min-height:clamp(560px,100svh,900px);padding:84px var(--pad) var(--air);display:grid;gap:28px;align-content:center}
+.hero .alp-note{margin-top:-8px}
+.hero h1{margin:0;font-weight:850;font-size:clamp(46px,11.4vw,164px);line-height:.86;letter-spacing:-.02em;font-variation-settings:"wdth" 125}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:block}
+.hero h1 .cond{font-variation-settings:"wdth" 62;font-weight:200;letter-spacing:.01em;color:var(--mute)}
+@media(min-width:900px){.hero h1 .cond{padding-left:1.9em}}
+.hero-foot{display:grid;gap:24px;align-items:end}
+.hero-photo{position:relative;background:var(--ink);border-radius:6px;overflow:hidden}
+.hero-photo .sweep{position:absolute;inset:0;z-index:1;pointer-events:none;animation:sweep 9s linear infinite}
+.hero-photo .sweep::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:var(--buff);box-shadow:0 0 18px 2px rgba(224,20,30,.55)}
+/* E3: a polishing pass, not a scanner — glide across once, lift off, rest, return unseen */
+@keyframes sweep{0%{transform:translateX(-3%);opacity:0;animation-timing-function:cubic-bezier(.55,.05,.25,1)}7%{opacity:1}44%{transform:translateX(102%);opacity:1}50%{transform:translateX(102%);opacity:0}51%,100%{transform:translateX(-3%);opacity:0}}
+/* E2: one quiet clinical-studio grade for every real photo */
+.ph{filter:contrast(1.05) saturate(.93) brightness(1.015)}
+.hero-photo figcaption{z-index:2}
+.hero-photo figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:13px;background:rgba(16,20,19,.7);padding:4px 10px;border-radius:99px}
+.lede{font-size:clamp(18px,2vw,22px);max-width:34ch;margin:0}
+.lede b{font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:11px 20px;text-decoration:none;font-weight:700;font-variation-settings:"wdth" 85}
+.btn.solid{background:var(--ink);color:var(--gown)}
+.tlink{align-self:center;font-weight:700;text-underline-offset:4px;padding:8px 4px}
+.rating{font-size:15px;color:var(--mute);margin-top:14px}
+.rating strong{color:var(--ink)}
+@media(min-width:900px){
+  .hero{padding-top:76px;align-content:start}
+  .hero-foot{grid-template-columns:1fr 1.25fr;align-items:start}
+  .hero-foot>*{min-width:0}
+  .hero-photo img{max-height:62vh;width:100%;object-fit:cover}
+}
+
+/* chart: symptoms -> treatments */
+.chart{background:var(--sheet);padding:var(--air) var(--pad) calc(var(--air)*.5);border-radius:var(--curve) var(--curve) 0 0}
+.chart h2,.cases h2,.ward h2,.wing h2,.book h2{font-weight:800;font-size:clamp(40px,8vw,124px);line-height:.88;margin:0 0 var(--air-s);letter-spacing:-.02em;font-variation-settings:"wdth" 118}
+.wing h2{font-size:clamp(40px,6.4vw,96px)}
+h2 .c{display:block;font-weight:250;font-variation-settings:"wdth" 64;letter-spacing:0}
+@media(min-width:900px){
+  #chart-h .c{padding-left:2.2em}
+  #cases-h{text-align:right}
+  #ward-h{text-align:center}
+  #book-h .c{padding-left:1.6em}
+}
+.chart .intro{max-width:46ch;color:var(--mute);margin:0 0 var(--air-s)}
+.rx{list-style:none;margin:0;padding:0}
+.rx li{position:relative;display:grid;gap:4px 32px;padding:22px 0 26px}
+.rx li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--buff);transform-origin:0 50%;transform:scaleX(var(--s,0))}
+/* E3 second accent: a completed prescription line breathes, very slowly */
+.rx li.done::after{animation:breathe 5.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.45}}
+.rx li::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rule)}
+.rx .sym{font-size:clamp(22px,3vw,34px);font-weight:300;font-variation-settings:"wdth" 70;color:var(--mute)}
+.rx .tx{font-size:clamp(24px,3.4vw,40px);font-weight:800;font-variation-settings:"wdth" 118;line-height:1}
+.rx .tx small{display:block;font-size:16px;font-weight:400;font-variation-settings:"wdth" 100;color:var(--mute);margin-top:8px;max-width:52ch;line-height:1.5}
+@media(min-width:900px){.rx li{grid-template-columns:1fr 1.6fr;align-items:baseline}}
+
+/* cases — signature: scroll performs the treatment */
+.cases{background:var(--sheet);padding:calc(var(--air)*.5) var(--pad) calc(var(--air) + var(--curve))}
+.cases .hint{margin:0 0 0 auto;max-width:40ch;text-align:right}
+.case{display:grid;gap:var(--air-s);margin:var(--air) 0 0;align-items:center}
+.case .plate{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--ink);touch-action:pan-y}
+.case .plate img{position:absolute;inset:0;width:100%;height:100%}
+.case .after{clip-path:inset(0 0 0 var(--w,100%))}
+.case .pass{position:absolute;inset:0;transform:translateX(var(--w,100%));pointer-events:none}.case .pass::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:var(--buff);box-shadow:0 0 18px 2px rgba(224,20,30,.55)}.case .plate{isolation:isolate}
+.case .tag{position:absolute;top:10px;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600;background:rgba(16,20,19,.72);color:#fff}
+.case .tag.b{left:10px}.case .tag.a{right:10px;background:var(--buff)}
+.note{max-width:40ch;padding:0 clamp(0px,1.5vw,20px)}
+.note h3{margin:0 0 6px;font-size:clamp(24px,3vw,34px);line-height:1.05;font-weight:750;font-variation-settings:"wdth" 108}
+.note p{margin:0;color:var(--mute)}
+.note .no{font-weight:300;font-variation-settings:"wdth" 62;font-size:clamp(32px,4vw,52px);line-height:.9;color:var(--buff);display:block;margin-bottom:6px}
+@media(min-width:900px){
+  .case{grid-template-columns:1.5fr 1fr;gap:56px}
+  .case:nth-of-type(even){grid-template-columns:1fr 1.5fr}
+  .case:nth-of-type(even) .plate{order:2}
+}
+.hint{font-size:14px;color:var(--mute);margin-top:8px}
+
+/* ward round — horizontal */
+.ward{background:var(--ink);color:var(--gown);overflow:hidden;position:relative;margin-top:calc(var(--curve)*-1);border-radius:var(--curve)}
+.ward .head{padding:var(--air-l) var(--pad) var(--air-s)}
+.ward .head p{color:#A9B4B0;max-width:44ch;margin:0}
+@media(min-width:900px){.ward .head p{margin:0 auto;text-align:center}}
+.track{display:flex;gap:18px;padding:0 var(--pad);width:max-content;align-items:flex-end}
+.track figure{margin:0;flex:none}
+.track img{height:min(58vh,520px);width:auto;border-radius:4px}
+.track figcaption{font-size:14px;color:#A9B4B0;margin-top:8px}
+.ward{padding-bottom:var(--air-l)}
+.rail{overflow:hidden}
+@media(max-width:899px){.track img{height:42vh}}
+
+/* new wing */
+.wing{padding:var(--air) var(--pad) var(--air-l);display:grid;gap:var(--air-s) clamp(32px,5vw,80px)}
+.wing>*{min-width:0}
+/* the two numeric moments share one poster treatment: condensed-light at poster scale */
+.wing .key,.book .num{font-weight:300;font-variation-settings:"wdth" 62;line-height:.8;letter-spacing:-.02em;white-space:nowrap}
+.wing .key{grid-column:1/-1;font-size:clamp(88px,23.5vw,380px);color:var(--buff);margin:0 0 var(--air-s)}
+.wing p{max-width:46ch;margin:0 0 14px}
+.creds{display:grid;gap:0;margin-top:10px}
+.creds div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--rule);font-size:18px}
+.creds div span:last-child{font-weight:700;text-align:right}
+@media(min-width:900px){.wing{grid-template-columns:1fr 1fr;align-items:end}.wing .key{text-align:right}}
+
+/* book */
+.book{background:var(--buff);color:#fff;padding:var(--air-l) var(--pad) var(--air-s);border-radius:var(--curve) var(--curve) 0 0}
+.book .num{display:block;font-size:clamp(52px,15vw,236px);text-decoration:none;margin:var(--air-s) 0}
+.book .btn{border-color:#fff;color:#fff}
+.book .btn.solid{background:#fff;color:var(--buff)}
+.book-grid{display:grid;gap:var(--air-s);margin-top:var(--air)}
+.hours{width:100%;border-collapse:collapse;font-size:17px}
+.hours td{padding:9px 0;border-top:1px solid rgba(255,255,255,.35)}
+.hours td+td{text-align:right;font-weight:700}
+.hours tr.off td{opacity:.62;font-weight:400}
+.book h4{margin:0 0 10px;font-size:15px;font-weight:600;opacity:.85}
+.book address{font-style:normal;font-size:20px;line-height:1.35}
+.foot{margin-top:var(--air);display:grid;gap:14px;font-size:14px}
+.foot img{height:40px;width:auto}
+@media(min-width:900px){.book-grid{grid-template-columns:1.2fr 1fr;column-gap:64px}.book-grid>div:first-child{grid-row:span 2}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Doctor Buff, back to top"><img src="assets/logo.png" alt="Doctor Buff" width="900" height="450"></a>
+  <a class="call" href="tel:0410169227">Call 0410 169 227</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <h1 aria-label="The doctor will see your car now.">
+    <span class="ln"><span>The doctor</span></span>
+    <span class="ln"><span class="cond">will see</span></span>
+    <span class="ln"><span>your car now.</span></span>
+  </h1>
+  <div class="hero-foot">
+    <div>
+      <p class="lede"><b>Paint correction, GYEON ceramic coating and premium detailing</b> — by appointment in Somerton Park.</p>
+      <div class="acts">
+        <a class="btn solid" href="tel:0410169227">Book a consult</a>
+        <a class="tlink" href="#cases">See the case notes</a>
+      </div>
+      <p class="rating"><strong>4.9 on Google</strong>, from 260-odd reviews.</p>
+    </div>
+    <figure class="hero-photo" style="margin:0">
+      <i class="sweep" aria-hidden="true"></i>
+      <img class="ph" src="assets/amg-studio.jpg" alt="A grey Mercedes-AMG under the lights inside the Doctor Buff studio" width="1130" height="958" fetchpriority="high">
+      <figcaption>In the studio, Somerton Park</figcaption>
+    </figure>
+  </div>
+  <p class="alp-note">Unofficial preview concept — made by Amity Luna Studio to show Doctor Buff what's possible. Not the business's official website.</p>
+</section>
+
+<section class="chart" aria-labelledby="chart-h">
+  <h2 id="chart-h">Symptoms,<span class="c">and what we prescribe</span></h2>
+  <p class="intro">Every car comes in with something. A tailored, no-obligation quote tells you what yours needs — not a package it doesn't.</p>
+  <ul class="rx">
+    <li><span class="sym">Swirls, light scratches, oxidation</span><span class="tx">Paint correction<small>Machine polishing that takes defects out of the clear coat and brings the paint back to a smooth, mirror-like finish. Our speciality.</small></span></li>
+    <li><span class="sym">Paint that won't stay clean</span><span class="tx">GYEON ceramic coating<small>Applied by GYEON-certified detailers. A hard, hydrophobic layer that adds gloss and shrugs off UV, dirt and chemicals, so water and grime slide straight off.</small></span></li>
+    <li><span class="sym">Tired cabin, dull outside</span><span class="tx">Premium detailing<small>A deep clean and restoration, inside and out, with specialised tools — back to near showroom condition.</small></span></li>
+    <li><span class="sym">Faded, flat, lifeless gloss</span><span class="tx">Cut &amp; polish<small>The quicker route back to shine when the paint needs reviving rather than a full correction.</small></span></li>
+  </ul>
+</section>
+
+<section class="cases" id="cases" aria-labelledby="cases-h">
+  <h2 id="cases-h">Case<br>notes</h2>
+  <p class="hint">Scroll, and each treatment happens in front of you. Tap a photo to flick between before and after.</p>
+
+  <article class="case">
+    <div class="plate" tabindex="0" role="button" aria-label="Headlight, before and after. Tap to toggle.">
+      <img class="ph" src="assets/pairA-2.jpg" alt="Before: hazed headlight on a black ute" width="1400" height="1050" loading="lazy">
+      <img class="ph after" src="assets/pairA-1.jpg" alt="After: the same headlight restored clear" width="1400" height="1050" loading="lazy">
+      <i class="pass" aria-hidden="true"></i><span class="tag b">Presenting</span><span class="tag a">Discharged</span>
+    </div>
+    <div class="note"><span class="no">Hazed lens</span><h3>Clouded vision</h3><p>Headlight lens hazed by sun and age. Light output down, whole front end looking older than it is.</p></div>
+  </article>
+
+  <article class="case">
+    <div class="plate" tabindex="0" role="button" aria-label="Projector headlight, before and after. Tap to toggle.">
+      <img class="ph" src="assets/pairB-2.jpg" alt="Before: yellowed projector headlight" width="1400" height="1050" loading="lazy">
+      <img class="ph after" src="assets/pairB-1.jpg" alt="After: the same projector headlight, clear" width="1400" height="1050" loading="lazy">
+      <i class="pass" aria-hidden="true"></i><span class="tag b">Presenting</span><span class="tag a">Discharged</span>
+    </div>
+    <div class="note"><span class="no">Yellowed projector</span><h3>Jaundiced lens</h3><p>Yellowing right across the projector housing. Same car, same light, after a visit.</p></div>
+  </article>
+
+  <article class="case">
+    <div class="plate" tabindex="0" role="button" aria-label="Bootlid paint, before and after. Tap to toggle.">
+      <img class="ph" src="assets/boot-1.jpg" alt="Before: swirl-marked black bootlid under studio lights" width="1400" height="1050" loading="lazy">
+      <img class="ph after" src="assets/boot-2.jpg" alt="After: the same bootlid corrected, reflections crisp" width="1400" height="1050" loading="lazy">
+      <i class="pass" aria-hidden="true"></i><span class="tag b">Presenting</span><span class="tag a">Discharged</span>
+    </div>
+    <div class="note"><span class="no">Swirled paint</span><h3>Swirl marks under the lamp</h3><p>Black paint tells the truth under studio lights. Watch the reflection sharpen once the haze is corrected out.</p></div>
+  </article>
+
+  <article class="case">
+    <div class="plate" tabindex="0" role="button" aria-label="Driver's footwell, before and after. Tap to toggle.">
+      <img class="ph" src="assets/cabin-1.jpg" alt="Before: dirty driver's footwell and mat" width="1400" height="1050" loading="lazy">
+      <img class="ph after" src="assets/cabin-2.jpg" alt="After: the same footwell clean" width="1400" height="1050" loading="lazy">
+      <i class="pass" aria-hidden="true"></i><span class="tag b">Presenting</span><span class="tag a">Discharged</span>
+    </div>
+    <div class="note"><span class="no">Grimy footwell</span><h3>Daily-driver cabin</h3><p>Years of shoes and weather in the driver's footwell. Premium detailing, inside as well as out.</p></div>
+  </article>
+</section>
+
+<section class="ward" aria-labelledby="ward-h">
+  <div class="head">
+    <h2 id="ward-h">On the ward<span class="c">lately</span></h2>
+    <p>All makes and models, European to JDM. Recent patients, straight from the studio floor.</p>
+  </div>
+  <div class="rail"><div class="track">
+    <figure><img class="ph" src="assets/skyline-black.jpg" alt="Black Nissan Stagea wagon inside the studio" width="1240" height="1054" loading="lazy"><figcaption>Gloss black, studio lights</figcaption></figure>
+    <figure><img class="ph" src="assets/gtr-blue.jpg" alt="Blue Nissan GT-R from the rear" width="1244" height="1154" loading="lazy"><figcaption>Blue GT-R</figcaption></figure>
+    <figure><img class="ph" src="assets/supra-tail.jpg" alt="Cupra tailgate lettering and tail light, corrected and polished" width="1140" height="1340" loading="lazy"><figcaption>Cupra, rear</figcaption></figure>
+    <figure><img class="ph" src="assets/datsun-purple.jpg" alt="Purple classic Japanese coupe" width="1240" height="1112" loading="lazy"><figcaption>Purple classic</figcaption></figure>
+    <figure><img class="ph" src="assets/cabin-red.jpg" alt="Clean red-trimmed cabin" width="1400" height="1359" loading="lazy"><figcaption>Interior, red trim</figcaption></figure>
+    <figure><img class="ph" src="assets/monaro-yellow.jpg" alt="Yellow coupe with a Doctor Buff plate in the studio" width="748" height="604" loading="lazy"><figcaption>Yellow, wearing our plate</figcaption></figure>
+    <figure><img class="ph" src="assets/lexus-black.jpg" alt="Black sedan bonnet reflecting light" width="1172" height="1348" loading="lazy"><figcaption>Black bonnet, mirror finish</figcaption></figure>
+    <figure><img class="ph" src="assets/commodore-red.jpg" alt="Red sedan front-on in the studio" width="1158" height="1068" loading="lazy"><figcaption>Red sedan, nose-first under the lamps</figcaption></figure>
+    <figure><img class="ph" src="assets/tucson-red.jpg" alt="Red Hyundai Tucson rear" width="1168" height="1332" loading="lazy"><figcaption>Tucson — the family bus gets the lamp too</figcaption></figure>
+    <figure><img class="ph" src="assets/bmw-navy.jpg" alt="Navy sedan with multi-spoke wheels" width="1126" height="1348" loading="lazy"><figcaption>Navy sedan, multi-spokes side-on</figcaption></figure>
+    <figure><img class="ph" src="assets/cabin-vintage.jpg" alt="Clean vintage grey cabin" width="1168" height="1366" loading="lazy"><figcaption>Vintage cabin</figcaption></figure>
+    <figure><img class="ph" src="assets/van-white.jpg" alt="White van from the rear" width="1170" height="1068" loading="lazy"><figcaption>Workhorses welcome</figcaption></figure>
+  </div></div>
+</section>
+
+<section class="wing" aria-labelledby="wing-h">
+  <div class="key" aria-hidden="true">01.01.26</div>
+  <div>
+    <h2 id="wing-h">A new wing<br>on Oaklands Road</h2>
+    <p>The keys to the new HQ at Unit 3/55 Oaklands Rd were handed over on 1 January 2026 — and a paint and mechanical shop is being added under the same roof.</p>
+  </div>
+  <div>
+    <p>Same doctor, bigger practice. Looking after cars from Somerton Park, Brighton, Seacliff, Glenelg, Marion and Morphettville.</p>
+    <div class="creds">
+      <div><span>Certification</span><span>GYEON-certified detailers</span></div>
+      <div><span>Experience</span><span>15+ years</span></div>
+      <div><span>Specialises in</span><span>Correction &amp; protection</span></div>
+      <div><span>Google</span><span>4.9, 260+ reviews</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="book-h">
+  <h2 id="book-h">Make an<span class="c">appointment</span></h2>
+  <p style="max-width:40ch;margin:0">Tell the doctor what's wrong and get a tailored, no-obligation quote.</p>
+  <a class="num" href="tel:0410169227">0410 169 227</a>
+  <div class="acts">
+    <a class="btn solid" href="tel:0410169227">Call</a>
+    <a class="btn" href="sms:0410169227?&amp;body=Hi%20Doctor%20Buff%20%E2%80%94%20Car%3A%20___.%20Symptom%3A%20___.%20When%20suits%3F">Text</a>
+    <a class="btn" href="https://www.instagram.com/doctorbuffsa/" target="_blank" rel="noopener">Instagram @doctorbuffsa</a>
+    <a class="btn" href="mailto:doctorbuffsa@gmail.com?subject=Consult%20request%20%E2%80%94%20Car%3A%20___%20/%20Symptom%3A%20___&amp;body=Hi%20Doctor%20Buff%20%E2%80%94%0A%0ACar%3A%20___%0ASymptom%3A%20___%0AWhen%20suits%3F%0A">Email</a>
+  </div>
+  <div class="book-grid">
+    <div>
+      <h4>Consulting hours — by appointment</h4>
+      <table class="hours">
+        <tr><td>Monday</td><td>9am–5pm</td></tr>
+        <tr><td>Tuesday</td><td>9am–5pm</td></tr>
+        <tr><td>Wednesday</td><td>9am–5pm</td></tr>
+        <tr><td>Thursday</td><td>9am–5pm</td></tr>
+        <tr class="off"><td>Friday</td><td>Closed</td></tr>
+        <tr><td>Saturday</td><td>9am–5pm</td></tr>
+        <tr class="off"><td>Sunday</td><td>Closed</td></tr>
+      </table>
+    </div>
+    <div>
+      <h4>The practice</h4>
+      <address>Unit 3/55 Oaklands Rd<br>Somerton Park SA 5044</address>
+      <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Doctor%20Buff%2C%20Unit%203%2F55%20Oaklands%20Rd%2C%20Somerton%20Park%20SA%205044" target="_blank" rel="noopener">Directions</a></div>
+    </div>
+    <div>
+      <h4>Email</h4>
+      <p style="margin:0;font-size:20px"><a href="mailto:doctorbuffsa@gmail.com?subject=Consult%20request%20%E2%80%94%20Car%3A%20___%20/%20Symptom%3A%20___&amp;body=Hi%20Doctor%20Buff%20%E2%80%94%0A%0ACar%3A%20___%0ASymptom%3A%20___%0AWhen%20suits%3F%0A">doctorbuffsa@gmail.com</a></p>
+    </div>
+  </div>
+  <footer class="foot">
+    <img src="assets/logo.png" alt="Doctor Buff" width="900" height="450" style="border-radius:10px">
+    <p class="alp-note">Unofficial preview concept — made by Amity Luna Studio to show Doctor Buff what's possible. Not the business's official website.</p>
+  </footer>
+</section>
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/CustomEase.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+(function(){
+var top=document.querySelector('.top'),book=document.getElementById('book');
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){top.classList.toggle('on-red',e[0].isIntersecting)},{rootMargin:'0px 0px -92% 0px'}).observe(book)}
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; /* previews keep motion; reduce only turns off smooth scroll */
+var plates=[].slice.call(document.querySelectorAll('.case .plate'));
+/* tap toggle works with or without GSAP */
+plates.forEach(function(p){
+  function flip(){p.dataset.manual='1';var open=getComputedStyle(p).getPropertyValue('--w').trim()!=='0%';p.style.setProperty('--w',open?'0%':'100%');}
+  p.addEventListener('click',flip);
+  p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+});
+if(!window.gsap){plates.forEach(function(p){p.style.setProperty('--w','0%')});return;}
+gsap.registerPlugin(ScrollTrigger,CustomEase);
+CustomEase.create('buff','0.22,0.9,0.24,1');
+gsap.defaults({ease:'buff'});
+
+if(!reduce&&window.Lenis){
+  var lenis=new Lenis({lerp:.11,smoothWheel:true});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(function(t){lenis.raf(t*1000)});
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-70})}})});
+}
+
+/* hero: lines lift out of their masks, photo un-shutters (clip, never scale) */
+var tl=gsap.timeline({delay:.15});
+tl.from('.hero h1 .ln>span',{yPercent:105,duration:1.2,stagger:.11})
+  .from('.hero-photo',{clipPath:'inset(0 0 100% 0)',duration:1.3},'-=.9')
+  .from('.hero .lede,.hero .acts,.hero .rating',{opacity:0,y:14,duration:.9,stagger:.08},'-=1');
+
+/* chart: each prescription is underlined in red as you read it (scrubbed) */
+gsap.utils.toArray('.rx li').forEach(function(li){
+  gsap.to(li,{'--s':1,ease:'none',scrollTrigger:{trigger:li,start:'top 85%',end:'bottom 55%',scrub:.4,
+    onUpdate:function(st){li.classList.toggle('done',st.progress>.995)}}});
+});
+
+/* SIGNATURE — scene 1: the scroll is the buffing pass */
+plates.forEach(function(p){
+  var o={w:100};
+  gsap.to(o,{w:0,ease:'none',scrollTrigger:{trigger:p,start:'top 88%',end:'bottom 55%',scrub:.6,
+    onUpdate:function(){if(!p.dataset.manual)p.style.setProperty('--w',o.w.toFixed(2)+'%')}}});
+});
+
+/* scene 2: ward round — pinned horizontal travel */
+var track=document.querySelector('.track'),rail=document.querySelector('.rail');
+function dist(){return Math.max(0,track.scrollWidth-innerWidth)}
+gsap.to(track,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:rail,start:'center center',end:function(){return '+='+dist()},pin:true,scrub:.5,invalidateOnRefresh:true,anticipatePin:1}});
+
+/* new wing: the date counts in once (the one numeric moment) */
+gsap.from('.wing .key',{clipPath:'inset(0 100% 0 0)',duration:1.6,scrollTrigger:{trigger:'.wing',start:'top 70%'}});
+
+var rt;function refresh(){clearTimeout(rt);rt=setTimeout(function(){ScrollTrigger.refresh()},120)}
+addEventListener('load',refresh);
+document.querySelectorAll('main img').forEach(function(i){if(!i.complete)i.addEventListener('load',refresh)});
+/* direct jumps (anchor / scrollIntoView): sync triggers to the landed position */
+addEventListener('hashchange',function(){ScrollTrigger.update()});
+})();
+</script>
+</body>
+</html>
