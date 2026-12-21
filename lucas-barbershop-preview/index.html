@@ -3,525 +3,680 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0806">
 <title>Lucas Barbershop — Suba a cadeira</title>
-<link rel="preload" as="image" href="cadeira.webp">
+<meta name="description" content="Prévia conceito não oficial. Lucas Barbershop, Fortaleza, desde 2009: corte, barba, Sala VIP, Clube LBS e LBS Barber Academy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0806'/%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='%23ffd21f' stroke-width='2' stroke-dasharray='4 3'/%3E%3Cpath d='M11 9v14h10' fill='none' stroke='%23ffd21f' stroke-width='3.2'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="cadeira-cut.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --led:#ffd21f;
-    --led-soft:rgba(255,210,31,.55);
-    --ink:#f5efe4;
-    --muted:#b9ac93;
-    --bg:#070605;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:"Georgia","Times New Roman",serif;
-    overflow:hidden;
-    user-select:none;
-    -webkit-user-select:none;
-    touch-action:manipulation;
-  }
-  .scene{
-    position:fixed; inset:0;
-    background:
-      radial-gradient(120% 55% at 50% 30%, rgba(255,196,64,.14), rgba(0,0,0,0) 55%),
-      radial-gradient(90% 60% at 50% 108%, rgba(120,72,20,.20), rgba(0,0,0,0) 60%),
-      linear-gradient(180deg,#0d0b09 0%, #080706 52%, #050404 100%);
-  }
-  .scene::before{
-    content:""; position:absolute; inset:0;
-    background:
-      repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 2px, transparent 2px 46px),
-      repeating-linear-gradient(90deg, rgba(255,255,255,.016) 0 2px, transparent 2px 92px);
-    mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 88%);
-    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 88%);
-  }
-  .floor{
-    position:absolute; left:0; right:0; bottom:0; height:19%;
-    background:linear-gradient(180deg, rgba(60,42,20,0), rgba(46,32,16,.55) 30%, #17100a 100%);
-    border-top:1px solid rgba(255,210,31,.07);
-  }
-  .floor::after{
-    content:""; position:absolute; inset:0;
-    background:repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 2px, transparent 2px 64px);
-  }
-  .beam{
-    position:absolute; left:50%; top:-4%; width:130%; height:64%;
-    transform:translateX(-50%);
-    background:radial-gradient(50% 100% at 50% 0%, rgba(255,214,90,.13), rgba(255,214,90,0) 70%);
-    pointer-events:none;
-  }
-  .led-frame{position:fixed; inset:10px; pointer-events:none; z-index:40}
-  .led-seg{position:absolute; background:#241d08; border-radius:99px; transition:background .35s ease, box-shadow .35s ease}
-  .led-seg.on{
-    background:var(--led);
-    box-shadow:0 0 10px 2px var(--led-soft), 0 0 26px 6px rgba(255,210,31,.22);
-  }
-  .led-frame.full .led-seg{box-shadow:0 0 14px 3px var(--led-soft), 0 0 40px 10px rgba(255,210,31,.30)}
-  .copy{
-    position:absolute; left:0; right:0; top:6.5%; z-index:20;
-    text-align:center; padding:0 30px;
-  }
-  .brand{
-    font-family:Verdana, Geneva, sans-serif;
-    font-size:10.5px; letter-spacing:.32em; text-transform:uppercase;
-    color:var(--muted); margin-bottom:14px; text-indent:.32em;
-    white-space:nowrap;
-  }
-  .brand b{color:var(--led); font-weight:700}
-  .wall{
-    font-size:clamp(27px, 7.6vw, 34px);
-    line-height:1.16; font-weight:700; letter-spacing:.01em;
-    text-shadow:0 2px 22px rgba(0,0,0,.8);
-  }
-  .wall .hl{color:var(--led); font-style:italic}
-  .command{
-    margin-top:16px;
-    font-family:Verdana, Geneva, sans-serif;
-    font-size:13px; letter-spacing:.30em; text-transform:uppercase; text-indent:.30em;
-    color:var(--ink); opacity:.92;
-  }
-  .command::after{
-    content:""; display:block; width:44px; height:2px; margin:10px auto 0;
-    background:var(--led); box-shadow:0 0 12px var(--led-soft);
-  }
-  .hint-arrow{
-    margin-top:11px; line-height:0;
-    animation:hintBounce 1.5s ease-in-out infinite;
-    transition:opacity .4s ease, visibility .4s ease;
-  }
-  body.hints-off .hint-arrow{opacity:0; visibility:hidden; animation:none}
-  @keyframes hintBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-  .stage{
-    position:absolute; left:0; right:0; bottom:0; top:0; z-index:10;
-    display:flex; align-items:flex-end; justify-content:center;
-    perspective:1100px;
-  }
-  .chair-wrap{
-    position:relative;
-    display:flex; align-items:flex-end; justify-content:center;
-    will-change:transform;
-  }
-  .chair-halo{
-    position:absolute; left:50%; bottom:-2%; transform:translateX(-50%);
-    width:138%; height:102%; z-index:0; pointer-events:none;
-    background:radial-gradient(50% 52% at 50% 48%, rgba(0,0,0,.96) 52%, rgba(0,0,0,0) 76%);
-  }
-  .chair-visual{
-    position:relative; flex:none; z-index:1;
-    height:min(78vh, 148vw);
-    aspect-ratio:1152/2048;
-    -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 5%, #000 96.5%, transparent 100%), linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
-    -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(180deg, transparent 0, #000 5%, #000 96.5%, transparent 100%), linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
-    mask-composite:intersect;
-  }
-  .chair-shadow{
-    position:absolute; left:8%; width:84%; bottom:4.2%; height:30px; z-index:0;
-    border-radius:50%;
-    background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.88), rgba(0,0,0,0) 70%);
-  }
-  .layer{
-    position:absolute; inset:0;
-    background-image:url('cadeira.webp');
-    background-size:100% 100%;
-    background-repeat:no-repeat;
-  }
-  .layer-disc {z-index:1; clip-path:inset(78.5% 0 0 0)}
-  .layer-cyl  {z-index:2; clip-path:inset(57% 43% 17% 36%)}
-  .layer-pedal{z-index:2; clip-path:inset(64% 2% 25% 54%); will-change:transform}
-  .piston-shaft{
-    position:absolute; z-index:3;
-    left:45.7%; width:5.6%; top:46%; height:20%;
-    background:linear-gradient(90deg,#222426 0%,#6d7379 28%,#3a3e42 50%,#585e64 75%,#1d1f21 100%);
-    border-left:1px solid rgba(0,0,0,.45); border-right:1px solid rgba(0,0,0,.45);
-    border-radius:2px;
-    box-shadow:inset 0 -6px 8px rgba(0,0,0,.4);
-  }
-  .layer-top{
-    z-index:4; will-change:transform;
-    clip-path:polygon(0 0, 100% 0, 100% 56.5%, 58% 56.5%, 40% 57.5%, 38% 70%, 35% 79%, 0 79%);
-  }
-  .pedal-hit{
-    position:absolute; z-index:30;
-    left:85.5%; top:70%; transform:translate(-50%,-50%);
-    width:30%; height:12%;
-    background:transparent; border:0; cursor:pointer;
-    border-radius:20px;
-  }
-  .pedal-hit:focus-visible{outline:2px solid var(--led); outline-offset:4px}
-  .pedal-glow{
-    position:absolute; left:85.5%; top:70.5%; transform:translate(-50%,-50%);
-    width:32%; height:11%; border-radius:50%;
-    background:radial-gradient(50% 50% at 50% 50%, rgba(255,210,31,.5), rgba(255,210,31,0) 70%);
-    opacity:0; pointer-events:none; z-index:25;
-  }
-  .hinting .pedal-glow{animation:glowPulse 1.6s ease-in-out infinite}
-  @keyframes glowPulse{0%,100%{opacity:.10}50%{opacity:.55}}
-  .pedal-ring{
-    position:absolute; left:85.5%; top:70%; transform:translate(-50%,-50%);
-    width:21%; height:8%; border-radius:14px;
-    border:2px solid rgba(255,210,31,0);
-    pointer-events:none; z-index:26;
-  }
-  .hinting .pedal-ring{
-    border-color:rgba(255,210,31,.65);
-    animation:ringPulse 1.6s ease-out infinite;
-  }
-  @keyframes ringPulse{
-    0%{box-shadow:0 0 0 0 rgba(255,210,31,.35); opacity:1}
-    70%{box-shadow:0 0 0 14px rgba(255,210,31,0); opacity:.55}
-    100%{box-shadow:0 0 0 0 rgba(255,210,31,0); opacity:1}
-  }
-  .level{
-    position:absolute; right:22px; top:50%; transform:translateY(-50%);
-    display:flex; flex-direction:column; gap:7px; z-index:20;
-  }
-  .level i{
-    width:5px; height:22px; border-radius:99px; background:#2a2113;
-    transition:background .3s, box-shadow .3s;
-  }
-  .level i.on{background:var(--led); box-shadow:0 0 10px 2px var(--led-soft)}
-  .choice{
-    position:absolute; left:0; right:0; bottom:0; z-index:35;
-    display:flex; flex-direction:column; align-items:center; gap:10px;
-    padding:34px 26px 15.5%;
-    background:linear-gradient(180deg, rgba(5,4,3,0) 0%, rgba(5,4,3,.78) 34%, rgba(5,4,3,.94) 100%);
-    opacity:0; visibility:hidden; transform:translateY(16px);
-  }
-  .choice .q{
-    font-family:Verdana, Geneva, sans-serif;
-    font-size:11px; letter-spacing:.34em; text-transform:uppercase; text-indent:.34em;
-    color:var(--ink); margin-bottom:2px; text-align:center;
-    text-shadow:0 2px 10px rgba(0,0,0,.95);
-  }
-  .choice button{
-    width:100%; max-width:330px;
-    padding:16px 18px; border-radius:14px; cursor:pointer;
-    font-family:Georgia, serif; font-size:19px; font-weight:700;
-    letter-spacing:.01em;
-    transition:transform .15s ease, background .2s ease, color .2s ease;
-  }
-  .choice button:active{transform:scale(.975)}
-  .btn-sit{
-    background:var(--led); color:#171106; border:1px solid var(--led);
-    box-shadow:0 6px 30px rgba(255,210,31,.28);
-  }
-  .btn-behind{
-    background:rgba(10,8,6,.72); color:var(--ink);
-    border:1px solid rgba(255,210,31,.55);
-    backdrop-filter:blur(3px);
-  }
-  .btn-behind small, .btn-sit small{
-    display:block; margin-top:3px;
-    font-family:Verdana, Geneva, sans-serif; font-size:10.5px; font-weight:400;
-    letter-spacing:.18em; text-transform:uppercase; opacity:.75;
-  }
-  .picked{
-    position:absolute; left:0; right:0; bottom:13.5%; z-index:35;
-    text-align:center; padding:0 30px;
-    font-size:20px; font-style:italic; color:var(--ink);
-    opacity:0; visibility:hidden;
-    text-shadow:0 2px 16px rgba(0,0,0,.9);
-  }
-  .picked b{color:var(--led); font-style:normal}
-  .continue{
-    position:absolute; left:50%; transform:translateX(-50%); bottom:16px; z-index:46;
-    display:flex; flex-direction:column; align-items:center; gap:1px;
-    padding:8px 18px 6px; border-radius:99px; cursor:pointer;
-    background:rgba(10,8,6,.55); border:1px solid rgba(255,210,31,.45);
-    backdrop-filter:blur(3px); color:var(--ink);
-    font-family:Verdana, Geneva, sans-serif; font-size:10.5px; font-weight:400;
-    letter-spacing:.26em; text-transform:uppercase; text-indent:.26em;
-  }
-  .continue:active{filter:brightness(1.35)}
-  .continue:focus-visible{outline:2px solid var(--led); outline-offset:3px}
-  .continue svg{animation:contBounce 2s ease-in-out infinite}
-  @keyframes contBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+:root{
+  --led:#ffd21f;
+  --led-soft:rgba(255,210,31,.5);
+  --led-dim:#2a2210;
+  --ink:#f4ede0;
+  --muted:#b3a68c;
+  --leather:#b4652a;
+  --bg:#0a0806;
+  --wall:#110d09;
+  --display:"Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --chair-h:min(66svh, 118vw);
+  --rail:30px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+::selection{background:var(--led);color:#140f04}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--led);outline-offset:3px;border-radius:6px}
+
+/* ---------- palco fixo (modo JS) ---------- */
+html.js body{overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.app{position:relative;min-height:100%}
+html.js .app{position:fixed;inset:0;overflow:hidden}
+
+/* parede que desce enquanto você sobe */
+.world{position:absolute;inset:0;overflow:hidden;background:
+  radial-gradient(110% 50% at 50% 34%, rgba(255,190,80,.10), transparent 60%),
+  linear-gradient(180deg,#120e0a 0%, #0b0907 60%, #070605 100%)}
+.academy-tint{position:absolute;inset:0;opacity:0;pointer-events:none;background:
+  radial-gradient(90% 55% at 50% 72%, rgba(255,210,31,.10), transparent 62%),
+  linear-gradient(180deg,#0c0d0f 0%, #08090a 70%, #050506 100%)}
+.track{position:absolute;left:0;right:0;top:-1000px;height:calc(100% + 1000px);will-change:transform;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.026) 0 1px, transparent 1px 50px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 100px)}
+.floor-mark{position:absolute;left:12px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.06em;color:rgba(255,210,31,.22);display:flex;align-items:center;gap:6px}
+.floor-mark::after{content:"";width:16px;height:1px;background:rgba(255,210,31,.25)}
+.floorline{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,transparent, rgba(40,28,14,.55) 40%, #120c07);border-top:1px solid rgba(255,210,31,.06)}
+
+/* moldura LED da porta */
+.led-frame{position:absolute;inset:8px;pointer-events:none;z-index:60}
+.led-seg{position:absolute;background:var(--led-dim);border-radius:99px;transition:background .3s, box-shadow .3s}
+.led-seg.on{background:var(--led);box-shadow:0 0 8px 1px var(--led-soft),0 0 22px 4px rgba(255,210,31,.18)}
+.led-frame.full .led-seg{box-shadow:0 0 12px 2px var(--led-soft),0 0 36px 8px rgba(255,210,31,.26)}
+
+/* topo: marca + display do elevador */
+.top{position:absolute;left:22px;right:22px;top:20px;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.mark{font-family:var(--display);font-weight:900;font-size:17px;letter-spacing:.04em;line-height:1;text-transform:uppercase;pointer-events:auto;text-decoration:none}
+.mark span{color:var(--led)}
+.mark small{display:block;font-family:var(--body);font-weight:400;font-size:10px;letter-spacing:.06em;text-transform:none;color:var(--muted);margin-top:4px}
+.display{text-align:right;line-height:1}
+.display .num{font-family:var(--display);font-weight:900;font-size:30px;color:var(--led);text-shadow:0 0 14px rgba(255,210,31,.55);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.display .num::before{content:"▲ ";font-size:12px;vertical-align:6px;opacity:.75}
+.display .name{display:block;font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+
+/* trilho de progresso */
+.rail{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column-reverse;gap:4px}
+.rail button{width:var(--rail);height:24px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;padding-right:6px}
+.rail button i{display:block;width:5px;height:14px;border-radius:99px;background:#5a4920;transition:background .3s, box-shadow .3s, height .3s var(--ease)}
+.rail button.done i{background:rgba(255,210,31,.55)}
+.rail button.now i{background:var(--led);box-shadow:0 0 10px 2px var(--led-soft);height:20px}
+.rail .gap{height:8px}
+
+/* ---------- cadeira ---------- */
+.chair-stage{position:absolute;left:0;right:0;bottom:0;height:100%;z-index:20;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.chair-pose{position:relative;transform-origin:50% 100%;will-change:transform}
+.chair-flip{position:relative;will-change:transform}
+.spot{position:absolute;left:50%;bottom:2%;width:190%;height:120%;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(42% 60% at 50% 30%, rgba(255,200,110,.13), transparent 70%)}
+.shadow{position:absolute;left:12%;width:76%;bottom:3.5%;height:5%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.92), transparent 70%)}
+.chair{position:relative;height:var(--chair-h);aspect-ratio:1152/2048;margin-bottom:-1.5svh;transition:filter .2s}
+.layer{position:absolute;inset:0;background:url('cadeira-cut.webp') 0 0/100% 100% no-repeat}
+.layer-disc{clip-path:inset(78.5% 0 0 0);z-index:1}
+.layer-cyl{clip-path:inset(57% 43% 17% 36%);z-index:2}
+.layer-pedal{clip-path:inset(64% 2% 25% 54%);z-index:2;will-change:transform}
+.piston{position:absolute;z-index:3;left:45.7%;width:5.6%;top:46%;height:20%;border-radius:2px;
+  background:linear-gradient(90deg,#1e1f21 0%,#7a8086 30%,#3a3e42 52%,#5f656b 76%,#1b1c1e 100%)}
+.layer-top{z-index:4;will-change:transform;clip-path:polygon(0 0,100% 0,100% 56.5%,58% 56.5%,40% 57.5%,38% 70%,35% 79%,0 79%)}
+.glint{position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen;
+  -webkit-mask:url('cadeira-cut.webp') 0 0/100% 100% no-repeat;mask:url('cadeira-cut.webp') 0 0/100% 100% no-repeat;
+  background:linear-gradient(105deg, transparent 40%, rgba(255,236,190,.28) 48%, transparent 56%) -160% 0/300% 100% no-repeat;
+  animation:glint 7s var(--ease) infinite 2.4s}
+@keyframes glint{0%{background-position:160% 0}38%,100%{background-position:-160% 0}}
+.chair.back{filter:brightness(.05) saturate(0) drop-shadow(0 0 1.2px rgba(255,214,60,.95)) drop-shadow(0 0 12px rgba(255,210,31,.4))}
+.chair.back .glint{opacity:0}
+.pedal-glow{position:absolute;left:86%;top:70.5%;width:34%;height:12%;transform:translate(-50%,-50%);border-radius:50%;z-index:6;pointer-events:none;opacity:0;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(255,210,31,.55), transparent 70%)}
+.hinting .pedal-glow{animation:pglow 1.8s ease-in-out infinite}
+@keyframes pglow{0%,100%{opacity:.12}50%{opacity:.7}}
+.pedal-hit{position:absolute;left:86%;top:70%;width:36%;height:18%;transform:translate(-50%,-50%);z-index:30;border:0;background:transparent;cursor:pointer;border-radius:20px;pointer-events:auto}
+.pedal-tag{position:absolute;left:73%;top:79.5%;z-index:31;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--led);white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.pedal-tag svg{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+body.touched .pedal-tag{opacity:0}
+
+/* ---------- painéis ---------- */
+.panels{position:relative;z-index:30}
+html.js .panels{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+.panel{padding:84px calc(22px + var(--rail)) 32px 22px}
+html.js .panel{position:absolute;left:0;right:0;top:0;height:calc(100% - var(--chair-h) * .54 - 6px);display:flex;flex-direction:column;justify-content:center;visibility:hidden;opacity:0;pointer-events:none;padding-top:70px;padding-bottom:6px}
+html.js .panel.on{visibility:visible;opacity:1;pointer-events:auto}
+html.js .panel[data-l="0"]{height:auto;bottom:auto;justify-content:flex-start;padding-top:max(78px, 10svh)}
+.panel a, .panel button{pointer-events:auto}
+
+.h{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;font-size:clamp(40px, 12.4vw, 64px)}
+.h .y{color:var(--led)}
+.h.mid{font-size:clamp(34px, 10.4vw, 54px)}
+.lede{font-size:16px;line-height:1.42;color:#e5dccb;max-width:30ch;margin-top:14px}
+.small{font-size:12px;color:var(--muted)}
+.line{display:block;overflow:hidden;padding:.16em 0 .04em;margin-top:-.16em}
+.line > span{display:block}
+
+/* L0 herói */
+.wallphrase{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.9;font-size:clamp(42px, 12.8vw, 66px);letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.8)}
+.ledword{display:inline-block;white-space:nowrap}
+.ledword b{font-weight:900;color:transparent;-webkit-text-stroke:1.3px rgba(255,210,31,.5);transition:color .25s, text-shadow .25s, -webkit-text-stroke-color .25s}
+.ledword b.lit{color:var(--led);-webkit-text-stroke-color:var(--led);text-shadow:0 0 12px rgba(255,210,31,.6),0 0 30px rgba(255,210,31,.25)}
+.command{display:flex;align-items:center;gap:10px;margin-top:16px;font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.03em}
+.command em{font-style:normal;font-family:var(--body);font-weight:400;font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--muted)}
+.notice{margin-top:12px;font-size:10.5px;color:#8f846f;max-width:34ch}
+.skip{margin-top:10px;display:inline-block;font-size:12.5px;color:var(--ink);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,210,31,.6);text-underline-offset:4px;text-align:left}
+
+/* L1 corte & barba */
+.index{margin-top:16px;border-top:1px solid rgba(255,210,31,.22)}
+.index div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,210,31,.22)}
+.index strong{font-family:var(--display);font-weight:900;font-size:34px;text-transform:uppercase;line-height:1}
+.index span{font-size:12.5px;color:var(--muted);text-align:right;max-width:20ch}
+
+/* L2 sala VIP */
+.vip{list-style:none;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
+.vip li{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.2}
+.vip li i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--led-dim);box-shadow:inset 0 0 0 1px rgba(255,210,31,.35);transition:background .2s, box-shadow .2s}
+.vip li.lit i{background:var(--led);box-shadow:0 0 8px 2px var(--led-soft)}
+.vip li.wide{grid-column:1/-1}
+.where{margin-top:14px;font-size:12px;color:var(--muted)}
+
+/* L3 clube */
+.card-wrap{perspective:900px;margin-top:16px}
+.card{position:relative;width:min(100%, 300px);aspect-ratio:1.586;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(135deg,#2a1a0d 0%, #4a2b14 46%, #1c120a 100%);border:1px solid rgba(255,210,31,.55);
+  box-shadow:0 0 0 1px rgba(0,0,0,.5) inset, 0 18px 50px rgba(0,0,0,.65), 0 0 24px rgba(255,210,31,.12);transform-style:preserve-3d;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px)}
+.card .t{font-family:var(--display);font-weight:900;font-size:30px;text-transform:uppercase;line-height:.9;position:relative}
+.card .t span{color:var(--led)}
+.card .b{position:relative;display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;color:#e2c9a4}
+.card .chip{width:34px;height:26px;border-radius:5px;background:linear-gradient(135deg,#f3d36b,#9c7a22);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.card .shine{position:absolute;inset:-40%;background:linear-gradient(105deg, transparent 42%, rgba(255,240,200,.22) 50%, transparent 58%);transform:translateX(-60%)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:14px 18px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;cursor:pointer;border:1px solid var(--led);position:relative;overflow:hidden;isolation:isolate}
+.btn.solid{background:var(--led);color:#150f04;box-shadow:0 8px 30px rgba(255,210,31,.22)}
+.btn.ghost{background:rgba(10,8,6,.6);color:var(--ink)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:#fff3c4;transform:translateY(101%);transition:transform .28s var(--ease)}
+.btn.ghost::after{background:rgba(255,210,31,.16)}
+.btn:hover::after{transform:translateY(0)}
+.btn:active{transform:scale(.98)}
+.btn svg{flex:none}
+.btn small{font-weight:400;opacity:.8}
+.btn .stack{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.btn .stack small{font-size:12.5px;margin-top:2px}
+
+/* L4 prova */
+.scores{display:flex;gap:18px;margin-top:8px;align-items:flex-end}
+.score{font-family:var(--display);font-weight:900;font-size:clamp(76px, 25vw, 120px);line-height:.82;color:var(--led);text-shadow:0 0 24px rgba(255,210,31,.35);font-variant-numeric:tabular-nums}
+.score.b{color:var(--ink);text-shadow:none;font-size:clamp(60px, 19vw, 92px)}
+.quote{margin-top:16px;font-family:var(--display);font-weight:700;font-size:27px;line-height:1.02;text-transform:uppercase}
+.quote cite{display:block;margin-top:6px;font-family:var(--body);font-weight:400;font-size:12px;text-transform:none;font-style:normal;color:var(--muted)}
+.since{margin-top:14px;font-size:13px;color:#d8cdb8;max-width:34ch;border-left:2px solid var(--led);padding-left:10px}
+
+/* L5 agendar */
+.units{display:grid;gap:8px;margin-top:12px}
+.unit{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(20,15,10,.72);border:1px solid rgba(255,210,31,.2);text-decoration:none}
+.unit b{display:block;font-weight:600;font-size:14px}
+.unit span{font-size:12px;color:var(--muted)}
+.unit em{font-style:normal;font-size:11.5px;color:var(--led);white-space:nowrap}
+
+/* L7 formação */
+.path{margin-top:14px;position:relative}
+.path svg{position:absolute;left:6px;top:8px;height:calc(100% - 16px);width:12px;overflow:visible}
+.step{position:relative;padding:0 0 14px 30px}
+.step::before{content:"";position:absolute;left:2px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--led)}
+.step.end::before{background:var(--led);box-shadow:0 0 12px 2px var(--led-soft)}
+.step b{display:block;font-family:var(--display);font-weight:900;font-size:24px;text-transform:uppercase;line-height:1}
+.step span{font-size:12.5px;color:var(--muted)}
+
+/* L9 porta */
+.door .h{font-size:clamp(46px, 14.4vw, 74px)}
+.ctas{display:grid;gap:8px;margin-top:16px;max-width:340px}
+.ctas .btn{margin-top:0;justify-content:space-between;text-align:left}
+.foot{margin-top:16px;font-size:11px;color:#8f846f;line-height:1.5}
+.foot a{color:#c9bda5}
+.foot .ground{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:11.5px;padding:4px 0}
+
+/* continuar */
+.continue{position:absolute;left:50%;bottom:max(14px, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:58;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 18px;border-radius:99px;cursor:pointer;
+  background:rgba(10,8,6,.78);border:1px solid rgba(255,210,31,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-size:12px;letter-spacing:.04em}
+.continue svg{transition:transform .3s var(--ease)}
+.continue.up svg{transform:rotate(180deg)}
+.continue:active{filter:brightness(1.3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* sem JS: documento normal */
+html:not(.js) .chair-stage{position:relative;height:auto}
+html:not(.js) .continue, html:not(.js) .rail, html:not(.js) .led-frame, html:not(.js) .pedal-tag{display:none}
+html:not(.js) .world{position:fixed}
+
+/* telas baixas */
+@media (max-height:700px){
+  :root{--chair-h:min(60svh, 108vw)}
+  .h{font-size:clamp(34px, 10.6vw, 50px)}
+  .lede{font-size:14.5px;margin-top:10px}
+  .vip li{font-size:13px}
+  .index strong{font-size:28px}
+  .card{width:min(100%, 250px)}
+  .score{font-size:72px}.score.b{font-size:56px}
+  .quote{font-size:22px}
+  .card{width:min(100%, 205px);padding:11px 13px}.card .t{font-size:24px}.card-wrap{margin-top:10px}
+  .panel[data-l="3"] .lede{font-size:12.5px !important;margin-top:8px}
+  .panel[data-l="3"] .btn{margin-top:8px;padding:10px 14px}
+  .door .h{font-size:38px}.ctas{margin-top:10px;gap:6px}.ctas .btn{padding:10px 14px}
+  .foot{margin-top:8px;font-size:10px}
+  .btn{padding:11px 16px;margin-top:12px}
+}
+
+/* desktop: cadeira à esquerda, níveis à direita */
+@media (min-width:900px){
+  :root{--chair-h:min(88vh, 900px);--rail:40px}
+  .chair-stage{right:auto;width:52%}
+  html.js .panel{left:50%;right:0;height:100%;max-width:620px;padding:90px 80px 80px 20px}
+  html.js .panel[data-l="0"]{justify-content:center;padding-top:90px;height:100%}
+  .h{font-size:76px}.h.mid{font-size:64px}.wallphrase{font-size:82px}
+  .lede{font-size:18px}
+  .pedal-tag{font-size:13px}
+  .top{left:36px;right:36px;top:30px}
+  .rail{right:24px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .glint, .hinting .pedal-glow, .pedal-tag svg{animation:none}
+  .hinting .pedal-glow{opacity:.45}
+}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="app" id="app">
 
-<div class="scene">
-  <div class="beam"></div>
-  <div class="floor"></div>
-
-  <div class="copy">
-    <div class="brand">Lucas <b>Barbershop</b> · desde 2009</div>
-    <h1 class="wall">Seu sucesso começa com a sua <span class="hl">autoestima</span>.</h1>
-    <div class="command">Bombeia o pedal</div>
-    <div class="hint-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M4 9l8 8 8-8" stroke="#ffd21f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="world" aria-hidden="true">
+    <div class="academy-tint" id="tint"></div>
+    <div class="track" id="track"></div>
+    <div class="floorline"></div>
   </div>
 
-  <div class="level" aria-hidden="true">
-    <i></i><i></i><i></i><i></i><i></i>
-  </div>
+  <header class="top">
+    <a class="mark" href="https://www.instagram.com/lucasbarbershopofc/" target="_blank" rel="noopener">Lucas <span>Barbershop</span><small>Fortaleza · desde 2009</small></a>
+    <div class="display" aria-hidden="true"><span class="num" id="floorNum">00</span><span class="name" id="floorName">Térreo</span></div>
+  </header>
 
-  <div class="stage">
-    <div class="chair-wrap hinting" id="chairWrap">
-      <div class="chair-halo" aria-hidden="true"></div>
-      <div class="chair-visual" id="chairVisual">
-        <div class="chair-shadow" id="chairShadow"></div>
-        <div class="layer layer-disc"></div>
-        <div class="layer layer-cyl"></div>
-        <div class="layer layer-pedal" id="layerPedal"></div>
-        <div class="piston-shaft" aria-hidden="true"></div>
-        <div class="layer layer-top" id="chairTop" role="img" aria-label="Cadeira de barbeiro da Lucas Barbershop"></div>
-        <div class="pedal-glow" id="pedalGlow"></div>
-        <div class="pedal-ring" aria-hidden="true"></div>
-        <button class="pedal-hit" id="pedalHit" aria-label="Bombear o pedal da cadeira"></button>
+  <nav class="rail" id="rail" aria-label="Níveis da cadeira"></nav>
+
+  <div class="chair-stage" aria-hidden="false">
+    <div class="chair-pose" id="pose">
+      <div class="chair-flip" id="flip">
+        <div class="spot"></div>
+        <div class="chair hinting" id="chair" role="img" aria-label="Cadeira de barbeiro de couro caramelo com pistão hidráulico cromado">
+          <div class="shadow" id="shadow"></div>
+          <div class="layer layer-disc"></div>
+          <div class="layer layer-cyl"></div>
+          <div class="layer layer-pedal" id="pedal"></div>
+          <div class="piston"></div>
+          <div class="layer layer-top" id="seat"><div class="glint"></div></div>
+          <div class="pedal-glow" id="pglow"></div>
+          <button class="pedal-hit" id="pedalHit" aria-label="Bombear o pedal: subir um nível"></button>
+          <div class="pedal-tag" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 20V5M5 11l7-7 7 7" stroke="#ffd21f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>pedal</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="choice" id="choice">
-    <div class="q">De que lado da cadeira?</div>
-    <button class="btn-sit" id="btnSit">Quero sentar<small>cliente · corte, barba, vip</small></button>
-    <button class="btn-behind" id="btnBehind">Quero ficar atrás dela<small>aluno · LBS Barber Academy</small></button>
-  </div>
-  <div class="picked" id="picked"></div>
+  <main class="panels" id="panels">
 
-  <button class="continue" id="btnContinue" aria-label="Continuar">
-    <span>continuar</span>
-    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M4 9l8 8 8-8" stroke="#ffd21f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
+    <section class="panel on" data-l="0" data-name="Térreo" aria-label="Início">
+      <h1 class="wallphrase"><span class="line"><span>Seu sucesso</span></span><span class="line"><span>começa com</span></span><span class="line"><span>a sua <span class="ledword" id="ledword" aria-label="autoestima"></span>.</span></span></h1>
+      <div class="command">Bombeia o pedal. <em>ou deslize pra cima</em></div>
+      <button class="skip" data-go="6">Quer ser barbeiro? Vá direto pro outro lado da cadeira</button>
+      <p class="notice">Prévia conceito não oficial, feita pela Amity Luna Studio. Não é o site oficial da Lucas Barbershop.</p>
+    </section>
+
+    <section class="panel" data-l="1" data-name="Corte e barba" aria-label="Serviços">
+      <h2 class="h"><span class="line"><span>Não é apenas</span></span><span class="line"><span>corte e barba.</span></span><span class="line"><span class="y">É estratégia.</span></span></h2>
+      <p class="lede">Valorizar o que você quer transmitir com a sua imagem.</p>
+      <div class="index">
+        <div><strong>Corte</strong><span>o que fala por você antes de você falar</span></div>
+        <div><strong>Barba</strong><span>o desenho que fecha a imagem</span></div>
+      </div>
+    </section>
+
+    <section class="panel" data-l="2" data-name="Sala VIP" aria-label="Sala VIP">
+      <h2 class="h"><span class="line"><span>Sala <span class="y">VIP.</span></span></span><span class="line"><span>A sala é só sua.</span></span></h2>
+      <ul class="vip" id="vip">
+        <li class="wide"><i></i>Sala privativa</li>
+        <li><i></i>Banheiro privativo</li>
+        <li><i></i>Lavatório exclusivo</li>
+        <li><i></i>Vaporizador de ozônio</li>
+        <li><i></i>Massageador</li>
+        <li><i></i>Frigobar</li>
+        <li><i></i>Trilha sonora à escolha</li>
+      </ul>
+      <p class="where">Na unidade Complexo · Av. Rogaciano Leite, 2850</p>
+    </section>
+
+    <section class="panel" data-l="3" data-name="Clube LBS" aria-label="Clube LBS">
+      <h2 class="h mid"><span class="line"><span>Estilo sempre</span></span><span class="line"><span class="y">alinhado.</span></span></h2>
+      <div class="card-wrap"><div class="card" id="card">
+        <div class="shine" id="shine"></div>
+        <div class="t">Clube<br><span>LBS</span></div>
+        <div class="b"><span>Assinatura Lucas Barbershop</span><span class="chip"></span></div>
+      </div></div>
+      <p class="lede" style="font-size:14px">Para quem valoriza sua imagem e a liberdade de manter seu estilo sempre alinhado.</p>
+      <a class="btn ghost" data-wa="servicos" data-msg="Olá! Vim pelo site e quero saber como funciona o Clube LBS." href="#">Como funciona o Clube <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
+    </section>
+
+    <section class="panel" data-l="4" data-name="Quem sentou" aria-label="Avaliações">
+      <div class="scores"><span class="score" data-to="4.9">4,9</span><span class="score b" data-to="4.8">4,8</span></div>
+      <p class="small" style="margin-top:8px">as notas das duas unidades no Google</p>
+      <p class="quote">“O cara mudou minha autoestima.”<cite>— cliente da LBS</cite></p>
+      <p class="since">Desde 2009, homens escolhem a LBS para cuidar da sua imagem e elevar sua autoestima.</p>
+    </section>
+
+    <section class="panel" data-l="5" data-name="Agendar" aria-label="Agendar">
+      <h2 class="h"><span class="line"><span>Senta.</span></span><span class="line"><span class="y">A cadeira</span></span><span class="line"><span class="y">é sua.</span></span></h2>
+      <a class="btn solid" data-wa="servicos" data-msg="Olá! Vim pelo site e quero agendar um horário." href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg><span class="stack">Agendar no WhatsApp<small>(85) 98702-9338</small></span></a>
+      <div class="units">
+        <a class="unit" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lucas%20Barbershop%20Av.%20Rogaciano%20Leite%2C%202850%20Fortaleza"><div><b>Av. Rogaciano Leite, 2850</b><span>Complexo · Sala VIP</span></div><em>Abrir mapa</em></a>
+        <a class="unit" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lucas%20Barbershop%20Rua%20Padre%20Francisco%20Pita%2C%20380%20Jardim%20das%20Oliveiras%20Fortaleza"><div><b>Rua Padre Francisco Pita, 380</b><span>Jardim das Oliveiras</span></div><em>Abrir mapa</em></a>
+      </div>
+      <p class="small" style="margin-top:8px">Também dá pra agendar pelo AppBarber.</p>
+    </section>
+
+    <section class="panel" data-l="6" data-name="O giro" aria-label="LBS Barber Academy">
+      <h2 class="h"><span class="line"><span>Agora fica</span></span><span class="line"><span>atrás dela.</span></span></h2>
+      <p class="lede"><strong style="color:var(--led)">LBS Barber Academy.</strong> Formamos barbeiros, pelo Método LBS, de Lucas Lima: 17 anos de experiência atrás da cadeira.</p>
+    </section>
+
+    <section class="panel" data-l="7" data-name="Formação" aria-label="Da formação à oportunidade">
+      <h2 class="h mid"><span class="line"><span>Da formação à</span></span><span class="line"><span class="y">oportunidade.</span></span></h2>
+      <div class="path" id="path">
+        <svg viewBox="0 0 12 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="0" x2="6" y2="100" stroke="#ffd21f" stroke-width="2" vector-effect="non-scaling-stroke" id="pathLine"/></svg>
+        <div class="step"><b>Aluno</b><span>Curso de barbeiro profissional, exclusivo · Método LBS</span></div>
+        <div class="step"><b>Aluno destaque</b><span>Eric Barber, da LBS Barber Academy</span></div>
+        <div class="step end"><b>Contratado pela casa</b><span>Eric agora integra a equipe Lucas Barbershop (dez/2026)</span></div>
+      </div>
+    </section>
+
+    <section class="panel" data-l="8" data-name="Próxima turma" aria-label="Próxima turma">
+      <h2 class="h"><span class="line"><span>Turmas com</span></span><span class="line"><span class="y">vagas</span></span><span class="line"><span class="y">limitadas.</span></span></h2>
+      <p class="lede">Datas, formato e investimento da próxima turma, direto com a equipe da Academy.</p>
+      <a class="btn solid" data-wa="cursos" data-msg="Olá! Vim pelo site e quero saber da próxima turma da LBS Barber Academy." href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="stack">Quero minha vaga<small>WhatsApp cursos · (85) 98602-5420</small></span></a>
+    </section>
+
+    <section class="panel door" data-l="9" data-name="A porta" aria-label="Contato">
+      <h2 class="h"><span class="line"><span>A porta</span></span><span class="line"><span class="y">acendeu</span></span><span class="line"><span>pra você.</span></span></h2>
+      <div class="ctas">
+        <a class="btn solid" data-wa="servicos" data-msg="Olá! Vim pelo site e quero agendar um horário." href="#"><span>Quero sentar<br><small>corte, barba, Sala VIP · (85) 98702-9338</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+        <a class="btn ghost" data-wa="cursos" data-msg="Olá! Vim pelo site e quero saber da próxima turma da LBS Barber Academy." href="#"><span>Quero ficar atrás dela<br><small>LBS Barber Academy · (85) 98602-5420</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+      </div>
+      <p class="foot">Lucas Barbershop · desde 2009 · Av. Rogaciano Leite, 2850 e Rua Padre Francisco Pita, 380, Fortaleza/CE · <a href="https://www.instagram.com/lucasbarbershopofc/" target="_blank" rel="noopener">@lucasbarbershopofc</a><br>Prévia conceito não oficial, feita pela Amity Luna Studio. <button class="ground" data-go="0">Descer ao térreo</button></p>
+    </section>
+  </main>
+
+  <button class="continue" id="cont" aria-label="Continuar: subir um nível"><span id="contLabel">continuar</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="#ffd21f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="led-frame" id="led" aria-hidden="true"></div>
+  <p class="sr" aria-live="polite" id="live"></p>
 </div>
 
-<div class="led-frame" id="ledFrame" aria-hidden="true"></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script>
 (function(){
-  "use strict";
-  var MAX = 5;
-  var STEP = 13;
-  var level = 0;
-  var pumping = false;
-  var interacted = false;
-  var spun = false;
-  var holdTimer = null, holdInterval = null;
+"use strict";
+var WA = {servicos:'5585987029338', cursos:'5585986025420'};
+document.querySelectorAll('[data-wa]').forEach(function(a){
+  a.href = 'https://wa.me/' + WA[a.dataset.wa] + '?text=' + encodeURIComponent(a.dataset.msg);
+  a.target = '_blank'; a.rel = 'noopener';
+});
 
-  var wrap    = document.getElementById('chairWrap');
-  var top     = document.getElementById('chairTop');
-  var pedalL  = document.getElementById('layerPedal');
-  var glow    = document.getElementById('pedalGlow');
-  var hit     = document.getElementById('pedalHit');
-  var shadow  = document.getElementById('chairShadow');
-  var choice  = document.getElementById('choice');
-  var picked  = document.getElementById('picked');
-  var frame   = document.getElementById('ledFrame');
-  var contBtn = document.getElementById('btnContinue');
-  var ticks   = document.querySelectorAll('.level i');
-  var hasGsap = typeof window.gsap !== 'undefined';
+var $ = function(id){ return document.getElementById(id); };
+var MAX = 9, SPIN_FROM = 6, SPIN_TO = 8;
+var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+var level = 0, busy = false, touched = false;
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var G = window.gsap;
+var desktop = function(){ return window.innerWidth >= 900; };
+var chair = $('chair'), seat = $('seat'), pedal = $('pedal'), pglow = $('pglow'), pose = $('pose'), flip = $('flip'), shadow = $('shadow');
+var track = $('track'), tint = $('tint'), led = $('led'), rail = $('rail');
 
-  if(hasGsap) gsap.set(top, {transformOrigin:'50% 60%'});
+if(G && window.CustomEase){
+  G.registerPlugin(CustomEase);
+  CustomEase.create('lift', 'M0,0 C0.1,0 0.16,1.16 0.3,1.08 0.42,1.01 0.56,0.99 1,1');   /* o tranco do pistão */
+  CustomEase.create('glide', 'M0,0 C0.16,1 0.3,1 1,1');                                  /* expo-out da casa */
+  CustomEase.create('drop', 'M0,0 C0.5,0 0.75,0.4 1,1');
+} else if(G){ /* fallback se o plugin não carregar */
+  G.registerEase('lift', G.parseEase('back.out(1.5)'));
+  G.registerEase('glide', G.parseEase('expo.out'));
+  G.registerEase('drop', G.parseEase('power2.in'));
+}
 
-  var segs = [];
-  function buildFrame(){
-    var W = window.innerWidth, H = window.innerHeight, inset = 10, t = 4;
-    var per = [];
-    var nTop = Math.max(6, Math.round(W/46)), nSide = Math.max(8, Math.round(H/46));
-    var i, x, y;
-    for(i=0;i<nTop;i++){ x = inset + (W-2*inset)*(i/(nTop-1)); per.push([x, inset, 'h']); }
-    for(i=1;i<nSide;i++){ y = inset + (H-2*inset)*(i/(nSide-1)); per.push([W-inset, y, 'v']); }
-    for(i=nTop-2;i>=0;i--){ x = inset + (W-2*inset)*(i/(nTop-1)); per.push([x, H-inset, 'h']); }
-    for(i=nSide-2;i>=1;i--){ y = inset + (H-2*inset)*(i/(nSide-1)); per.push([inset, y, 'v']); }
-    frame.innerHTML = '';
-    segs = per.map(function(p){
-      var d = document.createElement('div');
-      d.className = 'led-seg';
-      if(p[2]==='h'){ d.style.width='26px'; d.style.height=t+'px'; d.style.left=(p[0]-13)+'px'; d.style.top=(p[1]-t/2)+'px'; }
-      else{ d.style.height='26px'; d.style.width=t+'px'; d.style.left=(p[0]-t/2)+'px'; d.style.top=(p[1]-13)+'px'; }
-      frame.appendChild(d);
-      return d;
+/* palavra LED */
+var word = 'autoestima', lw = $('ledword');
+word.split('').forEach(function(c){ var b = document.createElement('b'); b.textContent = c; b.setAttribute('aria-hidden','true'); lw.appendChild(b); });
+var letters = lw.querySelectorAll('b');
+
+/* marcas de andar na parede */
+var FLOOR = 100;
+for(var k=0;k<=MAX;k++){
+  var m = document.createElement('div'); m.className = 'floor-mark';
+  m.textContent = 'N' + k;
+  m.style.top = 'calc(1000px + 46% - ' + (k*FLOOR) + 'px)';
+  track.appendChild(m);
+}
+
+/* trilho */
+var railBtns = [];
+for(var r=0;r<=MAX;r++){
+  var b = document.createElement('button');
+  b.innerHTML = '<i></i>';
+  b.setAttribute('aria-label', 'Nível ' + r + ': ' + panels[r].dataset.name);
+  (function(n){ b.addEventListener('click', function(){ mark(); go(n); }); })(r);
+  rail.appendChild(b); railBtns.push(b);
+  if(r === 5){ var g = document.createElement('div'); g.className = 'gap'; rail.appendChild(g); }
+}
+
+/* moldura LED */
+var segs = [];
+function buildLed(){
+  var W = led.clientWidth, H = led.clientHeight, t = 3, L = 22, per = [], i;
+  var nx = Math.max(6, Math.round(W/40)), ny = Math.max(8, Math.round(H/40));
+  for(i=0;i<nx;i++) per.push([W*(i/(nx-1)), 0, 'h']);
+  for(i=1;i<ny;i++) per.push([W, H*(i/(ny-1)), 'v']);
+  for(i=nx-2;i>=0;i--) per.push([W*(i/(nx-1)), H, 'h']);
+  for(i=ny-2;i>=1;i--) per.push([0, H*(i/(ny-1)), 'v']);
+  led.innerHTML = '';
+  segs = per.map(function(p){
+    var d = document.createElement('div'); d.className = 'led-seg';
+    if(p[2]==='h'){ d.style.cssText = 'width:'+L+'px;height:'+t+'px;left:'+(p[0]-L/2)+'px;top:'+(p[1]-t/2)+'px'; }
+    else { d.style.cssText = 'width:'+t+'px;height:'+L+'px;left:'+(p[0]-t/2)+'px;top:'+(p[1]-L/2)+'px'; }
+    led.appendChild(d); return d;
+  });
+}
+function paintLed(){
+  var lit = Math.round(segs.length * (level/MAX));
+  segs.forEach(function(s,i){ s.classList.toggle('on', i < lit); });
+  led.classList.toggle('full', level >= MAX);
+}
+buildLed();
+window.addEventListener('resize', function(){ buildLed(); paintLed(); poseChair(true); });
+
+/* pose da cadeira por nível */
+function smallScale(){ return desktop() ? 1 : 0.54; }
+function poseChair(instant){
+  var s = level === 0 ? 1 : smallScale();
+  var rise = -level * (desktop() ? 9 : 8);
+  var d = instant || !G ? 0 : 1;
+  if(G){
+    G.to(pose, {scale:s, duration:.9*d, ease:'glide'});
+    G.to(seat, {y:rise, duration:.5*d, ease:'lift'});
+    G.to(shadow, {scaleX:1 - level*0.025, opacity:1 - level*0.05, duration:.5*d});
+  } else {
+    pose.style.transform = 'scale(' + s + ')';
+    seat.style.transform = 'translateY(' + rise + 'px)';
+  }
+}
+
+function pressPedal(){
+  if(!G) return;
+  G.timeline().to(pedal, {rotation:3.4, y:3, transformOrigin:'56% 67%', duration:.09, ease:'drop'})
+              .to(pedal, {rotation:0, y:0, duration:.3, ease:'lift'});
+  G.fromTo(pglow, {opacity:.9}, {opacity:0, duration:.5, ease:'glide'});
+}
+
+function mark(){
+  if(touched) return;
+  touched = true;
+  chair.classList.remove('hinting');
+  document.body.classList.add('touched');
+}
+
+function setFace(n, d){
+  var back = n >= SPIN_FROM && n <= SPIN_TO;
+  if(back === chair.classList.contains('back')) return;
+  if(!G || reduce){ chair.classList.toggle('back', back); G && G.set(flip, {scaleX: back ? -1 : 1}); return; }
+  /* o giro físico: meia volta, troca de face no perfil */
+  var sx = back ? -1 : 1;
+  G.timeline()
+    .to(flip, {scaleX:0, y:-10, duration:.34, ease:'drop', onComplete:function(){ chair.classList.toggle('back', back); }})
+    .to(flip, {scaleX:sx, y:0, duration:.62, ease:'lift'});
+  G.to(tint, {opacity: n >= SPIN_FROM ? 1 : 0, duration:1.1, ease:'glide'});
+}
+
+function lines(p){ return p.querySelectorAll('.line > span'); }
+
+function enterExtras(n, p){
+  if(!G || reduce){
+    if(n === 2) p.querySelectorAll('.vip li').forEach(function(li){ li.classList.add('lit'); });
+    return;
+  }
+  if(n === 2){
+    var lis = p.querySelectorAll('.vip li');
+    lis.forEach(function(li){ li.classList.remove('lit'); });
+    lis.forEach(function(li, i){ G.delayedCall(.45 + i*.11, function(){ li.classList.add('lit'); }); });
+  }
+  if(n === 3){
+    G.fromTo('#card', {rotationX:58, rotationZ:-6, y:40, opacity:0}, {rotationX:0, rotationZ:-2, y:0, opacity:1, duration:1.1, ease:'lift', delay:.2});
+    G.fromTo('#shine', {xPercent:-60}, {xPercent:60, duration:1.4, ease:'glide', delay:.9});
+  }
+  if(n === 4){
+    p.querySelectorAll('.score').forEach(function(el, i){
+      var o = {v:0}, to = parseFloat(el.dataset.to);
+      G.to(o, {v:to, duration:1.2, delay:.25 + i*.15, ease:'glide', onUpdate:function(){ el.textContent = o.v.toFixed(1).replace('.', ','); }});
     });
   }
-  buildFrame();
-  window.addEventListener('resize', function(){ buildFrame(); paintLed(); });
-
-  function paintLed(){
-    var lit = Math.round(segs.length * (level/MAX));
-    segs.forEach(function(s,i){ s.classList.toggle('on', i < lit); });
-    ticks.forEach(function(t,i){ t.classList.toggle('on', i < level); });
-    frame.classList.toggle('full', level >= MAX);
+  if(n === 7){
+    G.fromTo('#pathLine', {attr:{y2:0}}, {attr:{y2:100}, duration:1.3, ease:'glide', delay:.35});
+    G.fromTo(p.querySelectorAll('.step'), {opacity:0, x:-12}, {opacity:1, x:0, duration:.6, stagger:.28, ease:'glide', delay:.35});
   }
+  if(n === 9){ doorChase(); }
+}
 
-  function topTransform(){
-    var s = 'translateY(' + (-level * STEP) + 'px) scale(' + (1 + level * 0.006) + ')';
-    if(spun) s += ' rotateY(180deg)';
-    return s;
+function doorChase(){
+  if(!G || reduce){ segs.forEach(function(s){ s.classList.add('on'); }); return; }
+  segs.forEach(function(s){ s.classList.remove('on'); });
+  segs.forEach(function(s, i){ G.delayedCall(i * (1.1/segs.length), function(){ s.classList.add('on'); }); });
+  G.delayedCall(1.25, function(){ G.fromTo(led, {opacity:.4}, {opacity:1, duration:.5, ease:'glide', repeat:1, yoyo:false}); });
+}
+
+function updateChrome(){
+  $('floorNum').textContent = (level < 10 ? '0' : '') + level;
+  $('floorName').textContent = panels[level].dataset.name;
+  railBtns.forEach(function(b, i){ b.classList.toggle('now', i === level); b.classList.toggle('done', i < level); });
+  var last = level === MAX;
+  $('cont').classList.toggle('up', last);
+  $('contLabel').textContent = last ? 'voltar ao térreo' : (level === 5 ? 'girar a cadeira' : 'continuar');
+  $('cont').setAttribute('aria-label', last ? 'Voltar ao térreo' : 'Continuar: subir um nível');
+  $('live').textContent = 'Nível ' + level + ': ' + panels[level].dataset.name;
+  panels.forEach(function(p, i){ p.setAttribute('aria-hidden', i === level ? 'false' : 'true'); p.inert = i !== level; });
+}
+
+function go(n){
+  n = Math.max(0, Math.min(MAX, n));
+  if(n === level || busy) return;
+  var dir = n > level ? 1 : -1, from = panels[level], to = panels[n];
+  busy = true;
+  level = n;
+  if(dir > 0) pressPedal();
+  poseChair(false);
+  paintLed();
+  setFace(n, dir);
+  updateChrome();
+
+  if(!G || reduce){
+    from.classList.remove('on'); to.classList.add('on');
+    if(G) G.set(track, {y: n*FLOOR});
+    else track.style.transform = 'translateY(' + n*FLOOR + 'px)';
+    enterExtras(n, to);
+    setTimeout(function(){ busy = false; }, reduce ? 250 : 120);
+    return;
   }
+  /* subir = o mundo desce */
+  G.to(track, {y: n*FLOOR, duration:.9, ease:'lift'});
+  G.to(from, {y: dir*70, opacity:0, duration:.38, ease:'drop', onComplete:function(){
+    from.classList.remove('on'); G.set(from, {clearProps:'y,opacity'});
+  }});
+  to.classList.add('on');
+  G.fromTo(to, {y: -dir*60, opacity:0}, {y:0, opacity:1, duration:.8, ease:'glide', delay:.22});
+  G.fromTo(lines(to), {yPercent: dir > 0 ? -105 : 105}, {yPercent:0, duration:.8, stagger:.09, ease:'glide', delay:.3});
+  var rest = to.querySelectorAll('.lede, .index, .where, .btn, .units, .small, .quote, .since, .ctas, .foot');
+  if(rest.length) G.fromTo(rest, {opacity:0}, {opacity:1, duration:.6, stagger:.07, ease:'glide', delay:.55});
+  enterExtras(n, to);
+  G.delayedCall(.72, function(){ busy = false; });
+}
 
-  function applyLevel(instant){
-    var y = -level * STEP;
-    if(hasGsap && !instant){
-      gsap.to(top,  {y:y, scale:1 + level * 0.006, duration:.38, ease:'back.out(2.2)'});
-      gsap.to(wrap, {y:y * 0.3, duration:.38, ease:'back.out(2.2)'});
-      gsap.to(shadow, {scaleX:1 - level * 0.03, opacity:1 - level * 0.09, duration:.38});
-    } else if(hasGsap && instant){
-      gsap.set(top, {y:y, scale:1 + level * 0.006});
-      gsap.set(wrap, {y:y * 0.3});
-      gsap.set(shadow, {scaleX:1 - level * 0.03, opacity:1 - level * 0.09});
-    } else {
-      top.style.transform = topTransform();
-      wrap.style.transform = 'translateY(' + (y * 0.3) + 'px)';
-      shadow.style.transform = 'scaleX(' + (1 - level * 0.03) + ')';
-      shadow.style.opacity = String(1 - level * 0.09);
-    }
-    paintLed();
-  }
+/* ---------- entradas ---------- */
+var hold = null, holdIv = null;
+$('pedalHit').addEventListener('pointerdown', function(e){
+  e.preventDefault(); mark();
+  if(level === MAX){ go(0); return; }
+  go(level + 1);
+  hold = setTimeout(function(){ holdIv = setInterval(function(){ if(level < MAX) go(level + 1); }, 780); }, 450);
+});
+['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+  $('pedalHit').addEventListener(ev, function(){ clearTimeout(hold); clearInterval(holdIv); });
+});
+$('pedalHit').addEventListener('keydown', function(e){
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); mark(); go(level + 1); }
+});
 
-  function pressPedal(){
-    if(hasGsap){
-      gsap.timeline()
-        .to(pedalL, {rotation:3.2, y:3, transformOrigin:'56% 67%', duration:.09, ease:'power2.in'})
-        .to(pedalL, {rotation:0, y:0, duration:.24, ease:'elastic.out(1.1,.45)'});
-      gsap.fromTo(glow, {opacity:.85}, {opacity:0, duration:.45, ease:'power1.out'});
-    } else {
-      pedalL.style.transform = 'translateY(3px)';
-      glow.style.opacity = '.8';
-      setTimeout(function(){ pedalL.style.transform = ''; glow.style.opacity = ''; }, 160);
-    }
-  }
+$('cont').addEventListener('click', function(){ mark(); go(level === MAX ? 0 : level + 1); });
+document.querySelectorAll('[data-go]').forEach(function(b){
+  b.addEventListener('click', function(){ mark(); var n = +b.dataset.go; if(busy){ busy = false; } go(n); });
+});
 
-  function revealChoice(){
-    if(choice.dataset.shown) return;
-    choice.dataset.shown = '1';
-    if(hasGsap){
-      gsap.to(choice, {opacity:1, visibility:'visible', y:0, duration:.55, ease:'power3.out', delay:.15});
-      gsap.to('.command', {opacity:.35, duration:.5});
-    } else {
-      choice.style.opacity='1'; choice.style.visibility='visible'; choice.style.transform='none';
-    }
-  }
+/* rolar sobe a cadeira */
+var acc = 0, accT = null;
+window.addEventListener('wheel', function(e){
+  if(busy){ acc = 0; return; }
+  acc += e.deltaY;
+  clearTimeout(accT); accT = setTimeout(function(){ acc = 0; }, 160);
+  if(acc > 35){ acc = 0; mark(); go(level + 1); }
+  else if(acc < -35){ acc = 0; mark(); go(level - 1); }
+}, {passive:true});
 
-  function clearHints(){
-    if(interacted) return;
-    interacted = true;
-    wrap.classList.remove('hinting');
-    document.body.classList.add('hints-off');
-  }
+/* deslizar sobe a cadeira */
+var ty = null, tx = null, tt = 0;
+window.addEventListener('touchstart', function(e){ ty = e.touches[0].clientY; tx = e.touches[0].clientX; tt = Date.now(); }, {passive:true});
+window.addEventListener('touchmove', function(e){ if(e.cancelable && !e.target.closest('a,button')) e.preventDefault(); }, {passive:false});
+window.addEventListener('touchend', function(e){
+  if(ty === null) return;
+  var t = e.changedTouches[0], dy = ty - t.clientY, dx = tx - t.clientX;
+  ty = null;
+  if(Math.abs(dy) < 40 || Math.abs(dy) < Math.abs(dx)) return;
+  mark();
+  go(level + (dy > 0 ? 1 : -1));
+}, {passive:true});
 
-  function stepUp(){
-    if(level < MAX){ level++; applyLevel(false); }
-    else if(hasGsap){
-      gsap.fromTo(top, {y:-MAX*STEP-3}, {y:-MAX*STEP, duration:.3, ease:'back.out(3)'});
-    }
-    if(level >= 1) revealChoice();
-  }
+window.addEventListener('keydown', function(e){
+  if(e.target.closest && e.target.closest('a,button') && (e.key === ' ' || e.key === 'Enter')) return;
+  if(['ArrowDown','PageDown',' '].indexOf(e.key) > -1){ e.preventDefault(); mark(); go(level + 1); }
+  else if(['ArrowUp','PageUp'].indexOf(e.key) > -1){ e.preventDefault(); mark(); go(level - 1); }
+  else if(e.key === 'Home'){ mark(); go(0); }
+  else if(e.key === 'End'){ mark(); go(MAX); }
+});
 
-  function stepDown(){
-    if(level > 0){ level--; applyLevel(false); }
-  }
-
-  function pump(source){
-    if(source !== 'auto') clearHints();
-    if(pumping) return;
-    pumping = true;
-    pressPedal();
-    stepUp();
-    setTimeout(function(){ pumping = false; }, 190);
-  }
-
-  hit.addEventListener('pointerdown', function(e){
-    e.preventDefault();
-    pump('pedal');
-    holdTimer = setTimeout(function(){
-      holdInterval = setInterval(function(){ pump('pedal'); }, 210);
-    }, 380);
+/* ---------- abertura ---------- */
+function lightWord(){
+  letters.forEach(function(l, i){
+    if(G && !reduce) G.delayedCall(i * .07, function(){ l.classList.add('lit'); });
+    else l.classList.add('lit');
   });
-  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
-    hit.addEventListener(ev, function(){
-      clearTimeout(holdTimer); clearInterval(holdInterval);
-      holdTimer = holdInterval = null;
+}
+function demoPump(){
+  /* a cadeira bombeia sozinha uma vez: ensina o gesto sem tutorial */
+  if(touched || level !== 0) { lightWord(); return; }
+  pressPedal();
+  if(G && !reduce){
+    G.timeline().to(seat, {y:-16, duration:.22, ease:'lift'}).to(seat, {y:0, duration:.7, ease:'glide', delay:.35});
+    segs.slice(0, Math.ceil(segs.length/MAX)).forEach(function(s, i){
+      G.delayedCall(i*.04, function(){ s.classList.add('on'); });
+      G.delayedCall(1.2 + i*.02, function(){ if(level === 0) s.classList.remove('on'); });
     });
-  });
-  hit.addEventListener('keydown', function(e){
-    if(e.code === 'Space' || e.code === 'Enter'){ e.preventDefault(); pump('pedal'); }
-  });
-
-  /* Rolar também funciona: roda do mouse / trackpad */
-  var wheelAcc = 0;
-  window.addEventListener('wheel', function(e){
-    wheelAcc += e.deltaY;
-    if(wheelAcc > 40){ wheelAcc = 0; pump('scroll'); }
-    else if(wheelAcc < -40){ wheelAcc = 0; clearHints(); stepDown(); }
-  }, {passive:true});
-
-  /* Deslizar também funciona: swipe pra cima sobe, pra baixo desce */
-  var touchY = null;
-  window.addEventListener('touchstart', function(e){
-    touchY = e.touches[0].clientY;
-  }, {passive:true});
-  window.addEventListener('touchmove', function(e){
-    if(touchY === null) return;
-    var y = e.touches[0].clientY;
-    var dy = touchY - y;
-    if(dy > 55){ touchY = y; pump('touch'); }
-    else if(dy < -55){ touchY = y; clearHints(); stepDown(); }
-    if(e.cancelable) e.preventDefault();
-  }, {passive:false});
-  window.addEventListener('touchend', function(){ touchY = null; }, {passive:true});
-
-  window.addEventListener('keydown', function(e){
-    if(e.code === 'ArrowDown'){ pump('key'); }
-    else if(e.code === 'ArrowUp'){ clearHints(); stepDown(); }
-  });
-
-  /* Saída óbvia: continuar leva direto ao topo e à escolha */
-  var skipping = false;
-  contBtn.addEventListener('click', function(){
-    clearHints();
-    if(skipping) return;
-    if(level >= MAX){ revealChoice(); return; }
-    skipping = true;
-    var iv = setInterval(function(){
-      pressPedal();
-      stepUp();
-      if(level >= MAX){ clearInterval(iv); skipping = false; }
-    }, 140);
-  });
-
-  function choose(side){
-    var msg = side === 'sit'
-      ? 'Você <b>sentou</b>. A cadeira é sua.'
-      : 'Você ficou <b>atrás dela</b>. É daqui que se faz barbeiro.';
-    picked.innerHTML = msg;
-    if(hasGsap){
-      gsap.to(choice, {opacity:0, y:10, duration:.35, ease:'power2.in',
-        onComplete:function(){ choice.style.visibility='hidden'; }});
-      gsap.to(picked, {opacity:1, visibility:'visible', duration:.5, delay:.3});
-      if(side === 'behind'){
-        spun = true;
-        gsap.to(top, {rotationY:180, duration:.9, ease:'power3.inOut', delay:.25});
-      }
-    } else {
-      choice.style.display='none';
-      picked.style.opacity='1'; picked.style.visibility='visible';
-      if(side === 'behind'){
-        spun = true;
-        top.style.transition = 'transform .9s ease';
-        top.style.transform = topTransform();
-      }
-    }
   }
-  document.getElementById('btnSit').addEventListener('click', function(){ choose('sit'); });
-  document.getElementById('btnBehind').addEventListener('click', function(){ choose('behind'); });
+  lightWord();
+}
 
-  window.addEventListener('load', function(){
-    applyLevel(true); paintLed();
-    if(hasGsap){
-      gsap.from('.wall', {y:18, opacity:0, duration:.8, ease:'power3.out'});
-      gsap.from('.brand', {opacity:0, duration:.9, delay:.15});
-      gsap.from('.command', {opacity:0, y:8, duration:.7, delay:.35});
-      gsap.from('.continue', {opacity:0, duration:.7, delay:.5});
-    }
-    /* Demonstração automática: a cadeira bombeia sozinha uma vez */
-    setTimeout(function(){ pump('auto'); }, 1050);
-  });
+updateChrome(); paintLed(); poseChair(true);
+if(G && !reduce){
+  G.from(lines(panels[0]), {yPercent:105, duration:.9, stagger:.09, ease:'glide'});
+  G.from('.command, .skip, .notice', {opacity:0, duration:.7, stagger:.08, delay:.45, ease:'glide'});
+  G.from(pose, {y:40, opacity:0, duration:1.1, ease:'glide'});
+}
+setTimeout(demoPump, 1000);
 })();
 </script>
 </body>
