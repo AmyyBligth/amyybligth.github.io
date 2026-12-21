@@ -47,17 +47,21 @@ nav{position:fixed; top:0; left:0; right:0; z-index:50; display:flex; justify-co
 .hero-kicker{font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:var(--gold); text-align:center; z-index:5}
 .hero-kicker::before,.hero-kicker::after{content:"—"; opacity:.5; margin:0 10px}
 .hero-word{font-family:var(--serif); font-weight:900; line-height:.82; text-align:center; text-transform:uppercase;
-  font-size:clamp(88px,24vw,340px); letter-spacing:-.01em; position:relative; z-index:1; margin-top:6px;
+  font-size:clamp(88px,24vw,340px); letter-spacing:-.01em; position:relative; z-index:1; margin-top:0;
   background:linear-gradient(180deg,#f7ead2 20%, #dcb287 58%, #8a5a2e 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
-.hero-word-front{position:absolute; left:50%; transform:translateX(-50%); top:110px; z-index:4; pointer-events:none;
+.word-stack{position:relative; margin-top:6px}
+.hero-word-front{position:absolute; inset:0; z-index:4; pointer-events:none;
   font-family:var(--serif); font-weight:900; line-height:.82; text-align:center; text-transform:uppercase;
-  font-size:clamp(88px,24vw,340px); letter-spacing:-.01em; color:transparent; -webkit-text-stroke:1.5px rgba(243,227,203,.34)}
+  font-size:clamp(88px,24vw,340px); letter-spacing:-.01em; color:transparent; -webkit-text-stroke:1.5px rgba(243,227,203,.34); margin-top:0}
 .hero-sub{margin-top:14px; font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(22px,4.6vw,40px); color:var(--cream); z-index:5; text-align:center}
 .hero-sub b{color:var(--gold); font-weight:600}
-.cup-wrap{position:relative; z-index:3; width:min(560px,88vw); margin-top:clamp(-120px,-13vw,-46px)}
+.cup-scroll{position:relative; z-index:3; width:min(560px,88vw); margin-top:clamp(-120px,-13vw,-46px)}
+.cup-wrap{position:relative; width:100%}
+.cup-inner{animation:cupIn 1.3s cubic-bezier(.2,.8,.2,1) .25s backwards}
+@keyframes cupIn{from{opacity:0; transform:translateY(70px) scale(.95)} to{opacity:1; transform:translateY(0) scale(1)}}
 .cup{width:100%;
-  -webkit-mask-image:radial-gradient(78% 74% at 50% 46%, #000 58%, transparent 98%);
-          mask-image:radial-gradient(78% 74% at 50% 46%, #000 58%, transparent 98%);
+  -webkit-mask-image:radial-gradient(74% 72% at 50% 46%, #000 42%, transparent 94%);
+          mask-image:radial-gradient(74% 72% at 50% 46%, #000 42%, transparent 94%);
   filter:saturate(1.06) contrast(1.03)}
 .cup-shadow{position:absolute; left:50%; bottom:2%; transform:translateX(-50%); width:64%; height:34px; border-radius:50%;
   background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.65), transparent 70%); z-index:-1}
@@ -72,7 +76,7 @@ nav{position:fixed; top:0; left:0; right:0; z-index:50; display:flex; justify-co
 .scroll-hint{display:flex; align-items:center; gap:10px}
 .scroll-hint span{display:block; width:44px; height:1px; background:var(--gold); transform-origin:left; animation:hint 2.4s ease-in-out infinite}
 @keyframes hint{0%,100%{transform:scaleX(.45); opacity:.5}50%{transform:scaleX(1); opacity:1}}
-@media(max-width:640px){.hero-meta div:last-child{display:none} .cup-wrap{margin-top:-38px}}
+@media(max-width:640px){.hero-meta div:last-child{display:none} .cup-scroll{margin-top:-38px}}
 .marquee{overflow:hidden; border-top:1px solid rgba(234,182,118,.22); border-bottom:1px solid rgba(234,182,118,.22);
   padding:16px 0; margin-top:8px; position:relative; z-index:5; background:rgba(28,13,5,.35)}
 .marquee-track{display:flex; gap:0; width:max-content; animation:marq 30s linear infinite; will-change:transform}
@@ -143,17 +147,23 @@ footer .f-logo{font-family:var(--serif); font-weight:900; letter-spacing:.34em; 
 </nav>
 <header class="hero" id="top">
   <p class="hero-kicker">Coffee Atelier · Est. After Dark</p>
-  <h1 class="hero-word" aria-label="NOCTE">NOCTE</h1>
-  <div class="hero-word-front" aria-hidden="true">NOCTE</div>
+  <div class="word-stack">
+    <h1 class="hero-word" aria-label="NOCTE">NOCTE</h1>
+    <div class="hero-word-front" aria-hidden="true">NOCTE</div>
+  </div>
   <div class="bean l" data-depth="26" style="top:24%; left:7%; transform:rotate(-24deg)"></div>
   <div class="bean" data-depth="-38" style="top:17%; right:11%; transform:rotate(30deg)"></div>
   <div class="bean s" data-depth="52" style="top:44%; left:13%; transform:rotate(12deg)"></div>
   <div class="bean" data-depth="-20" style="top:56%; right:7%; transform:rotate(-38deg)"></div>
   <div class="bean s" data-depth="34" style="top:66%; left:5%; transform:rotate(48deg)"></div>
   <div class="bean s" data-depth="-56" style="top:36%; right:20%; transform:rotate(-10deg)"></div>
-  <div class="cup-wrap" id="cupWrap">
-    <img class="cup" id="cupImg" src="assets/hero-cup.webp" alt="A cup of NOCTE coffee erupting in a frozen splash, coffee beans floating around it" fetchpriority="high">
-    <div class="cup-shadow"></div>
+  <div class="cup-scroll" id="cupScroll">
+    <div class="cup-wrap" id="cupWrap">
+      <div class="cup-inner">
+        <img class="cup" id="cupImg" src="assets/hero-cup.webp" alt="A cup of NOCTE coffee erupting in a frozen splash, coffee beans floating around it" fetchpriority="high">
+      </div>
+      <div class="cup-shadow"></div>
+    </div>
   </div>
   <p class="hero-sub">Coffee, <b>after dark.</b></p>
   <div class="hero-meta">
@@ -225,7 +235,6 @@ footer .f-logo{font-family:var(--serif); font-weight:900; letter-spacing:.34em; 
   gsap.from(".hero-kicker", {y:24, opacity:0, duration:.9, ease:"power3.out"});
   gsap.from(".hero-word", {y:70, opacity:0, duration:1.2, ease:"power4.out", delay:.08});
   gsap.from(".hero-word-front", {y:70, opacity:0, duration:1.2, ease:"power4.out", delay:.08});
-  gsap.from("#cupWrap", {y:90, opacity:0, scale:.94, duration:1.3, ease:"power3.out", delay:.28});
   gsap.from(".hero-sub", {y:26, opacity:0, duration:.9, ease:"power3.out", delay:.6});
   gsap.from(".bean", {opacity:0, scale:.4, duration:1, stagger:.07, ease:"back.out(2)", delay:.5});
   gsap.to("#cupImg", {y:-16, rotation:1.1, duration:3.4, ease:"sine.inOut", yoyo:true, repeat:-1});
@@ -239,7 +248,7 @@ footer .f-logo{font-family:var(--serif); font-weight:900; letter-spacing:.34em; 
     });
     gsap.to("#cupWrap", {x: nx * -12, duration:1, ease:"power2.out", overwrite:"auto"});
   });
-  gsap.to("#cupWrap", {yPercent:16, rotation:-2.5, ease:"none",
+  gsap.to("#cupScroll", {yPercent:16, rotation:-2.5, ease:"none",
     scrollTrigger:{trigger:".hero", start:"top top", end:"bottom top", scrub:1}});
   gsap.to(".hero-word, .hero-word-front", {yPercent:-26, ease:"none",
     scrollTrigger:{trigger:".hero", start:"top top", end:"bottom top", scrub:1}});
