@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Lucas Barbershop — Suba a cadeira</title>
+<style>
+  :root{
+    --led:#ffd21f;
+    --led-soft:rgba(255,210,31,.55);
+    --ink:#f5efe4;
+    --muted:#b9ac93;
+    --bg:#070605;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Georgia","Times New Roman",serif;
+    overflow:hidden;
+    user-select:none;
+    -webkit-user-select:none;
+    touch-action:manipulation;
+  }
+  .scene{
+    position:fixed; inset:0;
+    background:
+      radial-gradient(120% 55% at 50% 30%, rgba(255,196,64,.14), rgba(0,0,0,0) 55%),
+      radial-gradient(90% 60% at 50% 108%, rgba(120,72,20,.20), rgba(0,0,0,0) 60%),
+      linear-gradient(180deg,#0d0b09 0%, #080706 52%, #050404 100%);
+  }
+  .scene::before{
+    content:""; position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 2px, transparent 2px 46px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.016) 0 2px, transparent 2px 92px);
+    mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 88%);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 88%);
+  }
+  .floor{
+    position:absolute; left:0; right:0; bottom:0; height:19%;
+    background:linear-gradient(180deg, rgba(60,42,20,0), rgba(46,32,16,.55) 30%, #17100a 100%);
+    border-top:1px solid rgba(255,210,31,.07);
+  }
+  .floor::after{
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 2px, transparent 2px 64px);
+  }
+  .beam{
+    position:absolute; left:50%; top:-4%; width:130%; height:64%;
+    transform:translateX(-50%);
+    background:radial-gradient(50% 100% at 50% 0%, rgba(255,214,90,.13), rgba(255,214,90,0) 70%);
+    pointer-events:none;
+  }
+  .led-frame{position:fixed; inset:10px; pointer-events:none; z-index:40}
+  .led-seg{position:absolute; background:#241d08; border-radius:99px; transition:background .35s ease, box-shadow .35s ease}
+  .led-seg.on{
+    background:var(--led);
+    box-shadow:0 0 10px 2px var(--led-soft), 0 0 26px 6px rgba(255,210,31,.22);
+  }
+  .led-frame.full .led-seg{box-shadow:0 0 14px 3px var(--led-soft), 0 0 40px 10px rgba(255,210,31,.30)}
+  .copy{
+    position:absolute; left:0; right:0; top:6.5%; z-index:20;
+    text-align:center; padding:0 30px;
+  }
+  .brand{
+    font-family:Verdana, Geneva, sans-serif;
+    font-size:10.5px; letter-spacing:.32em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:14px; text-indent:.32em;
+    white-space:nowrap;
+  }
+  .brand b{color:var(--led); font-weight:700}
+  .wall{
+    font-size:clamp(27px, 7.6vw, 34px);
+    line-height:1.16; font-weight:700; letter-spacing:.01em;
+    text-shadow:0 2px 22px rgba(0,0,0,.8);
+  }
+  .wall .hl{color:var(--led); font-style:italic}
+  .command{
+    margin-top:16px;
+    font-family:Verdana, Geneva, sans-serif;
+    font-size:13px; letter-spacing:.30em; text-transform:uppercase; text-indent:.30em;
+    color:var(--ink); opacity:.92;
+  }
+  .command::after{
+    content:""; display:block; width:44px; height:2px; margin:10px auto 0;
+    background:var(--led); box-shadow:0 0 12px var(--led-soft);
+  }
+  .stage{
+    position:absolute; left:0; right:0; bottom:0; top:0; z-index:10;
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  .chair-wrap{
+    position:relative;
+    width:118vw; max-width:520px;
+    height:76vh; min-height:520px;
+    display:flex; align-items:flex-end; justify-content:center;
+    will-change:transform;
+  }
+  .chair-shadow{
+    position:absolute; bottom:2.2%; left:50%; transform:translateX(-50%);
+    width:72%; height:34px; border-radius:50%;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.85), rgba(0,0,0,0) 70%);
+  }
+  svg.chair{width:100%; height:100%; overflow:visible; display:block}
+  .pedal-hit{
+    position:absolute; z-index:30;
+    left:80%; transform:translateX(-50%);
+    bottom:7%; width:180px; height:76px;
+    background:transparent; border:0; cursor:pointer;
+    border-radius:20px;
+  }
+  .pedal-hit:focus-visible{outline:2px solid var(--led); outline-offset:4px}
+  .pedal-glow{
+    position:absolute; left:80%; bottom:10%; transform:translateX(-50%);
+    width:150px; height:26px; border-radius:50%;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(255,210,31,.5), rgba(255,210,31,0) 70%);
+    opacity:0; pointer-events:none; z-index:25;
+  }
+  .level{
+    position:absolute; right:22px; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:7px; z-index:20;
+  }
+  .level i{
+    width:5px; height:22px; border-radius:99px; background:#2a2113;
+    transition:background .3s, box-shadow .3s;
+  }
+  .level i.on{background:var(--led); box-shadow:0 0 10px 2px var(--led-soft)}
+  .choice{
+    position:absolute; left:0; right:0; bottom:0; z-index:35;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    padding:34px 26px 9.5%;
+    background:linear-gradient(180deg, rgba(5,4,3,0) 0%, rgba(5,4,3,.78) 34%, rgba(5,4,3,.94) 100%);
+    opacity:0; visibility:hidden; transform:translateY(16px);
+  }
+  .choice .q{
+    font-family:Verdana, Geneva, sans-serif;
+    font-size:11px; letter-spacing:.34em; text-transform:uppercase; text-indent:.34em;
+    color:var(--ink); margin-bottom:2px; text-align:center;
+    text-shadow:0 2px 10px rgba(0,0,0,.95);
+  }
+  .choice button{
+    width:100%; max-width:330px;
+    padding:16px 18px; border-radius:14px; cursor:pointer;
+    font-family:Georgia, serif; font-size:19px; font-weight:700;
+    letter-spacing:.01em;
+    transition:transform .15s ease, background .2s ease, color .2s ease;
+  }
+  .choice button:active{transform:scale(.975)}
+  .btn-sit{
+    background:var(--led); color:#171106; border:1px solid var(--led);
+    box-shadow:0 6px 30px rgba(255,210,31,.28);
+  }
+  .btn-behind{
+    background:rgba(10,8,6,.72); color:var(--ink);
+    border:1px solid rgba(255,210,31,.55);
+    backdrop-filter:blur(3px);
+  }
+  .btn-behind small, .btn-sit small{
+    display:block; margin-top:3px;
+    font-family:Verdana, Geneva, sans-serif; font-size:10.5px; font-weight:400;
+    letter-spacing:.18em; text-transform:uppercase; opacity:.75;
+  }
+  .picked{
+    position:absolute; left:0; right:0; bottom:13.5%; z-index:35;
+    text-align:center; padding:0 30px;
+    font-size:20px; font-style:italic; color:var(--ink);
+    opacity:0; visibility:hidden;
+    text-shadow:0 2px 16px rgba(0,0,0,.9);
+  }
+  .picked b{color:var(--led); font-style:normal}
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="beam"></div>
+  <div class="floor"></div>
+
+  <div class="copy">
+    <div class="brand">Lucas <b>Barbershop</b> · desde 2009</div>
+    <h1 class="wall">Seu sucesso começa com a sua <span class="hl">autoestima</span>.</h1>
+    <div class="command">Bombeia o pedal</div>
+  </div>
+
+  <div class="level" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <div class="stage">
+    <div class="chair-wrap" id="chairWrap">
+      <div class="chair-shadow" id="chairShadow"></div>
+
+      <svg class="chair" viewBox="0 0 400 560" role="img" aria-label="Cadeira de barbeiro da Lucas Barbershop">
+        <defs>
+          <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4a2417"/>
+            <stop offset=".45" stop-color="#33180e"/>
+            <stop offset="1" stop-color="#1d0d06"/>
+          </linearGradient>
+          <linearGradient id="leatherDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#381b10"/>
+            <stop offset="1" stop-color="#180a04"/>
+          </linearGradient>
+          <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5c6066"/>
+            <stop offset=".28" stop-color="#e8ecf0"/>
+            <stop offset=".52" stop-color="#8f959c"/>
+            <stop offset=".78" stop-color="#dfe4e9"/>
+            <stop offset="1" stop-color="#494d52"/>
+          </linearGradient>
+          <linearGradient id="chromeV" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c9ced4"/>
+            <stop offset=".5" stop-color="#787d84"/>
+            <stop offset="1" stop-color="#3c4045"/>
+          </linearGradient>
+          <radialGradient id="sheen" cx=".35" cy=".25" r=".9">
+            <stop offset="0" stop-color="rgba(255,220,160,.20)"/>
+            <stop offset=".6" stop-color="rgba(255,220,160,0)"/>
+          </radialGradient>
+        </defs>
+
+        <g id="chairTop">
+          <rect x="168" y="18" width="64" height="40" rx="14" fill="url(#leatherDark)" stroke="#0d0502" stroke-width="2"/>
+          <rect x="192" y="52" width="7" height="30" fill="url(#chromeV)"/>
+          <rect x="203" y="52" width="7" height="30" fill="url(#chromeV)"/>
+
+          <path d="M128 84 C128 66 150 58 200 58 C250 58 272 66 272 84 L278 208 C278 232 250 244 200 244 C150 244 122 232 122 208 Z"
+                fill="url(#leather)" stroke="#0d0502" stroke-width="2.5"/>
+          <path d="M128 84 C128 66 150 58 200 58 C250 58 272 66 272 84 L278 208 C278 232 250 244 200 244 C150 244 122 232 122 208 Z" fill="url(#sheen)"/>
+          <path d="M146 92 L254 226 M254 92 L146 226 M200 66 L200 238 M134 152 L266 152" stroke="rgba(0,0,0,.35)" stroke-width="2" fill="none"/>
+          <g fill="#120602">
+            <circle cx="167" cy="118" r="3.4"/><circle cx="233" cy="118" r="3.4"/>
+            <circle cx="200" cy="152" r="3.4"/>
+            <circle cx="167" cy="188" r="3.4"/><circle cx="233" cy="188" r="3.4"/>
+          </g>
+          <g fill="rgba(255,214,150,.28)">
+            <circle cx="166" cy="117" r="1.3"/><circle cx="232" cy="117" r="1.3"/><circle cx="199" cy="151" r="1.3"/>
+            <circle cx="166" cy="187" r="1.3"/><circle cx="232" cy="187" r="1.3"/>
+          </g>
+
+          <path d="M118 196 L104 268" stroke="url(#chrome)" stroke-width="11" stroke-linecap="round"/>
+          <path d="M282 196 L296 268" stroke="url(#chrome)" stroke-width="11" stroke-linecap="round"/>
+          <rect x="76" y="252" width="86" height="26" rx="13" fill="url(#leatherDark)" stroke="#0d0502" stroke-width="2"/>
+          <rect x="238" y="252" width="86" height="26" rx="13" fill="url(#leatherDark)" stroke="#0d0502" stroke-width="2"/>
+
+          <path d="M118 252 C118 238 150 232 200 232 C250 232 282 238 282 252 L276 292 C276 308 244 316 200 316 C156 316 124 308 124 292 Z"
+                fill="url(#leather)" stroke="#0d0502" stroke-width="2.5"/>
+          <path d="M124 258 C150 248 250 248 276 258" stroke="rgba(255,214,150,.20)" stroke-width="3" fill="none"/>
+
+          <path d="M168 316 L156 372 M232 316 L244 372" stroke="url(#chrome)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M150 372 L250 372 L262 402 L138 402 Z" fill="url(#chrome)" stroke="#2c2f33" stroke-width="1.5"/>
+          <path d="M152 384 L248 384 M148 394 L252 394" stroke="rgba(20,20,20,.45)" stroke-width="3"/>
+        </g>
+
+        <g id="piston">
+          <rect id="pistonRod" x="188" y="392" width="24" height="58" fill="url(#chrome)"/>
+          <rect x="172" y="440" width="56" height="34" rx="6" fill="url(#chromeV)" stroke="#2c2f33" stroke-width="1.5"/>
+        </g>
+
+        <ellipse cx="200" cy="492" rx="104" ry="17" fill="url(#chromeV)" stroke="#24262a" stroke-width="1.5"/>
+        <ellipse cx="200" cy="486" rx="86" ry="12" fill="rgba(255,255,255,.13)"/>
+
+        <g id="pedal">
+          <path d="M236 452 L292 486" stroke="url(#chrome)" stroke-width="9" stroke-linecap="round"/>
+          <g id="pedalPad">
+            <rect x="278" y="472" width="86" height="24" rx="10" fill="url(#chrome)" stroke="#2c2f33" stroke-width="1.5"/>
+            <path d="M290 480 L352 480 M290 488 L352 488" stroke="rgba(20,20,20,.5)" stroke-width="3"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="pedal-glow" id="pedalGlow"></div>
+      <button class="pedal-hit" id="pedalHit" aria-label="Bombear o pedal da cadeira"></button>
+    </div>
+  </div>
+
+  <div class="choice" id="choice">
+    <div class="q">De que lado da cadeira?</div>
+    <button class="btn-sit" id="btnSit">Quero sentar<small>cliente · corte, barba, vip</small></button>
+    <button class="btn-behind" id="btnBehind">Quero ficar atrás dela<small>aluno · LBS Barber Academy</small></button>
+  </div>
+  <div class="picked" id="picked"></div>
+</div>
+
+<div class="led-frame" id="ledFrame" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var MAX = 5;
+  var STEP = 13;
+  var level = 0;
+  var pumping = false;
+  var holdTimer = null, holdInterval = null;
+
+  var wrap   = document.getElementById('chairWrap');
+  var top    = document.getElementById('chairTop');
+  var rod    = document.getElementById('pistonRod');
+  var pedal  = document.getElementById('pedal');
+  var pad    = document.getElementById('pedalPad');
+  var glow   = document.getElementById('pedalGlow');
+  var hit    = document.getElementById('pedalHit');
+  var shadow = document.getElementById('chairShadow');
+  var choice = document.getElementById('choice');
+  var picked = document.getElementById('picked');
+  var frame  = document.getElementById('ledFrame');
+  var ticks  = document.querySelectorAll('.level i');
+  var hasGsap = typeof window.gsap !== 'undefined';
+
+  var segs = [];
+  function buildFrame(){
+    var W = window.innerWidth, H = window.innerHeight, inset = 10, t = 4;
+    var per = [];
+    var nTop = Math.max(6, Math.round(W/46)), nSide = Math.max(8, Math.round(H/46));
+    var i, x, y;
+    for(i=0;i<nTop;i++){ x = inset + (W-2*inset)*(i/(nTop-1)); per.push([x, inset, 'h']); }
+    for(i=1;i<nSide;i++){ y = inset + (H-2*inset)*(i/(nSide-1)); per.push([W-inset, y, 'v']); }
+    for(i=nTop-2;i>=0;i--){ x = inset + (W-2*inset)*(i/(nTop-1)); per.push([x, H-inset, 'h']); }
+    for(i=nSide-2;i>=1;i--){ y = inset + (H-2*inset)*(i/(nSide-1)); per.push([inset, y, 'v']); }
+    frame.innerHTML = '';
+    segs = per.map(function(p){
+      var d = document.createElement('div');
+      d.className = 'led-seg';
+      if(p[2]==='h'){ d.style.width='26px'; d.style.height=t+'px'; d.style.left=(p[0]-13)+'px'; d.style.top=(p[1]-t/2)+'px'; }
+      else{ d.style.height='26px'; d.style.width=t+'px'; d.style.left=(p[0]-t/2)+'px'; d.style.top=(p[1]-13)+'px'; }
+      frame.appendChild(d);
+      return d;
+    });
+  }
+  buildFrame();
+  window.addEventListener('resize', function(){ buildFrame(); paintLed(); });
+
+  function paintLed(){
+    var lit = Math.round(segs.length * (level/MAX));
+    segs.forEach(function(s,i){ s.classList.toggle('on', i < lit); });
+    ticks.forEach(function(t,i){ t.classList.toggle('on', i < level); });
+    frame.classList.toggle('full', level >= MAX);
+  }
+
+  function applyLevel(instant){
+    var y = -level * STEP;
+    if(hasGsap && !instant){
+      gsap.to(top,  {y:y, duration:.38, ease:'back.out(2.2)'});
+      gsap.to(wrap, {y:y*0.35, duration:.38, ease:'back.out(2.2)'});
+      gsap.to(shadow, {scaleX:1 - level*0.03, opacity:1 - level*0.09, duration:.38});
+      gsap.to(rod, {attr:{height:58 + level*STEP, y:392 - level*STEP}, duration:.38, ease:'back.out(2.2)'});
+    } else {
+      top.setAttribute('transform','translate(0 '+y+')');
+      rod.setAttribute('height', 58 + level*STEP);
+      rod.setAttribute('y', 392 - level*STEP);
+    }
+    paintLed();
+  }
+
+  function pressPedal(){
+    if(hasGsap){
+      gsap.timeline()
+        .to(pad,   {y:9, rotation:5, transformOrigin:'left center', duration:.09, ease:'power2.in'})
+        .to(pedal, {y:3, duration:.09, ease:'power2.in'}, 0)
+        .to(pad,   {y:0, rotation:0, duration:.22, ease:'elastic.out(1.1,.45)'})
+        .to(pedal, {y:0, duration:.22, ease:'elastic.out(1.1,.45)'}, '<');
+      gsap.fromTo(glow, {opacity:.85}, {opacity:0, duration:.45, ease:'power1.out'});
+    }
+  }
+
+  function revealChoice(){
+    if(choice.dataset.shown) return;
+    choice.dataset.shown = '1';
+    if(hasGsap){
+      gsap.to(choice, {opacity:1, visibility:'visible', y:0, duration:.55, ease:'power3.out', delay:.15});
+      gsap.to('.command', {opacity:.35, duration:.5});
+    } else {
+      choice.style.opacity='1'; choice.style.visibility='visible'; choice.style.transform='none';
+    }
+  }
+
+  function pump(){
+    if(pumping) return;
+    pumping = true;
+    pressPedal();
+    if(level < MAX){ level++; applyLevel(false); }
+    else if(hasGsap){
+      gsap.fromTo(top, {y:-MAX*STEP-3}, {y:-MAX*STEP, duration:.3, ease:'back.out(3)'});
+    }
+    if(level >= 1) revealChoice();
+    setTimeout(function(){ pumping = false; }, 190);
+  }
+
+  hit.addEventListener('pointerdown', function(e){
+    e.preventDefault();
+    pump();
+    holdTimer = setTimeout(function(){
+      holdInterval = setInterval(pump, 210);
+    }, 380);
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+    hit.addEventListener(ev, function(){
+      clearTimeout(holdTimer); clearInterval(holdInterval);
+      holdTimer = holdInterval = null;
+    });
+  });
+  hit.addEventListener('keydown', function(e){
+    if(e.code === 'Space' || e.code === 'Enter'){ e.preventDefault(); pump(); }
+  });
+
+  function choose(side){
+    var msg = side === 'sit'
+      ? 'Você <b>sentou</b>. A cadeira é sua.'
+      : 'Você ficou <b>atrás dela</b>. É daqui que se faz barbeiro.';
+    picked.innerHTML = msg;
+    if(hasGsap){
+      gsap.to(choice, {opacity:0, y:10, duration:.35, ease:'power2.in',
+        onComplete:function(){ choice.style.visibility='hidden'; }});
+      gsap.to(picked, {opacity:1, visibility:'visible', duration:.5, delay:.3});
+      if(side === 'behind'){
+        gsap.to(top, {rotationY:180, transformOrigin:'50% 50%', duration:.9, ease:'power3.inOut', delay:.25});
+      }
+    } else {
+      choice.style.display='none';
+      picked.style.opacity='1'; picked.style.visibility='visible';
+    }
+  }
+  document.getElementById('btnSit').addEventListener('click', function(){ choose('sit'); });
+  document.getElementById('btnBehind').addEventListener('click', function(){ choose('behind'); });
+
+  window.addEventListener('load', function(){
+    applyLevel(true); paintLed();
+    if(hasGsap){
+      gsap.from('.wall', {y:18, opacity:0, duration:.8, ease:'power3.out'});
+      gsap.from('.brand', {opacity:0, duration:.9, delay:.15});
+      gsap.from('.command', {opacity:0, y:8, duration:.7, delay:.35});
+      gsap.timeline({delay:1.15})
+        .to(pad, {y:7, rotation:4, transformOrigin:'left center', duration:.16, ease:'power2.in'})
+        .to(glow, {opacity:.9, duration:.16}, 0)
+        .to(pad, {y:0, rotation:0, duration:.5, ease:'elastic.out(1.2,.4)'})
+        .to(glow, {opacity:0, duration:.6, ease:'power1.out'}, '<');
+    }
+  });
+})();
+</script>
+</body>
+</html>
