@@ -7,7 +7,7 @@
 <title>Doctor Buff — Somerton Park (unofficial preview concept)</title>
 <meta name="description" content="Unofficial preview concept for Doctor Buff, Unit 3/55 Oaklands Rd, Somerton Park SA: GYEON-certified ceramic coating, paint correction, cut and polish and premium detailing.">
 <meta name="theme-color" content="#E8EDEB">
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
@@ -22,7 +22,6 @@
   --mute:#59625F;
   --buff:#E0141E;   /* the red of their "BUFF" wordmark */
   --rule:#C9D2CE;
-  --ease:cubic-bezier(.16,1,.3,1);
   --pad:clamp(18px,5vw,64px);
 }
 *{box-sizing:border-box}
@@ -36,30 +35,40 @@ a{color:inherit}
 /* header */
 .top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px var(--pad);pointer-events:none}
 .top>*{pointer-events:auto}
-.top .mark{background:var(--ink);border-radius:999px;padding:7px 14px 7px 8px;display:flex;align-items:center;gap:8px;text-decoration:none}
-.top .mark img{height:38px;width:auto}
+.top .mark{display:block;text-decoration:none;border-radius:10px}
+.top .mark img{height:46px;width:auto;border-radius:10px}
 .call{background:var(--buff);color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;font-variation-settings:"wdth" 80;white-space:nowrap}
 .call:active{transform:scale(.97)}
+.call{transition:background-color .25s,color .25s;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.top.on-red .call{background:#fff;color:var(--buff)}
 
 /* hero */
-.hero{min-height:clamp(620px,100svh,1000px);padding:92px var(--pad) 40px;display:grid;gap:28px;align-content:center}
-.hero .alp-note{margin-bottom:6px}
+.hero{min-height:clamp(560px,100svh,900px);padding:84px var(--pad) 40px;display:grid;gap:28px;align-content:center}
+.hero .alp-note{margin-top:-8px}
 .hero h1{margin:0;font-weight:850;font-size:clamp(44px,10.4vw,150px);line-height:.86;letter-spacing:-.02em;font-variation-settings:"wdth" 125}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
 .hero h1 .ln>span{display:block}
 .hero h1 .cond{font-variation-settings:"wdth" 62;font-weight:300;letter-spacing:0}
 .hero-foot{display:grid;gap:24px;align-items:end}
 .hero-photo{position:relative;background:var(--ink);border-radius:6px;overflow:hidden}
+.hero-photo .sweep{position:absolute;inset:0;z-index:1;pointer-events:none;animation:sweep 9s cubic-bezier(.45,0,.55,1) infinite}
+.hero-photo .sweep::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:var(--buff);box-shadow:0 0 18px 2px rgba(224,20,30,.55)}
+@keyframes sweep{0%{transform:translateX(-2%)}45%,50%{transform:translateX(101%)}95%,100%{transform:translateX(-2%)}}
+.hero-photo figcaption{z-index:2}
 .hero-photo figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:13px;background:rgba(16,20,19,.7);padding:4px 10px;border-radius:99px}
 .lede{font-size:clamp(18px,2vw,22px);max-width:34ch;margin:0}
 .lede b{font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:11px 20px;text-decoration:none;font-weight:700;font-variation-settings:"wdth" 85}
 .btn.solid{background:var(--ink);color:var(--gown)}
+.tlink{align-self:center;font-weight:700;text-underline-offset:4px;padding:8px 4px}
 .rating{font-size:15px;color:var(--mute);margin-top:14px}
 .rating strong{color:var(--ink)}
 @media(min-width:900px){
-  .hero-foot{grid-template-columns:1fr 1.25fr}
+  .hero{padding-top:76px;align-content:start}
+  .hero-foot{grid-template-columns:1fr 1.25fr;align-items:start}
+  .hero-foot>*{min-width:0}
+  .hero-photo img{max-height:62vh;width:100%;object-fit:cover}
 }
 
 /* chart: symptoms -> treatments */
@@ -87,7 +96,7 @@ a{color:inherit}
 .note{max-width:40ch}
 .note h3{margin:0 0 6px;font-size:clamp(24px,3vw,34px);line-height:1.05;font-weight:750;font-variation-settings:"wdth" 108}
 .note p{margin:0;color:var(--mute)}
-.note .no{font-weight:300;font-variation-settings:"wdth" 62;font-size:clamp(46px,6vw,80px);line-height:.9;color:var(--buff);display:block;margin-bottom:6px}
+.note .no{font-weight:300;font-variation-settings:"wdth" 62;font-size:clamp(32px,4vw,52px);line-height:.9;color:var(--buff);display:block;margin-bottom:6px}
 @media(min-width:900px){
   .case{grid-template-columns:1.5fr 1fr;gap:56px}
   .case:nth-of-type(even){grid-template-columns:1fr 1.5fr}
@@ -99,15 +108,17 @@ a{color:inherit}
 .ward{background:var(--ink);color:var(--gown);overflow:hidden}
 .ward .head{padding:90px var(--pad) 30px}
 .ward .head p{color:#A9B4B0;max-width:44ch;margin:0}
-.track{display:flex;gap:18px;padding:0 var(--pad) 90px;width:max-content;align-items:flex-end}
+.track{display:flex;gap:18px;padding:0 var(--pad);width:max-content;align-items:flex-end}
 .track figure{margin:0;flex:none}
 .track img{height:min(58vh,520px);width:auto;border-radius:4px}
 .track figcaption{font-size:14px;color:#A9B4B0;margin-top:8px}
-.ward .alp-note{display:none}
+.ward{padding-bottom:90px}
+.rail{overflow:hidden}
+@media(max-width:899px){.track img{height:42vh}}
 
 /* new wing */
 .wing{padding:100px var(--pad);display:grid;gap:36px}
-.wing .key{font-weight:300;font-variation-settings:"wdth" 62;font-size:clamp(80px,22vw,300px);line-height:.8;color:var(--buff);letter-spacing:-.02em}
+.wing .key{font-weight:300;font-variation-settings:"wdth" 62;font-size:clamp(80px,22vw,300px);line-height:.8;color:var(--buff);letter-spacing:-.02em;margin-bottom:clamp(20px,3vw,44px)}
 .wing p{max-width:46ch;margin:0 0 14px}
 .creds{display:grid;gap:0;margin-top:10px}
 .creds div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--rule);font-size:18px}
@@ -127,8 +138,8 @@ a{color:inherit}
 .book h4{margin:0 0 10px;font-size:15px;font-weight:600;opacity:.85}
 .book address{font-style:normal;font-size:20px;line-height:1.35}
 .foot{margin-top:70px;display:grid;gap:14px;font-size:14px}
-.foot img{height:34px;width:auto}
-@media(min-width:900px){.book-grid{grid-template-columns:1fr 1fr 1fr}}
+.foot img{height:40px;width:auto}
+@media(min-width:900px){.book-grid{grid-template-columns:1.2fr 1fr;column-gap:64px}.book-grid>div:first-child{grid-row:span 2}}
 </style>
 </head>
 <body>
@@ -140,7 +151,6 @@ a{color:inherit}
 
 <main id="top">
 <section class="hero">
-  <p class="alp-note">Unofficial preview concept — made by Amity Luna Studio to show Doctor Buff what's possible. Not the business's official website.</p>
   <h1 aria-label="The doctor will see your car now.">
     <span class="ln"><span>The doctor</span></span>
     <span class="ln"><span class="cond">will see</span></span>
@@ -148,18 +158,20 @@ a{color:inherit}
   </h1>
   <div class="hero-foot">
     <div>
-      <p class="lede"><b>Paint correction, GYEON ceramic coating and premium detailing</b> — by appointment at the new Oaklands Road studio in Somerton Park.</p>
+      <p class="lede"><b>Paint correction, GYEON ceramic coating and premium detailing</b> — by appointment in Somerton Park.</p>
       <div class="acts">
         <a class="btn solid" href="tel:0410169227">Book a consult</a>
-        <a class="btn" href="#cases">See the case notes</a>
+        <a class="tlink" href="#cases">See the case notes</a>
       </div>
       <p class="rating"><strong>4.9 on Google</strong>, from 260-odd reviews.</p>
     </div>
     <figure class="hero-photo" style="margin:0">
+      <i class="sweep" aria-hidden="true"></i>
       <img src="assets/amg-studio.jpg" alt="A grey Mercedes-AMG under the lights inside the Doctor Buff studio" width="1130" height="958" fetchpriority="high">
       <figcaption>In the studio, Somerton Park</figcaption>
     </figure>
   </div>
+  <p class="alp-note">Unofficial preview concept — made by Amity Luna Studio to show Doctor Buff what's possible. Not the business's official website.</p>
 </section>
 
 <section class="chart" aria-labelledby="chart-h">
@@ -183,7 +195,7 @@ a{color:inherit}
       <img class="after" src="assets/pairA-1.jpg" alt="After: the same headlight restored clear" width="1400" height="1050" loading="lazy">
       <i class="pass" aria-hidden="true"></i><span class="tag b">Presenting</span><span class="tag a">Discharged</span>
     </div>
-    <div class="note"><span class="no">01</span><h3>Clouded vision</h3><p>Headlight lens hazed by sun and age. Light output down, whole front end looking older than it is.</p></div>
+    <div class="note"><span class="no">Hazed lens</span><h3>Clouded vision</h3><p>Headlight lens hazed by sun and age. Light output down, whole front end looking older than it is.</p></div>
   </article>
 
   <article class="case">
@@ -192,7 +204,7 @@ a{color:inherit}
       <img class="after" src="assets/pairB-1.jpg" alt="After: the same projector headlight, clear" width="1400" height="1050" loading="lazy">
       <i class="pass" aria-hidden="true"></i><span class="tag b">Presenting</span><span class="tag a">Discharged</span>
     </div>
-    <div class="note"><span class="no">02</span><h3>Jaundiced lens</h3><p>Yellowing right across the projector housing. Same car, same light, after a visit.</p></div>
+    <div class="note"><span class="no">Yellowed projector</span><h3>Jaundiced lens</h3><p>Yellowing right across the projector housing. Same car, same light, after a visit.</p></div>
   </article>
 
   <article class="case">
@@ -201,7 +213,7 @@ a{color:inherit}
       <img class="after" src="assets/boot-2.jpg" alt="After: the same bootlid corrected, reflections crisp" width="1400" height="1050" loading="lazy">
       <i class="pass" aria-hidden="true"></i><span class="tag b">Presenting</span><span class="tag a">Discharged</span>
     </div>
-    <div class="note"><span class="no">03</span><h3>Swirl marks under the lamp</h3><p>Black paint tells the truth under studio lights. Watch the reflection sharpen once the haze is corrected out.</p></div>
+    <div class="note"><span class="no">Swirled paint</span><h3>Swirl marks under the lamp</h3><p>Black paint tells the truth under studio lights. Watch the reflection sharpen once the haze is corrected out.</p></div>
   </article>
 
   <article class="case">
@@ -210,7 +222,7 @@ a{color:inherit}
       <img class="after" src="assets/cabin-2.jpg" alt="After: the same footwell clean" width="1400" height="1050" loading="lazy">
       <i class="pass" aria-hidden="true"></i><span class="tag b">Presenting</span><span class="tag a">Discharged</span>
     </div>
-    <div class="note"><span class="no">04</span><h3>Daily-driver cabin</h3><p>Years of shoes and weather in the driver's footwell. Premium detailing, inside as well as out.</p></div>
+    <div class="note"><span class="no">Grimy footwell</span><h3>Daily-driver cabin</h3><p>Years of shoes and weather in the driver's footwell. Premium detailing, inside as well as out.</p></div>
   </article>
 </section>
 
@@ -219,10 +231,10 @@ a{color:inherit}
     <h2 id="ward-h">On the ward lately</h2>
     <p>All makes and models, European to JDM. Recent patients, straight from the studio floor.</p>
   </div>
-  <div class="track">
-    <figure><img src="assets/skyline-black.jpg" alt="Black Japanese sedan inside the studio" width="1240" height="1054" loading="lazy"><figcaption>Gloss black, studio lights</figcaption></figure>
+  <div class="rail"><div class="track">
+    <figure><img src="assets/skyline-black.jpg" alt="Black Nissan Stagea wagon inside the studio" width="1240" height="1054" loading="lazy"><figcaption>Gloss black, studio lights</figcaption></figure>
     <figure><img src="assets/gtr-blue.jpg" alt="Blue Nissan GT-R from the rear" width="1244" height="1154" loading="lazy"><figcaption>Blue GT-R</figcaption></figure>
-    <figure><img src="assets/supra-tail.jpg" alt="Toyota Supra rear lettering and tail light" width="1140" height="1340" loading="lazy"><figcaption>Supra, rear</figcaption></figure>
+    <figure><img src="assets/supra-tail.jpg" alt="Cupra tailgate lettering and tail light, corrected and polished" width="1140" height="1340" loading="lazy"><figcaption>Cupra, rear</figcaption></figure>
     <figure><img src="assets/datsun-purple.jpg" alt="Purple classic Japanese coupe" width="1240" height="1112" loading="lazy"><figcaption>Purple classic</figcaption></figure>
     <figure><img src="assets/cabin-red.jpg" alt="Clean red-trimmed cabin" width="1400" height="1359" loading="lazy"><figcaption>Interior, red trim</figcaption></figure>
     <figure><img src="assets/monaro-yellow.jpg" alt="Yellow coupe with a Doctor Buff plate in the studio" width="748" height="604" loading="lazy"><figcaption>Yellow, wearing our plate</figcaption></figure>
@@ -232,7 +244,7 @@ a{color:inherit}
     <figure><img src="assets/bmw-navy.jpg" alt="Navy sedan with multi-spoke wheels" width="1126" height="1348" loading="lazy"><figcaption>Navy, side profile</figcaption></figure>
     <figure><img src="assets/cabin-vintage.jpg" alt="Clean vintage grey cabin" width="1168" height="1366" loading="lazy"><figcaption>Vintage cabin</figcaption></figure>
     <figure><img src="assets/van-white.jpg" alt="White van from the rear" width="1170" height="1068" loading="lazy"><figcaption>Workhorses welcome</figcaption></figure>
-  </div>
+  </div></div>
 </section>
 
 <section class="wing" aria-labelledby="wing-h">
@@ -258,9 +270,9 @@ a{color:inherit}
   <a class="num" href="tel:0410169227">0410 169 227</a>
   <div class="acts">
     <a class="btn solid" href="tel:0410169227">Call</a>
-    <a class="btn" href="sms:0410169227">Text</a>
+    <a class="btn" href="sms:0410169227?&amp;body=Hi%20Doctor%20Buff%20%E2%80%94%20Car%3A%20___.%20Symptom%3A%20___.%20When%20suits%3F">Text</a>
     <a class="btn" href="https://www.instagram.com/doctorbuffsa/" target="_blank" rel="noopener">Instagram @doctorbuffsa</a>
-    <a class="btn" href="mailto:doctorbuffsa@gmail.com">Email</a>
+    <a class="btn" href="mailto:doctorbuffsa@gmail.com?subject=Consult%20request%20%E2%80%94%20Car%3A%20___%20/%20Symptom%3A%20___&amp;body=Hi%20Doctor%20Buff%20%E2%80%94%0A%0ACar%3A%20___%0ASymptom%3A%20___%0AWhen%20suits%3F%0A">Email</a>
   </div>
   <div class="book-grid">
     <div>
@@ -282,11 +294,11 @@ a{color:inherit}
     </div>
     <div>
       <h4>Email</h4>
-      <p style="margin:0;font-size:20px"><a href="mailto:doctorbuffsa@gmail.com">doctorbuffsa@gmail.com</a></p>
+      <p style="margin:0;font-size:20px"><a href="mailto:doctorbuffsa@gmail.com?subject=Consult%20request%20%E2%80%94%20Car%3A%20___%20/%20Symptom%3A%20___&amp;body=Hi%20Doctor%20Buff%20%E2%80%94%0A%0ACar%3A%20___%0ASymptom%3A%20___%0AWhen%20suits%3F%0A">doctorbuffsa@gmail.com</a></p>
     </div>
   </div>
   <footer class="foot">
-    <img src="assets/logo.png" alt="Doctor Buff" width="900" height="450" style="filter:none;background:#101413;border-radius:99px;padding:4px 12px">
+    <img src="assets/logo.png" alt="Doctor Buff" width="900" height="450" style="border-radius:10px">
     <p class="alp-note">Unofficial preview concept — made by Amity Luna Studio to show Doctor Buff what's possible. Not the business's official website.</p>
   </footer>
 </section>
@@ -298,6 +310,8 @@ a{color:inherit}
 <script src="vendor/lenis.min.js"></script>
 <script>
 (function(){
+var top=document.querySelector('.top'),book=document.getElementById('book');
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){top.classList.toggle('on-red',e[0].isIntersecting)},{rootMargin:'0px 0px -92% 0px'}).observe(book)}
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; /* previews keep motion; reduce only turns off smooth scroll */
 var plates=[].slice.call(document.querySelectorAll('.case .plate'));
 /* tap toggle works with or without GSAP */
@@ -333,19 +347,23 @@ gsap.utils.toArray('.rx li').forEach(function(li){
 /* SIGNATURE — scene 1: the scroll is the buffing pass */
 plates.forEach(function(p){
   var o={w:100};
-  gsap.to(o,{w:0,ease:'none',scrollTrigger:{trigger:p,start:'top 72%',end:'bottom 38%',scrub:.6,
+  gsap.to(o,{w:0,ease:'none',scrollTrigger:{trigger:p,start:'top 88%',end:'bottom 55%',scrub:.6,
     onUpdate:function(){if(!p.dataset.manual)p.style.setProperty('--w',o.w.toFixed(2)+'%')}}});
 });
 
 /* scene 2: ward round — pinned horizontal travel */
-var track=document.querySelector('.track'),ward=document.querySelector('.ward');
+var track=document.querySelector('.track'),rail=document.querySelector('.rail');
 function dist(){return Math.max(0,track.scrollWidth-innerWidth)}
-gsap.to(track,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:ward,start:'top top',end:function(){return '+='+dist()},pin:true,scrub:.5,invalidateOnRefresh:true,anticipatePin:1}});
+gsap.to(track,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:rail,start:'center center',end:function(){return '+='+dist()},pin:true,scrub:.5,invalidateOnRefresh:true,anticipatePin:1}});
 
 /* new wing: the date counts in once (the one numeric moment) */
 gsap.from('.wing .key',{clipPath:'inset(0 100% 0 0)',duration:1.6,scrollTrigger:{trigger:'.wing',start:'top 70%'}});
 
-addEventListener('load',function(){ScrollTrigger.refresh()});
+var rt;function refresh(){clearTimeout(rt);rt=setTimeout(function(){ScrollTrigger.refresh()},120)}
+addEventListener('load',refresh);
+document.querySelectorAll('main img').forEach(function(i){if(!i.complete)i.addEventListener('load',refresh)});
+/* direct jumps (anchor / scrollIntoView): sync triggers to the landed position */
+addEventListener('hashchange',function(){ScrollTrigger.update()});
 })();
 </script>
 </body>
