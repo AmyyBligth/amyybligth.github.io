@@ -1,682 +1,698 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a0806">
-<title>Lucas Barbershop — Suba a cadeira</title>
-<meta name="description" content="Prévia conceito não oficial. Lucas Barbershop, Fortaleza, desde 2009: corte, barba, Sala VIP, Clube LBS e LBS Barber Academy.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0806'/%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='%23ffd21f' stroke-width='2' stroke-dasharray='4 3'/%3E%3Cpath d='M11 9v14h10' fill='none' stroke='%23ffd21f' stroke-width='3.2'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="cadeira-cut.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
+<title>Lucas Barbershop — sente ou fique atrás da cadeira</title>
+<meta name="description" content="Prévia conceito não oficial feita pelo Amity Luna Studio para a Lucas Barbershop, Fortaleza.">
+<meta name="theme-color" content="#FFD000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFD000'/%3E%3Cpath d='M10 5h5v13h8v4H10z' fill='%23151821'/%3E%3Cpath d='M23 22l4 5h-5l-3-5' fill='%23151821'/%3E%3Cpath d='M14 22v5M10 27h8' stroke='%23151821' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/onest.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Anybody";src:url(assets/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Onest";src:url(assets/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --led:#ffd21f;
-  --led-soft:rgba(255,210,31,.5);
-  --led-dim:#2a2210;
-  --ink:#f4ede0;
-  --muted:#b3a68c;
-  --leather:#b4652a;
-  --bg:#0a0806;
-  --wall:#110d09;
-  --display:"Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
-  --body:"Archivo", "Helvetica Neue", Arial, sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);
-  --chair-h:min(66svh, 118vw);
-  --rail:30px;
+  --led:#FFD000; --led-2:#FFE15C; --ink:#151821; --ink-2:#1F2431; --ink-3:#2B3142;
+  --ox:#3A1714; --ox-2:#56231D; --cream:#FFF6D6; --chrome:#C9CED3;
+  --text:#16130F;
+  --bar:58px;
+  --disp:"Anybody", "Arial Narrow", sans-serif;
+  --body:"Onest", system-ui, sans-serif;
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
-::selection{background:var(--led);color:#140f04}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--led)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--body);color:var(--text);background:var(--led);overflow-x:hidden;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--led)}
 a{color:inherit}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--led);outline-offset:3px;border-radius:6px}
-
-/* ---------- palco fixo (modo JS) ---------- */
-html.js body{overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
-.app{position:relative;min-height:100%}
-html.js .app{position:fixed;inset:0;overflow:hidden}
-
-/* parede que desce enquanto você sobe */
-.world{position:absolute;inset:0;overflow:hidden;background:
-  radial-gradient(110% 50% at 50% 34%, rgba(255,190,80,.10), transparent 60%),
-  linear-gradient(180deg,#120e0a 0%, #0b0907 60%, #070605 100%)}
-.academy-tint{position:absolute;inset:0;opacity:0;pointer-events:none;background:
-  radial-gradient(90% 55% at 50% 72%, rgba(255,210,31,.10), transparent 62%),
-  linear-gradient(180deg,#0c0d0f 0%, #08090a 70%, #050506 100%)}
-.track{position:absolute;left:0;right:0;top:-1000px;height:calc(100% + 1000px);will-change:transform;
-  background:
-    repeating-linear-gradient(0deg, rgba(255,255,255,.026) 0 1px, transparent 1px 50px),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 100px)}
-.floor-mark{position:absolute;left:12px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.06em;color:rgba(255,210,31,.22);display:flex;align-items:center;gap:6px}
-.floor-mark::after{content:"";width:16px;height:1px;background:rgba(255,210,31,.25)}
-.floorline{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,transparent, rgba(40,28,14,.55) 40%, #120c07);border-top:1px solid rgba(255,210,31,.06)}
-
-/* moldura LED da porta */
-.led-frame{position:absolute;inset:8px;pointer-events:none;z-index:60}
-.led-seg{position:absolute;background:var(--led-dim);border-radius:99px;transition:background .3s, box-shadow .3s}
-.led-seg.on{background:var(--led);box-shadow:0 0 8px 1px var(--led-soft),0 0 22px 4px rgba(255,210,31,.18)}
-.led-frame.full .led-seg{box-shadow:0 0 12px 2px var(--led-soft),0 0 36px 8px rgba(255,210,31,.26)}
-
-/* topo: marca + display do elevador */
-.top{position:absolute;left:22px;right:22px;top:20px;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-.mark{font-family:var(--display);font-weight:900;font-size:17px;letter-spacing:.04em;line-height:1;text-transform:uppercase;pointer-events:auto;text-decoration:none}
-.mark span{color:var(--led)}
-.mark small{display:block;font-family:var(--body);font-weight:400;font-size:10px;letter-spacing:.06em;text-transform:none;color:var(--muted);margin-top:4px}
-.display{text-align:right;line-height:1}
-.display .num{font-family:var(--display);font-weight:900;font-size:30px;color:var(--led);text-shadow:0 0 14px rgba(255,210,31,.55);font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.display .num::before{content:"▲ ";font-size:12px;vertical-align:6px;opacity:.75}
-.display .name{display:block;font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.02em}
-
-/* trilho de progresso */
-.rail{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column-reverse;gap:4px}
-.rail button{width:var(--rail);height:24px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;padding-right:6px}
-.rail button i{display:block;width:5px;height:14px;border-radius:99px;background:#5a4920;transition:background .3s, box-shadow .3s, height .3s var(--ease)}
-.rail button.done i{background:rgba(255,210,31,.55)}
-.rail button.now i{background:var(--led);box-shadow:0 0 10px 2px var(--led-soft);height:20px}
-.rail .gap{height:8px}
-
-/* ---------- cadeira ---------- */
-.chair-stage{position:absolute;left:0;right:0;bottom:0;height:100%;z-index:20;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
-.chair-pose{position:relative;transform-origin:50% 100%;will-change:transform}
-.chair-flip{position:relative;will-change:transform}
-.spot{position:absolute;left:50%;bottom:2%;width:190%;height:120%;transform:translateX(-50%);pointer-events:none;
-  background:radial-gradient(42% 60% at 50% 30%, rgba(255,200,110,.13), transparent 70%)}
-.shadow{position:absolute;left:12%;width:76%;bottom:3.5%;height:5%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.92), transparent 70%)}
-.chair{position:relative;height:var(--chair-h);aspect-ratio:1152/2048;margin-bottom:-1.5svh;transition:filter .2s}
-.layer{position:absolute;inset:0;background:url('cadeira-cut.webp') 0 0/100% 100% no-repeat}
-.layer-disc{clip-path:inset(78.5% 0 0 0);z-index:1}
-.layer-cyl{clip-path:inset(57% 43% 17% 36%);z-index:2}
-.layer-pedal{clip-path:inset(64% 2% 25% 54%);z-index:2;will-change:transform}
-.piston{position:absolute;z-index:3;left:45.7%;width:5.6%;top:46%;height:20%;border-radius:2px;
-  background:linear-gradient(90deg,#1e1f21 0%,#7a8086 30%,#3a3e42 52%,#5f656b 76%,#1b1c1e 100%)}
-.layer-top{z-index:4;will-change:transform;clip-path:polygon(0 0,100% 0,100% 56.5%,58% 56.5%,40% 57.5%,38% 70%,35% 79%,0 79%)}
-.glint{position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen;
-  -webkit-mask:url('cadeira-cut.webp') 0 0/100% 100% no-repeat;mask:url('cadeira-cut.webp') 0 0/100% 100% no-repeat;
-  background:linear-gradient(105deg, transparent 40%, rgba(255,236,190,.28) 48%, transparent 56%) -160% 0/300% 100% no-repeat;
-  animation:glint 7s var(--ease) infinite 2.4s}
-@keyframes glint{0%{background-position:160% 0}38%,100%{background-position:-160% 0}}
-.chair.back{filter:brightness(.05) saturate(0) drop-shadow(0 0 1.2px rgba(255,214,60,.95)) drop-shadow(0 0 12px rgba(255,210,31,.4))}
-.chair.back .glint{opacity:0}
-.pedal-glow{position:absolute;left:86%;top:70.5%;width:34%;height:12%;transform:translate(-50%,-50%);border-radius:50%;z-index:6;pointer-events:none;opacity:0;
-  background:radial-gradient(50% 50% at 50% 50%, rgba(255,210,31,.55), transparent 70%)}
-.hinting .pedal-glow{animation:pglow 1.8s ease-in-out infinite}
-@keyframes pglow{0%,100%{opacity:.12}50%{opacity:.7}}
-.pedal-hit{position:absolute;left:86%;top:70%;width:36%;height:18%;transform:translate(-50%,-50%);z-index:30;border:0;background:transparent;cursor:pointer;border-radius:20px;pointer-events:auto}
-.pedal-tag{position:absolute;left:73%;top:79.5%;z-index:31;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--led);white-space:nowrap;pointer-events:none;transition:opacity .4s}
-.pedal-tag svg{animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-body.touched .pedal-tag{opacity:0}
-
-/* ---------- painéis ---------- */
-.panels{position:relative;z-index:30}
-html.js .panels{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
-.panel{padding:84px calc(22px + var(--rail)) 32px 22px}
-html.js .panel{position:absolute;left:0;right:0;top:0;height:calc(100% - var(--chair-h) * .54 - 6px);display:flex;flex-direction:column;justify-content:center;visibility:hidden;opacity:0;pointer-events:none;padding-top:70px;padding-bottom:6px}
-html.js .panel.on{visibility:visible;opacity:1;pointer-events:auto}
-html.js .panel[data-l="0"]{height:auto;bottom:auto;justify-content:flex-start;padding-top:max(78px, 10svh)}
-.panel a, .panel button{pointer-events:auto}
-
-.h{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;font-size:clamp(40px, 12.4vw, 64px)}
-.h .y{color:var(--led)}
-.h.mid{font-size:clamp(34px, 10.4vw, 54px)}
-.lede{font-size:16px;line-height:1.42;color:#e5dccb;max-width:30ch;margin-top:14px}
-.small{font-size:12px;color:var(--muted)}
-.line{display:block;overflow:hidden;padding:.16em 0 .04em;margin-top:-.16em}
-.line > span{display:block}
-
-/* L0 herói */
-.wallphrase{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.9;font-size:clamp(42px, 12.8vw, 66px);letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.8)}
-.ledword{display:inline-block;white-space:nowrap}
-.ledword b{font-weight:900;color:transparent;-webkit-text-stroke:1.3px rgba(255,210,31,.5);transition:color .25s, text-shadow .25s, -webkit-text-stroke-color .25s}
-.ledword b.lit{color:var(--led);-webkit-text-stroke-color:var(--led);text-shadow:0 0 12px rgba(255,210,31,.6),0 0 30px rgba(255,210,31,.25)}
-.command{display:flex;align-items:center;gap:10px;margin-top:16px;font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.03em}
-.command em{font-style:normal;font-family:var(--body);font-weight:400;font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--muted)}
-.notice{margin-top:12px;font-size:10.5px;color:#8f846f;max-width:34ch}
-.skip{margin-top:10px;display:inline-block;font-size:12.5px;color:var(--ink);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,210,31,.6);text-underline-offset:4px;text-align:left}
-
-/* L1 corte & barba */
-.index{margin-top:16px;border-top:1px solid rgba(255,210,31,.22)}
-.index div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,210,31,.22)}
-.index strong{font-family:var(--display);font-weight:900;font-size:34px;text-transform:uppercase;line-height:1}
-.index span{font-size:12.5px;color:var(--muted);text-align:right;max-width:20ch}
-
-/* L2 sala VIP */
-.vip{list-style:none;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
-.vip li{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.2}
-.vip li i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--led-dim);box-shadow:inset 0 0 0 1px rgba(255,210,31,.35);transition:background .2s, box-shadow .2s}
-.vip li.lit i{background:var(--led);box-shadow:0 0 8px 2px var(--led-soft)}
-.vip li.wide{grid-column:1/-1}
-.where{margin-top:14px;font-size:12px;color:var(--muted)}
-
-/* L3 clube */
-.card-wrap{perspective:900px;margin-top:16px}
-.card{position:relative;width:min(100%, 300px);aspect-ratio:1.586;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;
-  background:linear-gradient(135deg,#2a1a0d 0%, #4a2b14 46%, #1c120a 100%);border:1px solid rgba(255,210,31,.55);
-  box-shadow:0 0 0 1px rgba(0,0,0,.5) inset, 0 18px 50px rgba(0,0,0,.65), 0 0 24px rgba(255,210,31,.12);transform-style:preserve-3d;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px)}
-.card .t{font-family:var(--display);font-weight:900;font-size:30px;text-transform:uppercase;line-height:.9;position:relative}
-.card .t span{color:var(--led)}
-.card .b{position:relative;display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;color:#e2c9a4}
-.card .chip{width:34px;height:26px;border-radius:5px;background:linear-gradient(135deg,#f3d36b,#9c7a22);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
-.card .shine{position:absolute;inset:-40%;background:linear-gradient(105deg, transparent 42%, rgba(255,240,200,.22) 50%, transparent 58%);transform:translateX(-60%)}
-
-/* botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:14px 18px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;cursor:pointer;border:1px solid var(--led);position:relative;overflow:hidden;isolation:isolate}
-.btn.solid{background:var(--led);color:#150f04;box-shadow:0 8px 30px rgba(255,210,31,.22)}
-.btn.ghost{background:rgba(10,8,6,.6);color:var(--ink)}
-.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:#fff3c4;transform:translateY(101%);transition:transform .28s var(--ease)}
-.btn.ghost::after{background:rgba(255,210,31,.16)}
-.btn:hover::after{transform:translateY(0)}
-.btn:active{transform:scale(.98)}
-.btn svg{flex:none}
-.btn small{font-weight:400;opacity:.8}
-.btn .stack{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
-.btn .stack small{font-size:12.5px;margin-top:2px}
-
-/* L4 prova */
-.scores{display:flex;gap:18px;margin-top:8px;align-items:flex-end}
-.score{font-family:var(--display);font-weight:900;font-size:clamp(76px, 25vw, 120px);line-height:.82;color:var(--led);text-shadow:0 0 24px rgba(255,210,31,.35);font-variant-numeric:tabular-nums}
-.score.b{color:var(--ink);text-shadow:none;font-size:clamp(60px, 19vw, 92px)}
-.quote{margin-top:16px;font-family:var(--display);font-weight:700;font-size:27px;line-height:1.02;text-transform:uppercase}
-.quote cite{display:block;margin-top:6px;font-family:var(--body);font-weight:400;font-size:12px;text-transform:none;font-style:normal;color:var(--muted)}
-.since{margin-top:14px;font-size:13px;color:#d8cdb8;max-width:34ch;border-left:2px solid var(--led);padding-left:10px}
-
-/* L5 agendar */
-.units{display:grid;gap:8px;margin-top:12px}
-.unit{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(20,15,10,.72);border:1px solid rgba(255,210,31,.2);text-decoration:none}
-.unit b{display:block;font-weight:600;font-size:14px}
-.unit span{font-size:12px;color:var(--muted)}
-.unit em{font-style:normal;font-size:11.5px;color:var(--led);white-space:nowrap}
-
-/* L7 formação */
-.path{margin-top:14px;position:relative}
-.path svg{position:absolute;left:6px;top:8px;height:calc(100% - 16px);width:12px;overflow:visible}
-.step{position:relative;padding:0 0 14px 30px}
-.step::before{content:"";position:absolute;left:2px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--led)}
-.step.end::before{background:var(--led);box-shadow:0 0 12px 2px var(--led-soft)}
-.step b{display:block;font-family:var(--display);font-weight:900;font-size:24px;text-transform:uppercase;line-height:1}
-.step span{font-size:12.5px;color:var(--muted)}
-
-/* L9 porta */
-.door .h{font-size:clamp(46px, 14.4vw, 74px)}
-.ctas{display:grid;gap:8px;margin-top:16px;max-width:340px}
-.ctas .btn{margin-top:0;justify-content:space-between;text-align:left}
-.foot{margin-top:16px;font-size:11px;color:#8f846f;line-height:1.5}
-.foot a{color:#c9bda5}
-.foot .ground{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:11.5px;padding:4px 0}
-
-/* continuar */
-.continue{position:absolute;left:50%;bottom:max(14px, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:58;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 18px;border-radius:99px;cursor:pointer;
-  background:rgba(10,8,6,.78);border:1px solid rgba(255,210,31,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);font-size:12px;letter-spacing:.04em}
-.continue svg{transition:transform .3s var(--ease)}
-.continue.up svg{transform:rotate(180deg)}
-.continue:active{filter:brightness(1.3)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.dark :focus-visible,.dark:focus-visible{outline-color:var(--led)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* sem JS: documento normal */
-html:not(.js) .chair-stage{position:relative;height:auto}
-html:not(.js) .continue, html:not(.js) .rail, html:not(.js) .led-frame, html:not(.js) .pedal-tag{display:none}
-html:not(.js) .world{position:fixed}
+/* ---------- stage (the chair) ---------- */
+.stage{position:fixed;inset:0;z-index:0;pointer-events:none;perspective:1100px;perspective-origin:50% 40%;overflow:hidden}
+.night{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 38%,#232838 0%,#151821 60%);clip-path:circle(0% at 50% 40%)}
+.anchor{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.g{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.f{position:absolute;left:0;top:0;display:block}
+.floor{position:absolute;left:50%;top:50%;width:0;height:0}
+.shadow{position:absolute;width:300px;height:70px;margin:-35px 0 0 -150px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,0,.42),rgba(60,40,0,.18) 60%,transparent)}
+/* leather */
+.lea{background:
+  radial-gradient(circle,#0c0505 0 1.7px,transparent 2.6px) 0 0/26px 26px,
+  radial-gradient(circle,#0c0505 0 1.7px,transparent 2.6px) 13px 13px/26px 26px,
+  repeating-linear-gradient(45deg,transparent 0 17.4px,rgba(0,0,0,.38) 17.4px 18.4px),
+  repeating-linear-gradient(-45deg,transparent 0 17.4px,rgba(0,0,0,.38) 17.4px 18.4px),
+  radial-gradient(130% 95% at 32% 22%,#6a3328 0%,#3a1814 42%,#1a0a08 100%)}
+.lea-flat{background:radial-gradient(120% 100% at 30% 20%,#5c2b22 0%,#331411 50%,#180908 100%)}
+.lea-side{background:linear-gradient(180deg,#3d1915,#1a0a08)}
+.lea-top{background:linear-gradient(90deg,#2a110e,#5a2a21 40%,#2a110e)}
+.rnd{border-radius:16px}
+.chr{background:linear-gradient(90deg,#5d636a,#f3f5f7 28%,#9aa1a8 52%,#e6e9ec 74%,#545a61)}
+.chr-v{background:linear-gradient(180deg,#5d636a,#f3f5f7 30%,#9aa1a8 55%,#e6e9ec 76%,#545a61)}
+.disc{border-radius:50%;background:radial-gradient(circle at 40% 38%,#ffffff 0,#dfe3e7 18%,#9ea5ac 46%,#6c737a 70%,#3d4248 100%)}
+.disc2{border-radius:50%;background:radial-gradient(circle at 42% 40%,#f6f7f8,#a4abb2 60%,#50565c)}
+.plate{background:repeating-linear-gradient(90deg,#4c5258 0 3px,#eef1f3 3px 7px,#8d949b 7px 10px),#888}
+.academy-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--led);text-align:center;font-family:var(--disp);font-stretch:62%;font-weight:800;letter-spacing:.02em;line-height:.9}
+.academy-mark b{font-size:44px;font-weight:900;border:2px dashed rgba(255,208,0,.75);border-radius:10px;padding:8px 12px 6px}
+.academy-mark span{font-size:15px;font-weight:700;opacity:.9}
 
-/* telas baixas */
+/* ---------- top notice + brand ---------- */
+.notice{position:relative;z-index:3;font-size:11.5px;line-height:1.3;margin-left:auto;max-width:21ch;text-align:right;opacity:.85}
+.notice b{font-weight:650}
+
+/* ---------- layout ---------- */
+main{position:relative;z-index:1}
+section{position:relative}
+.wrap{padding:0 20px}
+.disp{font-family:var(--disp);font-weight:850;font-stretch:58%;line-height:.86;letter-spacing:-.01em}
+
+/* hero */
+#porta{min-height:100svh;display:flex;flex-direction:column;padding-bottom:calc(var(--bar) + 22px)}
+.brand{display:flex;align-items:center;gap:10px;padding:12px 18px 0}
+.brand svg{width:30px;height:30px;flex:none}
+.brand small{font-size:12px;line-height:1.25;white-space:nowrap}
+.name{padding:10px 18px 0;text-transform:uppercase;font-weight:900}
+.name span{display:block;white-space:nowrap;width:max-content}
+.name .l1{font-stretch:150%;font-size:19vw;line-height:.82}
+.name .l2{font-stretch:50%;font-size:20vw;line-height:.9}
+.hero-space{flex:1 1 auto;min-height:150px;position:relative}
+.drag-hit{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
+.drag-hit:active{cursor:grabbing}
+.hero-foot{padding:0 20px}
+.wall{font-family:var(--disp);font-stretch:70%;font-weight:750;font-size:clamp(23px,6.6vw,34px);line-height:1.02;max-width:17ch;margin-bottom:14px}
+.wall small{display:block;font-family:var(--body);font-size:12.5px;font-weight:500;margin-top:6px;letter-spacing:0;font-stretch:100%}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:10px 14px;border-radius:14px;border:2.5px solid var(--ink);background:transparent;color:var(--ink);font:700 16px/1.1 var(--body);text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .25s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .35s cubic-bezier(.16,1,.3,1);z-index:-1}
+.btn:hover::before,.btn.lit::before{transform:none}
+.btn:hover,.btn.lit{color:var(--led)}
+.btn.solid{background:var(--ink);color:var(--led)}
+.btn.solid::before{background:var(--ox-2)}
+.btn svg{width:20px;height:20px;flex:none}
+.proof{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:12.5px;line-height:1.3}
+.proof b{font-weight:750}
+.proof span:last-child{opacity:.7;text-align:right}
+
+/* scenes */
+.scene{height:240vh}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.big-word{position:absolute;left:14px;right:auto;top:2.5%;width:max-content;font-family:var(--disp);font-weight:300;font-stretch:50%;font-size:clamp(70px,24vw,260px);line-height:.8;color:rgba(21,24,33,.14);text-transform:uppercase;white-space:nowrap;letter-spacing:-.02em}
+.ride{position:absolute;left:0;right:0;bottom:calc(var(--bar) + 16px);padding:0 20px}
+.ride h2{font-size:clamp(40px,12vw,96px);text-transform:none}
+.ride p{max-width:30ch;margin-top:12px;font-size:16.5px}
+.ride .who{font-size:12.5px;margin-top:8px;opacity:.75}
+
+/* panels */
+.panel{background:var(--led);padding:72px 20px 88px}
+.panel h2{font-size:clamp(46px,14vw,110px);margin-bottom:18px}
+.lead{font-size:18px;max-width:34ch}
+.small{font-size:13.5px;opacity:.82}
+
+/* VIP room */
+#vip{background:var(--ox);color:var(--cream)}
+#vip h2{color:var(--led)}
+.vip-list{list-style:none;margin:26px 0 22px;border-top:1px solid rgba(255,246,214,.18)}
+.vip-list li{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,246,214,.18);font-family:var(--disp);font-stretch:66%;font-weight:700;font-size:clamp(26px,7.6vw,44px);line-height:1;color:rgba(255,246,214,.28);transition:color .5s}
+.vip-list li.on{color:var(--cream)}
+.vip-list li i{width:12px;height:12px;border-radius:50%;flex:none;background:rgba(255,208,0,.18);transform:translateY(-3px);transition:background .5s,box-shadow .5s}
+.vip-list li.on i{background:var(--led);box-shadow:0 0 14px 2px rgba(255,208,0,.65)}
+.vip-where{font-size:15px;max-width:34ch;opacity:.9}
+
+/* clube card */
+.card{position:relative;margin:28px 0 24px;aspect-ratio:1.586;max-width:440px;border-radius:20px;background:radial-gradient(120% 140% at 15% 0%,#2B3142,#151821 60%);color:var(--cream);padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 40px -18px rgba(60,40,0,.55);transform-style:preserve-3d;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,224,92,.22) 48%,transparent 60%);transform:translateX(var(--sheen,-60%))}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start}
+.card .ttl{font-family:var(--disp);font-stretch:58%;font-weight:900;font-size:44px;line-height:.85;color:var(--led)}
+.card svg{width:40px;height:40px}
+.card p{font-size:13.5px;line-height:1.35;max-width:30ch;opacity:.9}
+
+/* unidades */
+.units{display:grid;gap:14px;margin-top:26px}
+.unit{background:var(--ink);color:var(--cream);border-radius:18px;padding:20px}
+.unit h3{font-family:var(--disp);font-stretch:62%;font-weight:850;font-size:34px;line-height:.95;color:var(--led)}
+.unit address{font-style:normal;margin:8px 0 4px;font-size:16px}
+.unit .note{font-size:13.5px;opacity:.75;min-height:1.2em}
+.unit .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.unit .btn{border-color:var(--led);color:var(--led);flex:1 1 auto;min-height:50px;font-size:15px}
+.unit .btn::before{background:var(--led)}
+.unit .btn:hover{color:var(--ink)}
+.unit .btn.solid{background:var(--led);color:var(--ink)}
+.unit .btn.solid::before{background:var(--cream)}
+.rating{display:flex;align-items:flex-end;gap:18px;margin-top:26px}
+.rating b{font-family:var(--disp);font-stretch:58%;font-weight:900;font-size:72px;line-height:.8}
+.rating span{font-size:14px;line-height:1.3;max-width:18ch;padding-bottom:4px}
+
+/* giro */
+#giro .ride h2{font-size:clamp(40px,12vw,96px)}
+.g-a,.g-b{position:absolute;left:20px;right:20px;bottom:calc(var(--bar) + 16px)}
+.g-b{color:var(--led);opacity:0}
+
+/* academy (dark) */
+.dark{background:var(--ink);color:var(--cream)}
+.dark h2{color:var(--led)}
+#academy{padding-top:80px}
+.founder{margin-top:26px;padding-left:16px;border-left:3px solid var(--led);font-size:16px;max-width:34ch}
+.founder b{display:block;font-family:var(--disp);font-stretch:66%;font-size:28px;font-weight:800;line-height:1;color:var(--cream);margin-bottom:4px}
+.trail{position:relative;margin:34px 0 10px;padding-left:34px;list-style:none}
+.trail::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;background:var(--ink-3);border-radius:2px}
+.trail .fill{position:absolute;left:9px;top:8px;width:3px;height:calc(100% - 16px);background:var(--led);border-radius:2px;transform-origin:top;transform:scaleY(var(--p,1))}
+.trail li{position:relative;padding:0 0 30px}
+.trail li::before{content:"";position:absolute;left:-31px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--ink);border:3px solid var(--led)}
+.trail li b{display:block;font-family:var(--disp);font-stretch:62%;font-weight:850;font-size:clamp(30px,8.6vw,48px);line-height:.95;color:var(--cream)}
+.trail li span{font-size:14.5px;opacity:.75}
+.quote{font-family:var(--disp);font-stretch:70%;font-weight:700;font-size:clamp(28px,8vw,46px);line-height:1;color:var(--led);margin:18px 0 10px;max-width:16ch}
+.dark .btn{border-color:var(--led);color:var(--led)}
+.dark .btn::before{background:var(--led)}
+.dark .btn:hover,.dark .btn.lit{color:var(--ink)}
+.dark .btn.solid{background:var(--led);color:var(--ink)}
+.dark .btn.solid::before{background:var(--cream)}
+.cta-col{display:grid;gap:10px;margin-top:24px;max-width:440px}
+
+/* footer */
+footer{position:relative;z-index:1;background:var(--led);color:var(--ink);padding:64px 20px calc(var(--bar) + 40px)}
+footer .disp{font-size:clamp(80px,27vw,240px);text-transform:uppercase}
+footer .since{font-size:18px;max-width:34ch;margin:16px 0 26px}
+.f-grid{display:grid;gap:18px;font-size:15px}
+.f-grid h4{font-family:var(--disp);font-stretch:62%;font-size:22px;font-weight:800;line-height:1;margin-bottom:4px}
+.f-notice{margin-top:34px;padding-top:16px;border-top:2px solid var(--ink);font-size:12.5px;max-width:52ch}
+
+/* continuation bar */
+.next{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;height:var(--bar);display:flex;align-items:center;gap:12px;padding:0 8px 0 16px;border-radius:16px;background:var(--ink);color:var(--cream);text-decoration:none;border:0;font:inherit;cursor:pointer;text-align:left;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.next .t{flex:1;min-width:0;font-size:14px;line-height:1.2}
+.next .t small{display:block;font-size:11.5px;opacity:.6}
+.next .t b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next .go{width:42px;height:42px;border-radius:12px;background:var(--led);display:grid;place-items:center;flex:none}
+.next .go svg{width:20px;height:20px;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.next.up .go svg{transform:rotate(180deg)}
+.next .rail{position:absolute;left:16px;right:58px;bottom:7px;height:2px;background:rgba(255,246,214,.12);border-radius:2px;overflow:hidden}
+.next .rail i{position:absolute;inset:0;background:var(--led);transform-origin:left;transform:scaleX(var(--p,0))}
+
+/* small screens */
 @media (max-height:700px){
-  :root{--chair-h:min(60svh, 108vw)}
-  .h{font-size:clamp(34px, 10.6vw, 50px)}
-  .lede{font-size:14.5px;margin-top:10px}
-  .vip li{font-size:13px}
-  .index strong{font-size:28px}
-  .card{width:min(100%, 250px)}
-  .score{font-size:72px}.score.b{font-size:56px}
-  .quote{font-size:22px}
-  .card{width:min(100%, 205px);padding:11px 13px}.card .t{font-size:24px}.card-wrap{margin-top:10px}
-  .panel[data-l="3"] .lede{font-size:12.5px !important;margin-top:8px}
-  .panel[data-l="3"] .btn{margin-top:8px;padding:10px 14px}
-  .door .h{font-size:38px}.ctas{margin-top:10px;gap:6px}.ctas .btn{padding:10px 14px}
-  .foot{margin-top:8px;font-size:10px}
-  .btn{padding:11px 16px;margin-top:12px}
+  .wall{font-size:21px;margin-bottom:10px}
+  .btn{min-height:50px}
 }
-
-/* desktop: cadeira à esquerda, níveis à direita */
-@media (min-width:900px){
-  :root{--chair-h:min(88vh, 900px);--rail:40px}
-  .chair-stage{right:auto;width:52%}
-  html.js .panel{left:50%;right:0;height:100%;max-width:620px;padding:90px 80px 80px 20px}
-  html.js .panel[data-l="0"]{justify-content:center;padding-top:90px;height:100%}
-  .h{font-size:76px}.h.mid{font-size:64px}.wallphrase{font-size:82px}
-  .lede{font-size:18px}
-  .pedal-tag{font-size:13px}
-  .top{left:36px;right:36px;top:30px}
-  .rail{right:24px}
-}
-
-@media (prefers-reduced-motion:reduce){
-  .glint, .hinting .pedal-glow, .pedal-tag svg{animation:none}
-  .hinting .pedal-glow{opacity:.45}
+/* desktop: chair lives on the right, content on the left */
+@media (min-width:960px){
+  body{font-size:18px}
+  .wrap,.panel,.hero-foot,.ride,footer{padding-left:6vw;padding-right:6vw}
+  .name{padding-left:5.6vw}
+  .brand{padding-left:6vw;padding-right:4vw}
+  #porta{max-width:58vw}
+  .hero-space{min-height:60px}
+  .wall{font-size:clamp(40px,4.2vw,64px);max-width:14ch}
+  .notice{max-width:30ch}
+  .drag-hit{display:none}
+  .panel,.dark{background:transparent}
+  #vip{background:transparent;color:var(--ink)}
+  #vip h2{color:var(--ink)}
+  .vip-panel{background:var(--ox);color:var(--cream);border-radius:28px;padding:44px;max-width:44vw}
+  #vip .vip-panel h2{color:var(--led)}
+  .panel > .inner,.dark > .inner{max-width:44vw}
+  .ride{max-width:52vw;bottom:9vh}
+  .g-a,.g-b{left:6vw;right:auto;max-width:44vw;bottom:9vh}
+  .big-word{left:6vw;top:5%}
+  .units{grid-template-columns:1fr 1fr}
+  .next{left:auto;right:24px;bottom:24px;width:360px}
+  footer .inner{max-width:60vw}
+  .f-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
-<div class="app" id="app">
 
-  <div class="world" aria-hidden="true">
-    <div class="academy-tint" id="tint"></div>
-    <div class="track" id="track"></div>
-    <div class="floorline"></div>
-  </div>
+<div class="stage" aria-hidden="true">
+  <div class="night" id="night"></div>
+  <div class="floor" id="floor"><div class="shadow" id="shadow"></div></div>
+  <div class="anchor" id="anchor"></div>
+</div>
 
-  <header class="top">
-    <a class="mark" href="https://www.instagram.com/lucasbarbershopofc/" target="_blank" rel="noopener">Lucas <span>Barbershop</span><small>Fortaleza · desde 2009</small></a>
-    <div class="display" aria-hidden="true"><span class="num" id="floorNum">00</span><span class="name" id="floorName">Térreo</span></div>
-  </header>
+<main>
+  <!-- PORTA -->
+  <section id="porta" data-next="Sentar na cadeira" aria-label="Início">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#151821"/><path d="M10 5h5v13h8v4H10z" fill="#FFD000"/><path d="M23 22l4 5h-5l-3-5" fill="#FFD000"/><path d="M14 22v5M10 27h8" stroke="#FFD000" stroke-width="2.4"/></svg>
+      <small>Grupo Lucas Barbershop<br>Fortaleza, desde 2009</small>
+      <p class="notice"><b>Prévia conceito não oficial</b> do Amity Luna Studio. Não é o site oficial da LBS.</p>
+    </div>
+    <h1 class="name disp" id="name"><span class="l1">Lucas</span><span class="l2">Barbershop</span></h1>
+    <div class="hero-space"><div class="drag-hit" id="dragHit" aria-hidden="true"></div></div>
+    <div class="hero-foot">
+      <p class="wall" id="wall">Seu sucesso começa com a sua autoestima.</p>
+      <div class="choice">
+        <a class="btn solid" id="bSit" href="#sentar">Sentar</a>
+        <a class="btn" id="bBack" href="#giro">Ficar atrás dela</a>
+      </div>
+      <p class="proof"><span><b>4,9</b> e <b>4,8</b> no Google, nas duas unidades</span><span>Frase da parede da LBS</span></p>
+    </div>
+  </section>
 
-  <nav class="rail" id="rail" aria-label="Níveis da cadeira"></nav>
-
-  <div class="chair-stage" aria-hidden="false">
-    <div class="chair-pose" id="pose">
-      <div class="chair-flip" id="flip">
-        <div class="spot"></div>
-        <div class="chair hinting" id="chair" role="img" aria-label="Cadeira de barbeiro de couro caramelo com pistão hidráulico cromado">
-          <div class="shadow" id="shadow"></div>
-          <div class="layer layer-disc"></div>
-          <div class="layer layer-cyl"></div>
-          <div class="layer layer-pedal" id="pedal"></div>
-          <div class="piston"></div>
-          <div class="layer layer-top" id="seat"><div class="glint"></div></div>
-          <div class="pedal-glow" id="pglow"></div>
-          <button class="pedal-hit" id="pedalHit" aria-label="Bombear o pedal: subir um nível"></button>
-          <div class="pedal-tag" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 20V5M5 11l7-7 7 7" stroke="#ffd21f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>pedal</div>
-        </div>
+  <!-- SENTAR: footrest lifts, chair rises, info rides up -->
+  <section id="sentar" class="scene" data-next="A Sala VIP" aria-label="Sentar na cadeira">
+    <div class="sticky">
+      <div class="big-word" id="bigWord" aria-hidden="true">autoestima</div>
+      <div class="ride" id="ride">
+        <h2 class="disp">Não é apenas corte e barba. É estratégia.</h2>
+        <p>Valorizar o que você quer transmitir com a sua imagem.</p>
+        <p class="who">Palavras da própria LBS.</p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <main class="panels" id="panels">
-
-    <section class="panel on" data-l="0" data-name="Térreo" aria-label="Início">
-      <h1 class="wallphrase"><span class="line"><span>Seu sucesso</span></span><span class="line"><span>começa com</span></span><span class="line"><span>a sua <span class="ledword" id="ledword" aria-label="autoestima"></span>.</span></span></h1>
-      <div class="command">Bombeia o pedal. <em>ou deslize pra cima</em></div>
-      <button class="skip" data-go="6">Quer ser barbeiro? Vá direto pro outro lado da cadeira</button>
-      <p class="notice">Prévia conceito não oficial, feita pela Amity Luna Studio. Não é o site oficial da Lucas Barbershop.</p>
-    </section>
-
-    <section class="panel" data-l="1" data-name="Corte e barba" aria-label="Serviços">
-      <h2 class="h"><span class="line"><span>Não é apenas</span></span><span class="line"><span>corte e barba.</span></span><span class="line"><span class="y">É estratégia.</span></span></h2>
-      <p class="lede">Valorizar o que você quer transmitir com a sua imagem.</p>
-      <div class="index">
-        <div><strong>Corte</strong><span>o que fala por você antes de você falar</span></div>
-        <div><strong>Barba</strong><span>o desenho que fecha a imagem</span></div>
-      </div>
-    </section>
-
-    <section class="panel" data-l="2" data-name="Sala VIP" aria-label="Sala VIP">
-      <h2 class="h"><span class="line"><span>Sala <span class="y">VIP.</span></span></span><span class="line"><span>A sala é só sua.</span></span></h2>
-      <ul class="vip" id="vip">
-        <li class="wide"><i></i>Sala privativa</li>
+  <!-- VIP -->
+  <section id="vip" class="panel" data-next="O Clube LBS" aria-labelledby="vipT">
+    <div class="vip-panel inner">
+      <h2 class="disp" id="vipT">Sala VIP</h2>
+      <p class="vip-where">Na unidade Complexo, uma sala privativa para o seu atendimento. Tudo isto fica só com você:</p>
+      <ul class="vip-list" id="vipList">
         <li><i></i>Banheiro privativo</li>
         <li><i></i>Lavatório exclusivo</li>
         <li><i></i>Vaporizador de ozônio</li>
         <li><i></i>Massageador</li>
         <li><i></i>Frigobar</li>
-        <li><i></i>Trilha sonora à escolha</li>
+        <li><i></i>A trilha sonora que você escolher</li>
       </ul>
-      <p class="where">Na unidade Complexo · Av. Rogaciano Leite, 2850</p>
-    </section>
+      <a class="btn solid" style="max-width:440px;background:var(--led);color:var(--ink)" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20agendar%20na%20Sala%20VIP%20da%20unidade%20Complexo." target="_blank" rel="noopener">Pedir a Sala VIP no WhatsApp</a>
+    </div>
+  </section>
 
-    <section class="panel" data-l="3" data-name="Clube LBS" aria-label="Clube LBS">
-      <h2 class="h mid"><span class="line"><span>Estilo sempre</span></span><span class="line"><span class="y">alinhado.</span></span></h2>
-      <div class="card-wrap"><div class="card" id="card">
-        <div class="shine" id="shine"></div>
-        <div class="t">Clube<br><span>LBS</span></div>
-        <div class="b"><span>Assinatura Lucas Barbershop</span><span class="chip"></span></div>
-      </div></div>
-      <p class="lede" style="font-size:14px">Para quem valoriza sua imagem e a liberdade de manter seu estilo sempre alinhado.</p>
-      <a class="btn ghost" data-wa="servicos" data-msg="Olá! Vim pelo site e quero saber como funciona o Clube LBS." href="#">Como funciona o Clube <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
-    </section>
+  <!-- CLUBE -->
+  <section id="clube" class="panel" data-next="Escolher a unidade" aria-labelledby="clubeT">
+    <div class="inner">
+      <h2 class="disp" id="clubeT">Clube LBS</h2>
+      <p class="lead">Para quem valoriza sua imagem e a liberdade de manter seu estilo sempre alinhado.</p>
+      <div class="card" id="card">
+        <div class="top"><span class="ttl">Clube<br>LBS</span>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5h5v13h8v4H10z" fill="#FFD000"/><path d="M23 22l4 5h-5l-3-5" fill="#FFD000"/><path d="M14 22v5M10 27h8" stroke="#FFD000" stroke-width="2.4"/></svg></div>
+        <p>Membro do clube da Lucas Barbershop. Estilo sempre alinhado.</p>
+      </div>
+      <a class="btn" style="max-width:440px" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20saber%20como%20funciona%20o%20Clube%20LBS." target="_blank" rel="noopener">Perguntar como entrar no Clube</a>
+    </div>
+  </section>
 
-    <section class="panel" data-l="4" data-name="Quem sentou" aria-label="Avaliações">
-      <div class="scores"><span class="score" data-to="4.9">4,9</span><span class="score b" data-to="4.8">4,8</span></div>
-      <p class="small" style="margin-top:8px">as notas das duas unidades no Google</p>
-      <p class="quote">“O cara mudou minha autoestima.”<cite>— cliente da LBS</cite></p>
-      <p class="since">Desde 2009, homens escolhem a LBS para cuidar da sua imagem e elevar sua autoestima.</p>
-    </section>
-
-    <section class="panel" data-l="5" data-name="Agendar" aria-label="Agendar">
-      <h2 class="h"><span class="line"><span>Senta.</span></span><span class="line"><span class="y">A cadeira</span></span><span class="line"><span class="y">é sua.</span></span></h2>
-      <a class="btn solid" data-wa="servicos" data-msg="Olá! Vim pelo site e quero agendar um horário." href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg><span class="stack">Agendar no WhatsApp<small>(85) 98702-9338</small></span></a>
+  <!-- UNIDADES -->
+  <section id="unidades" class="panel" data-next="Ficar atrás da cadeira" aria-labelledby="uniT">
+    <div class="inner">
+      <h2 class="disp" id="uniT">Duas cadeiras esperando você</h2>
+      <p class="lead">Escolha a unidade e a mensagem para o WhatsApp já vai pronta. Também dá para agendar pelo AppBarber.</p>
       <div class="units">
-        <a class="unit" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lucas%20Barbershop%20Av.%20Rogaciano%20Leite%2C%202850%20Fortaleza"><div><b>Av. Rogaciano Leite, 2850</b><span>Complexo · Sala VIP</span></div><em>Abrir mapa</em></a>
-        <a class="unit" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lucas%20Barbershop%20Rua%20Padre%20Francisco%20Pita%2C%20380%20Jardim%20das%20Oliveiras%20Fortaleza"><div><b>Rua Padre Francisco Pita, 380</b><span>Jardim das Oliveiras</span></div><em>Abrir mapa</em></a>
+        <div class="unit">
+          <h3>Complexo</h3>
+          <address>Av. Rogaciano Leite, 2850<br>Fortaleza, CE</address>
+          <p class="note">Unidade com a Sala VIP.</p>
+          <div class="row">
+            <a class="btn solid" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20agendar%20na%20unidade%20Complexo%20(Av.%20Rogaciano%20Leite%2C%202850)." target="_blank" rel="noopener">Agendar aqui</a>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Lucas%20Barbershop%20Av.%20Rogaciano%20Leite%202850%20Fortaleza" target="_blank" rel="noopener">Mapa</a>
+          </div>
+        </div>
+        <div class="unit">
+          <h3>Jardim das Oliveiras</h3>
+          <address>Rua Padre Francisco Pita, 380<br>Fortaleza, CE</address>
+          <p class="note">Aberta até as 20h.</p>
+          <div class="row">
+            <a class="btn solid" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20agendar%20na%20unidade%20Jardim%20das%20Oliveiras%20(Rua%20Padre%20Francisco%20Pita%2C%20380)." target="_blank" rel="noopener">Agendar aqui</a>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Lucas%20Barbershop%20Rua%20Padre%20Francisco%20Pita%20380%20Fortaleza" target="_blank" rel="noopener">Mapa</a>
+          </div>
+        </div>
       </div>
-      <p class="small" style="margin-top:8px">Também dá pra agendar pelo AppBarber.</p>
-    </section>
+      <div class="rating"><b>4,9</b><b>4,8</b><span>As notas das duas unidades no Google.</span></div>
+    </div>
+  </section>
 
-    <section class="panel" data-l="6" data-name="O giro" aria-label="LBS Barber Academy">
-      <h2 class="h"><span class="line"><span>Agora fica</span></span><span class="line"><span>atrás dela.</span></span></h2>
-      <p class="lede"><strong style="color:var(--led)">LBS Barber Academy.</strong> Formamos barbeiros, pelo Método LBS, de Lucas Lima: 17 anos de experiência atrás da cadeira.</p>
-    </section>
-
-    <section class="panel" data-l="7" data-name="Formação" aria-label="Da formação à oportunidade">
-      <h2 class="h mid"><span class="line"><span>Da formação à</span></span><span class="line"><span class="y">oportunidade.</span></span></h2>
-      <div class="path" id="path">
-        <svg viewBox="0 0 12 100" preserveAspectRatio="none" aria-hidden="true"><line x1="6" y1="0" x2="6" y2="100" stroke="#ffd21f" stroke-width="2" vector-effect="non-scaling-stroke" id="pathLine"/></svg>
-        <div class="step"><b>Aluno</b><span>Curso de barbeiro profissional, exclusivo · Método LBS</span></div>
-        <div class="step"><b>Aluno destaque</b><span>Eric Barber, da LBS Barber Academy</span></div>
-        <div class="step end"><b>Contratado pela casa</b><span>Eric agora integra a equipe Lucas Barbershop (dez/2026)</span></div>
+  <!-- GIRO: the chair turns, the visitor ends up behind it -->
+  <section id="giro" class="scene" data-next="LBS Barber Academy" aria-label="Ficar atrás da cadeira">
+    <div class="sticky">
+      <div class="g-a" id="gA">
+        <h2 class="disp" style="font-size:clamp(40px,12vw,96px)">Agora fique do outro lado.</h2>
+        <p style="margin-top:12px;max-width:30ch">Role e a cadeira gira. Atrás dela fica quem segura a tesoura.</p>
       </div>
-    </section>
-
-    <section class="panel" data-l="8" data-name="Próxima turma" aria-label="Próxima turma">
-      <h2 class="h"><span class="line"><span>Turmas com</span></span><span class="line"><span class="y">vagas</span></span><span class="line"><span class="y">limitadas.</span></span></h2>
-      <p class="lede">Datas, formato e investimento da próxima turma, direto com a equipe da Academy.</p>
-      <a class="btn solid" data-wa="cursos" data-msg="Olá! Vim pelo site e quero saber da próxima turma da LBS Barber Academy." href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="stack">Quero minha vaga<small>WhatsApp cursos · (85) 98602-5420</small></span></a>
-    </section>
-
-    <section class="panel door" data-l="9" data-name="A porta" aria-label="Contato">
-      <h2 class="h"><span class="line"><span>A porta</span></span><span class="line"><span class="y">acendeu</span></span><span class="line"><span>pra você.</span></span></h2>
-      <div class="ctas">
-        <a class="btn solid" data-wa="servicos" data-msg="Olá! Vim pelo site e quero agendar um horário." href="#"><span>Quero sentar<br><small>corte, barba, Sala VIP · (85) 98702-9338</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
-        <a class="btn ghost" data-wa="cursos" data-msg="Olá! Vim pelo site e quero saber da próxima turma da LBS Barber Academy." href="#"><span>Quero ficar atrás dela<br><small>LBS Barber Academy · (85) 98602-5420</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+      <div class="g-b" id="gB">
+        <h2 class="disp" style="font-size:clamp(46px,14vw,110px)">Formamos barbeiros.</h2>
+        <p style="margin-top:12px;max-width:30ch;color:var(--cream)">Atrás da cadeira mora a LBS Barber Academy.</p>
       </div>
-      <p class="foot">Lucas Barbershop · desde 2009 · Av. Rogaciano Leite, 2850 e Rua Padre Francisco Pita, 380, Fortaleza/CE · <a href="https://www.instagram.com/lucasbarbershopofc/" target="_blank" rel="noopener">@lucasbarbershopofc</a><br>Prévia conceito não oficial, feita pela Amity Luna Studio. <button class="ground" data-go="0">Descer ao térreo</button></p>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <button class="continue" id="cont" aria-label="Continuar: subir um nível"><span id="contLabel">continuar</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="#ffd21f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <div class="led-frame" id="led" aria-hidden="true"></div>
-  <p class="sr" aria-live="polite" id="live"></p>
-</div>
+  <!-- ACADEMY -->
+  <section id="academy" class="panel dark" data-next="Da formação à equipe" aria-labelledby="acaT">
+    <div class="inner">
+      <h2 class="disp" id="acaT">LBS Barber Academy</h2>
+      <p class="lead">Curso de barbeiro profissional, exclusivo, com o Método LBS. As turmas têm vagas limitadas.</p>
+      <div class="founder"><b>Lucas Lima</b>Fundador do Grupo Lucas Barbershop, com 17 anos de experiência.</div>
+    </div>
+  </section>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+  <section id="trilha" class="panel dark" data-next="Perguntar pela próxima turma" aria-labelledby="triT">
+    <div class="inner">
+      <h2 class="disp" id="triT" style="font-size:clamp(40px,12vw,92px)">Da formação à oportunidade profissional.</h2>
+      <ol class="trail" id="trail">
+        <i class="fill" aria-hidden="true"></i>
+        <li><b>Aluno</b><span>da LBS Barber Academy</span></li>
+        <li><b>Aluno destaque</b><span>Eric Barber se destacou na turma</span></li>
+        <li><b>Equipe Lucas Barbershop</b><span>e agora integra a equipe da casa</span></li>
+      </ol>
+      <p class="small">Do post da LBS de 12/12/2026.</p>
+    </div>
+  </section>
+
+  <section id="turma" class="panel dark" data-next="Voltar para a porta" aria-labelledby="turT">
+    <div class="inner">
+      <h2 class="disp" id="turT" style="font-size:clamp(40px,12vw,92px)">A próxima turma</h2>
+      <p class="lead">Datas, formato e valores ficam com a equipe de cursos. É só perguntar.</p>
+      <div class="cta-col">
+        <a class="btn solid" href="https://wa.me/5585986025420?text=Ol%C3%A1!%20Quero%20saber%20da%20pr%C3%B3xima%20turma%20da%20LBS%20Barber%20Academy." target="_blank" rel="noopener">Perguntar pela próxima turma</a>
+        <p class="small">WhatsApp dos cursos: (85) 98602-5420</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="fim" data-next="Voltar para a porta">
+  <div class="inner">
+    <div class="disp">LBS</div>
+    <p class="since">Desde 2009, homens escolhem a LBS para cuidar da sua imagem e elevar sua autoestima.</p>
+    <div class="f-grid">
+      <div><h4>Para sentar</h4>WhatsApp <a href="https://wa.me/5585987029338" target="_blank" rel="noopener">(85) 98702-9338</a><br>Av. Rogaciano Leite, 2850<br>Rua Padre Francisco Pita, 380</div>
+      <div><h4>Para ficar atrás</h4>Cursos <a href="https://wa.me/5585986025420" target="_blank" rel="noopener">(85) 98602-5420</a><br>Instagram <a href="https://www.instagram.com/lucasbarbershopofc/" target="_blank" rel="noopener">@lucasbarbershopofc</a></div>
+    </div>
+    <p class="f-notice"><b>Prévia conceito não oficial.</b> Feita pelo Amity Luna Studio para apresentar uma ideia de site à Lucas Barbershop. Não é o site oficial do negócio. A cadeira é uma ilustração 3D, não uma foto da loja.</p>
+  </div>
+</footer>
+
+<button class="next" id="next" type="button" aria-label="Continuar">
+  <span class="t"><small>Próximo</small><b id="nextLabel">Sentar na cadeira</b></span>
+  <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#151821" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+  <span class="rail"><i id="rail"></i></span>
+</button>
+
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/CustomEase.min.js"></script>
+<script src="assets/SplitText.min.js"></script>
+<script src="assets/Draggable.min.js"></script>
+<script src="assets/lenis.min.js"></script>
 <script>
 (function(){
-"use strict";
-var WA = {servicos:'5585987029338', cursos:'5585986025420'};
-document.querySelectorAll('[data-wa]').forEach(function(a){
-  a.href = 'https://wa.me/' + WA[a.dataset.wa] + '?text=' + encodeURIComponent(a.dataset.msg);
-  a.target = '_blank'; a.rel = 'noopener';
+/* =========================================================
+   1. The chair — built from CSS 3D planes
+   ========================================================= */
+const anchor = document.getElementById('anchor');
+function G(parent, tf){ const g=document.createElement('div'); g.className='g'; if(tf) g.style.transform=tf; parent.appendChild(g); return g; }
+function F(parent, cls, w, h, tf, extra){
+  const d=document.createElement('i'); d.className='f '+cls;
+  d.style.width=w+'px'; d.style.height=h+'px'; d.style.margin=(-h/2)+'px 0 0 '+(-w/2)+'px';
+  d.style.transform=tf; if(extra) Object.assign(d.style, extra); parent.appendChild(d); return d;
+}
+function chromeShade(a){ // static key light from front-left
+  const l = 0.5 + 0.5*Math.cos((a+35)*Math.PI/180);
+  const c1 = Math.round(70+150*l), c2=Math.round(110+140*l);
+  return `linear-gradient(180deg, rgb(${c1},${c1+4},${c1+8}), rgb(${c2},${c2+3},${c2+6}) 45%, rgb(${c1-20},${c1-16},${c1-12}))`;
+}
+function cyl(parent, r, h, cy, n, extra){
+  const w = 2*r*Math.tan(Math.PI/n)+0.8;
+  for(let i=0;i<n;i++){ const a=i*360/n;
+    F(parent,'',w,h,`translate3d(0,${cy}px,0) rotateY(${a}deg) translateZ(${r}px)`, Object.assign({background:chromeShade(a)}, extra||{}));
+  }
+}
+const rig = G(anchor);
+// base (static)
+const base = G(rig);
+F(base,'disc',214,214,'translate3d(0,212px,0) rotateX(90deg)');
+cyl(base,107,10,207,28);
+F(base,'disc2',214,214,'translate3d(0,202px,0) rotateX(90deg)');
+cyl(base,34,84,160,14);           // pump housing
+F(base,'disc2',68,68,'translate3d(0,118px,0) rotateX(90deg)');
+// pump pedal
+const ped = G(base,'translate3d(30px,186px,18px) rotateY(-35deg)');
+F(ped,'chr',70,8,'translate3d(35px,0,0)');
+F(ped,'plate',34,26,'translate3d(78px,2px,0) rotateX(90deg)');
+// lift group
+const lift = G(rig);
+cyl(lift,16,146,137,12);          // piston (slides out of the housing)
+F(lift,'disc2',140,120,'translate3d(0,62px,0) rotateX(90deg)',{borderRadius:'18px'}); // seat pan
+// seat cushion
+F(lift,'lea rnd',172,152,'translate3d(0,26px,0) rotateX(90deg)');
+F(lift,'lea-side',172,38,'translate3d(0,45px,76px)',{borderRadius:'0 0 12px 12px'});
+F(lift,'lea-side',152,38,'translate3d(-86px,45px,0) rotateY(-90deg)');
+F(lift,'lea-side',152,38,'translate3d(86px,45px,0) rotateY(90deg)');
+// backrest (reclined a little)
+const back = G(lift,'translate3d(0,30px,-70px) rotateX(-9deg)');
+F(back,'lea rnd',172,214,'translate3d(0,-107px,0)');
+const rear = F(back,'lea-flat rnd academy-mark',172,214,'translate3d(0,-107px,-14px) rotateY(180deg)');
+rear.innerHTML='<b>LBS</b><span>Barber<br>Academy</span>';
+F(back,'lea-top',172,14,'translate3d(0,-214px,-7px) rotateX(90deg)',{borderRadius:'7px'});
+F(back,'lea-side',14,200,'translate3d(-86px,-104px,-7px) rotateY(90deg)');
+F(back,'lea-side',14,200,'translate3d(86px,-104px,-7px) rotateY(90deg)');
+// headrest
+F(back,'chr',12,40,'translate3d(0,-232px,-8px)');
+F(back,'lea rnd',112,48,'translate3d(0,-262px,-2px)',{borderRadius:'14px'});
+F(back,'lea-flat',112,48,'translate3d(0,-262px,-14px) rotateY(180deg)',{borderRadius:'14px'});
+F(back,'lea-top',112,12,'translate3d(0,-286px,-8px) rotateX(90deg)',{borderRadius:'6px'});
+// armrests
+[-1,1].forEach(s=>{
+  const arm = G(lift,`translate3d(${s*100}px,0,4px)`);
+  F(arm,'lea-top',30,150,'translate3d(0,-16px,0) rotateX(90deg)',{borderRadius:'14px'});
+  F(arm,'lea-side',150,20,`translate3d(${s*15}px,-6px,0) rotateY(90deg)`,{borderRadius:'10px'});
+  F(arm,'lea-side',150,20,`translate3d(${-s*15}px,-6px,0) rotateY(90deg)`,{borderRadius:'10px'});
+  F(arm,'lea-side',30,20,'translate3d(0,-6px,75px)',{borderRadius:'10px'});
+  // chrome U-frame under the armrest, down to the seat
+  F(arm,'',132,58,`translate3d(${-s*2}px,24px,2px) rotateY(90deg)`,{border:'7px solid #d3d7db',borderTop:'0',borderRadius:'0 0 34px 34px',borderLeftColor:'#eef0f2',borderRightColor:'#9aa1a8'});
+  F(arm,'',132,58,`translate3d(${-s*4}px,24px,2px) rotateY(90deg)`,{border:'7px solid #8d949b',borderTop:'0',borderRadius:'0 0 34px 34px'});
+});
+// footrest on its hinge (front-bottom edge of the seat)
+const foot = G(lift,'translate3d(0,64px,78px)');
+const footR = G(foot);
+F(footR,'lea-flat',150,104,'translate3d(0,54px,0)',{borderRadius:'4px 4px 10px 10px'});
+F(footR,'lea-flat',150,104,'translate3d(0,54px,-1px) rotateY(180deg)');
+F(footR,'chr-v',7,118,'translate3d(-78px,58px,0)');
+F(footR,'chr-v',7,118,'translate3d(78px,58px,0)');
+F(footR,'plate',164,44,'translate3d(0,116px,20px) rotateX(90deg)',{borderRadius:'4px'});
+F(footR,'chr',164,8,'translate3d(0,116px,42px)');
+
+/* chair state + render */
+const S = {x:0,y:0,s:1,yaw:-28,tilt:-11,lift:0,foot:14};   // driven by scroll
+const D = {yaw:0,lift:0,foot:0,y:0};                         // demo / drag / idle layer
+const shadow = document.getElementById('shadow'), floor = document.getElementById('floor');
+function render(){
+  const yaw = S.yaw + D.yaw, L = S.lift + D.lift, ft = S.foot + D.foot;
+  anchor.style.transform = `translate3d(${S.x}px,${S.y + D.y}px,0) scale(${S.s}) rotateX(${S.tilt}deg) rotateY(${yaw}deg)`;
+  lift.style.transform = `translate3d(0,${-L}px,0)`;
+  footR.style.transform = `rotateX(${ft}deg)`;
+  floor.style.transform = `translate3d(${S.x}px,${S.y + 212*S.s}px,0) scale(${S.s*(1.05 - L/700)})`;
+}
+
+/* =========================================================
+   2. Layout-dependent chair keyframes, driven by scroll
+   ========================================================= */
+const isDesk = () => innerWidth >= 960;
+const $ = s => document.querySelector(s);
+let track = [];
+function sectionTop(el){ return el.getBoundingClientRect().top + scrollY; }
+function build(){
+  const W = innerWidth, H = innerHeight, desk = isDesk();
+  const hs = $('.hero-space').getBoundingClientRect();
+  const heroTop = hs.top + scrollY;
+  // fit the chair (model ~300 tall above floor 212, ~290 below head) into the hero space
+  const room = Math.max(hs.height, 150);
+  // model: ~470px tall, visual centre ~22px above the anchor
+  let sHero = desk ? Math.min(H*0.8/470, W*0.42/300) : Math.min(W/300, room/470);
+  sHero = Math.max(0.42, Math.min(sHero, 1.4));
+  const xD = desk ? W*0.24 : 0;
+  const yHero = desk ? H*0.0 : (heroTop + hs.height/2 - H/2) + 10*sHero;
+  const sit = $('#sentar'), giro = $('#giro'), vip = $('#vip'), aca = $('#academy');
+  const sitT = sectionTop(sit), sitH = sit.offsetHeight, giT = sectionTop(giro), giH = giro.offsetHeight;
+  const sScene = desk ? sHero : Math.min(W/290, H*0.5/470);
+  const ySit = desk ? H*0.05 : -H*0.5 + H*0.13 + 300*sScene;   // chair top ~13% from the top (lifted)
+  const yGiro = desk ? H*0.05 : -H*0.5 + H*0.07 + 270*sScene;
+  const hero = {x:xD,y:yHero,s:sHero,yaw:-28,tilt:-11,lift:0,foot:14};
+  const sat  = {x:xD,y:ySit,s:sScene,yaw:-58,tilt:-12,lift:78,foot:80};
+  const pre  = {x:xD,y:yGiro,s:sScene,yaw:-24,tilt:-10,lift:36,foot:14};
+  const post = {x:xD,y:yGiro,s:sScene,yaw:156,tilt:-10,lift:36,foot:14};
+  track = [
+    [0, hero],
+    [sitT + H*0.05, hero],
+    [sitT + H*1.1, sat],
+    [giT - H*0.2, sat],
+    [giT + H*0.1, pre],
+    [giT + H*1.1, post],
+    [1e9, post]
+  ];
+}
+const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+function sample(y){
+  for(let i=0;i<track.length-1;i++){
+    const [a,A]=track[i],[b,B]=track[i+1];
+    if(y<=b){ const t = b===a?1:ease(Math.min(1,Math.max(0,(y-a)/(b-a))));
+      for(const k in A) S[k]=A[k]+(B[k]-A[k])*t; return; }
+  }
+}
+
+/* =========================================================
+   3. If GSAP is missing, keep a still, readable chair
+   ========================================================= */
+build(); sample(scrollY); render();
+if(!window.gsap){ addEventListener('scroll',()=>{sample(scrollY);render();},{passive:true}); addEventListener('resize',()=>{build();sample(scrollY);render();}); return; }
+
+gsap.registerPlugin(ScrollTrigger, CustomEase, SplitText, Draggable);
+CustomEase.create('lbs','M0,0 C0.16,1 0.3,1 1,1');
+// hydraulic: two short strokes and a settle — the pump of the pedal
+CustomEase.create('pump','M0,0 C0.12,0.52 0.2,0.55 0.3,0.5 0.4,0.46 0.46,0.95 0.6,1.02 0.75,1.05 0.85,1 1,1');
+
+const touch = matchMedia('(hover:none)').matches || 'ontouchstart' in window;
+let lenis = null;
+if(!touch && window.Lenis){
+  lenis = new Lenis({lerp:0.12});
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+}
+function goTo(target){
+  const y = typeof target==='number' ? target : sectionTop(target);
+  if(lenis) lenis.scrollTo(y,{duration:1.8,easing:t=>1-Math.pow(1-t,4)});
+  else window.scrollTo({top:y,behavior:'smooth'});
+}
+
+/* idle: the chair breathes on its axis — the concept moving at rest */
+let t0 = performance.now(), idleAmp = 1;
+gsap.ticker.add(()=>{
+  const t=(performance.now()-t0)/1000;
+  sample(scrollY);
+  const heroish = Math.max(0, 1 - scrollY/(innerHeight*0.9));
+  D.idle = Math.sin(t*0.55)*7*idleAmp;
+  const y0 = D.yaw; D.yaw = y0 + D.idle; render(); D.yaw = y0;
 });
 
-var $ = function(id){ return document.getElementById(id); };
-var MAX = 9, SPIN_FROM = 6, SPIN_TO = 8;
-var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
-var level = 0, busy = false, touched = false;
-var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var G = window.gsap;
-var desktop = function(){ return window.innerWidth >= 900; };
-var chair = $('chair'), seat = $('seat'), pedal = $('pedal'), pglow = $('pglow'), pose = $('pose'), flip = $('flip'), shadow = $('shadow');
-var track = $('track'), tint = $('tint'), led = $('led'), rail = $('rail');
+/* hero entrance (closes in ~1.2s) */
+const split = new SplitText('#name span', {type:'chars', mask:'chars'});
+gsap.from(split.chars, {yPercent:110, duration:.9, ease:'lbs', stagger:.03});
+gsap.from('.hero-foot > *', {y:24, autoAlpha:0, duration:.8, ease:'lbs', stagger:.09, delay:.25});
+gsap.from(D, {y:-60, duration:1.2, ease:'pump', onUpdate:render});
 
-if(G && window.CustomEase){
-  G.registerPlugin(CustomEase);
-  CustomEase.create('lift', 'M0,0 C0.1,0 0.16,1.16 0.3,1.08 0.42,1.01 0.56,0.99 1,1');   /* o tranco do pistão */
-  CustomEase.create('glide', 'M0,0 C0.16,1 0.3,1 1,1');                                  /* expo-out da casa */
-  CustomEase.create('drop', 'M0,0 C0.5,0 0.75,0.4 1,1');
-} else if(G){ /* fallback se o plugin não carregar */
-  G.registerEase('lift', G.parseEase('back.out(1.5)'));
-  G.registerEase('glide', G.parseEase('expo.out'));
-  G.registerEase('drop', G.parseEase('power2.in'));
-}
+/* =========================================================
+   4. Demo ~1s after load: the chair shows both of its sides
+   ========================================================= */
+const bSit = $('#bSit'), bBack = $('#bBack');
+let demoDone = false;
+const demo = gsap.timeline({delay:1.0, paused:false, onComplete:()=>demoDone=true})
+  .to(D, {foot:62, lift:46, duration:.9, ease:'pump'}, 0)
+  .add(()=>bSit.classList.add('lit'), 0.1)
+  .to(D, {foot:0, lift:0, duration:.7, ease:'lbs'}, 1.25)
+  .add(()=>{bSit.classList.remove('lit'); bBack.classList.add('lit');}, 1.45)
+  .to(D, {yaw:-170, duration:1.3, ease:'lbs'}, 1.45)
+  .to(D, {yaw:0, duration:1.2, ease:'lbs'}, 3.3)
+  .add(()=>bBack.classList.remove('lit'), 3.6);
+function killDemo(){ if(demoDone) return; demoDone=true; demo.kill(); bSit.classList.remove('lit'); bBack.classList.remove('lit'); gsap.to(D,{yaw:0,foot:0,lift:0,duration:.6,ease:'lbs'}); }
+['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,killDemo,{once:true,passive:true}));
 
-/* palavra LED */
-var word = 'autoestima', lw = $('ledword');
-word.split('').forEach(function(c){ var b = document.createElement('b'); b.textContent = c; b.setAttribute('aria-hidden','true'); lw.appendChild(b); });
-var letters = lw.querySelectorAll('b');
+/* drag the chair around in the hero (extra, never required) */
+Draggable.create(document.createElement('div'), {
+  trigger:'#dragHit', type:'x', allowNativeTouchScrolling:true, dragResistance:0,
+  onPress(){ killDemo(); this.y0 = D.yaw; },
+  onDrag(){ D.yaw = this.y0 + this.x*0.9; },
+  onRelease(){ gsap.to(D,{yaw:0,duration:1.1,ease:'lbs'}); gsap.set(this.target,{x:0}); this.update(); }
+});
 
-/* marcas de andar na parede */
-var FLOOR = 100;
-for(var k=0;k<=MAX;k++){
-  var m = document.createElement('div'); m.className = 'floor-mark';
-  m.textContent = 'N' + k;
-  m.style.top = 'calc(1000px + 46% - ' + (k*FLOOR) + 'px)';
-  track.appendChild(m);
-}
-
-/* trilho */
-var railBtns = [];
-for(var r=0;r<=MAX;r++){
-  var b = document.createElement('button');
-  b.innerHTML = '<i></i>';
-  b.setAttribute('aria-label', 'Nível ' + r + ': ' + panels[r].dataset.name);
-  (function(n){ b.addEventListener('click', function(){ mark(); go(n); }); })(r);
-  rail.appendChild(b); railBtns.push(b);
-  if(r === 5){ var g = document.createElement('div'); g.className = 'gap'; rail.appendChild(g); }
-}
-
-/* moldura LED */
-var segs = [];
-function buildLed(){
-  var W = led.clientWidth, H = led.clientHeight, t = 3, L = 22, per = [], i;
-  var nx = Math.max(6, Math.round(W/40)), ny = Math.max(8, Math.round(H/40));
-  for(i=0;i<nx;i++) per.push([W*(i/(nx-1)), 0, 'h']);
-  for(i=1;i<ny;i++) per.push([W, H*(i/(ny-1)), 'v']);
-  for(i=nx-2;i>=0;i--) per.push([W*(i/(nx-1)), H, 'h']);
-  for(i=ny-2;i>=1;i--) per.push([0, H*(i/(ny-1)), 'v']);
-  led.innerHTML = '';
-  segs = per.map(function(p){
-    var d = document.createElement('div'); d.className = 'led-seg';
-    if(p[2]==='h'){ d.style.cssText = 'width:'+L+'px;height:'+t+'px;left:'+(p[0]-L/2)+'px;top:'+(p[1]-t/2)+'px'; }
-    else { d.style.cssText = 'width:'+t+'px;height:'+L+'px;left:'+(p[0]-t/2)+'px;top:'+(p[1]-L/2)+'px'; }
-    led.appendChild(d); return d;
+/* =========================================================
+   5. Scenes
+   ========================================================= */
+// SENTAR: the info rides up with the footrest; the word stretches as the chair rises
+const wordState={w:50,wt:250};
+const sitTl = gsap.timeline({scrollTrigger:{trigger:'#sentar', start:'top top', end:()=>'+='+innerHeight*1.15, scrub:true}});
+const rideSplit = new SplitText('#ride h2', {type:'lines', mask:'lines'});
+sitTl.fromTo('#ride', {y:()=>innerHeight*0.3}, {y:0, ease:'none', duration:.75}, 0)
+     .from(rideSplit.lines, {yPercent:100, stagger:.08, ease:'lbs', duration:.4}, .1)
+     .from('#ride p', {autoAlpha:0, y:20, stagger:.1, duration:.3}, .4)
+     .fromTo(wordState, {w:50, wt:250}, {w:150, wt:900, ease:'none', onUpdate:drawWord}, 0)
+     .fromTo('#bigWord', {color:'rgba(21,24,33,.12)'}, {color:'rgba(21,24,33,.92)', ease:'none'}, 0);
+// the name is set as a poster: each line fills the measure exactly
+function fitName(){
+  const box=$('#name'), avail = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft)*2;
+  const maxH = innerHeight * (isDesk() ? 0.2 : 0.095);
+  box.querySelectorAll('span.l1, span.l2').forEach(sp=>{
+    sp.style.fontSize='100px'; const w=sp.scrollWidth||sp.getBoundingClientRect().width;
+    sp.style.fontSize = Math.min(100*avail/w, maxH/0.82) + 'px';
   });
 }
-function paintLed(){
-  var lit = Math.round(segs.length * (level/MAX));
-  segs.forEach(function(s,i){ s.classList.toggle('on', i < lit); });
-  led.classList.toggle('full', level >= MAX);
+fitName();
+// the big word must not exceed the viewport when stretched
+function drawWord(){
+  const el=$('#bigWord'); el.style.fontStretch=wordState.w+'%'; el.style.fontWeight=Math.round(wordState.wt);
+  el.style.fontSize='100px'; const avail = isDesk()? innerWidth*0.5 : innerWidth-28;
+  el.style.fontSize = Math.min(100*avail/el.scrollWidth, innerHeight*0.2)+'px';
 }
-buildLed();
-window.addEventListener('resize', function(){ buildLed(); paintLed(); poseChair(true); });
+function fitWord(){ drawWord(); }
 
-/* pose da cadeira por nível */
-function smallScale(){ return desktop() ? 1 : 0.54; }
-function poseChair(instant){
-  var s = level === 0 ? 1 : smallScale();
-  var rise = -level * (desktop() ? 9 : 8);
-  var d = instant || !G ? 0 : 1;
-  if(G){
-    G.to(pose, {scale:s, duration:.9*d, ease:'glide'});
-    G.to(seat, {y:rise, duration:.5*d, ease:'lift'});
-    G.to(shadow, {scaleX:1 - level*0.025, opacity:1 - level*0.05, duration:.5*d});
-  } else {
-    pose.style.transform = 'scale(' + s + ')';
-    seat.style.transform = 'translateY(' + rise + 'px)';
-  }
-}
-
-function pressPedal(){
-  if(!G) return;
-  G.timeline().to(pedal, {rotation:3.4, y:3, transformOrigin:'56% 67%', duration:.09, ease:'drop'})
-              .to(pedal, {rotation:0, y:0, duration:.3, ease:'lift'});
-  G.fromTo(pglow, {opacity:.9}, {opacity:0, duration:.5, ease:'glide'});
-}
-
-function mark(){
-  if(touched) return;
-  touched = true;
-  chair.classList.remove('hinting');
-  document.body.classList.add('touched');
-}
-
-function setFace(n, d){
-  var back = n >= SPIN_FROM && n <= SPIN_TO;
-  if(back === chair.classList.contains('back')) return;
-  if(!G || reduce){ chair.classList.toggle('back', back); G && G.set(flip, {scaleX: back ? -1 : 1}); return; }
-  /* o giro físico: meia volta, troca de face no perfil */
-  var sx = back ? -1 : 1;
-  G.timeline()
-    .to(flip, {scaleX:0, y:-10, duration:.34, ease:'drop', onComplete:function(){ chair.classList.toggle('back', back); }})
-    .to(flip, {scaleX:sx, y:0, duration:.62, ease:'lift'});
-  G.to(tint, {opacity: n >= SPIN_FROM ? 1 : 0, duration:1.1, ease:'glide'});
-}
-
-function lines(p){ return p.querySelectorAll('.line > span'); }
-
-function enterExtras(n, p){
-  if(!G || reduce){
-    if(n === 2) p.querySelectorAll('.vip li').forEach(function(li){ li.classList.add('lit'); });
-    return;
-  }
-  if(n === 2){
-    var lis = p.querySelectorAll('.vip li');
-    lis.forEach(function(li){ li.classList.remove('lit'); });
-    lis.forEach(function(li, i){ G.delayedCall(.45 + i*.11, function(){ li.classList.add('lit'); }); });
-  }
-  if(n === 3){
-    G.fromTo('#card', {rotationX:58, rotationZ:-6, y:40, opacity:0}, {rotationX:0, rotationZ:-2, y:0, opacity:1, duration:1.1, ease:'lift', delay:.2});
-    G.fromTo('#shine', {xPercent:-60}, {xPercent:60, duration:1.4, ease:'glide', delay:.9});
-  }
-  if(n === 4){
-    p.querySelectorAll('.score').forEach(function(el, i){
-      var o = {v:0}, to = parseFloat(el.dataset.to);
-      G.to(o, {v:to, duration:1.2, delay:.25 + i*.15, ease:'glide', onUpdate:function(){ el.textContent = o.v.toFixed(1).replace('.', ','); }});
-    });
-  }
-  if(n === 7){
-    G.fromTo('#pathLine', {attr:{y2:0}}, {attr:{y2:100}, duration:1.3, ease:'glide', delay:.35});
-    G.fromTo(p.querySelectorAll('.step'), {opacity:0, x:-12}, {opacity:1, x:0, duration:.6, stagger:.28, ease:'glide', delay:.35});
-  }
-  if(n === 9){ doorChase(); }
-}
-
-function doorChase(){
-  if(!G || reduce){ segs.forEach(function(s){ s.classList.add('on'); }); return; }
-  segs.forEach(function(s){ s.classList.remove('on'); });
-  segs.forEach(function(s, i){ G.delayedCall(i * (1.1/segs.length), function(){ s.classList.add('on'); }); });
-  G.delayedCall(1.25, function(){ G.fromTo(led, {opacity:.4}, {opacity:1, duration:.5, ease:'glide', repeat:1, yoyo:false}); });
-}
-
-function updateChrome(){
-  $('floorNum').textContent = (level < 10 ? '0' : '') + level;
-  $('floorName').textContent = panels[level].dataset.name;
-  railBtns.forEach(function(b, i){ b.classList.toggle('now', i === level); b.classList.toggle('done', i < level); });
-  var last = level === MAX;
-  $('cont').classList.toggle('up', last);
-  $('contLabel').textContent = last ? 'voltar ao térreo' : (level === 5 ? 'girar a cadeira' : 'continuar');
-  $('cont').setAttribute('aria-label', last ? 'Voltar ao térreo' : 'Continuar: subir um nível');
-  $('live').textContent = 'Nível ' + level + ': ' + panels[level].dataset.name;
-  panels.forEach(function(p, i){ p.setAttribute('aria-hidden', i === level ? 'false' : 'true'); p.inert = i !== level; });
-}
-
-function go(n){
-  n = Math.max(0, Math.min(MAX, n));
-  if(n === level || busy) return;
-  var dir = n > level ? 1 : -1, from = panels[level], to = panels[n];
-  busy = true;
-  level = n;
-  if(dir > 0) pressPedal();
-  poseChair(false);
-  paintLed();
-  setFace(n, dir);
-  updateChrome();
-
-  if(!G || reduce){
-    from.classList.remove('on'); to.classList.add('on');
-    if(G) G.set(track, {y: n*FLOOR});
-    else track.style.transform = 'translateY(' + n*FLOOR + 'px)';
-    enterExtras(n, to);
-    setTimeout(function(){ busy = false; }, reduce ? 250 : 120);
-    return;
-  }
-  /* subir = o mundo desce */
-  G.to(track, {y: n*FLOOR, duration:.9, ease:'lift'});
-  G.to(from, {y: dir*70, opacity:0, duration:.38, ease:'drop', onComplete:function(){
-    from.classList.remove('on'); G.set(from, {clearProps:'y,opacity'});
-  }});
-  to.classList.add('on');
-  G.fromTo(to, {y: -dir*60, opacity:0}, {y:0, opacity:1, duration:.8, ease:'glide', delay:.22});
-  G.fromTo(lines(to), {yPercent: dir > 0 ? -105 : 105}, {yPercent:0, duration:.8, stagger:.09, ease:'glide', delay:.3});
-  var rest = to.querySelectorAll('.lede, .index, .where, .btn, .units, .small, .quote, .since, .ctas, .foot');
-  if(rest.length) G.fromTo(rest, {opacity:0}, {opacity:1, duration:.6, stagger:.07, ease:'glide', delay:.55});
-  enterExtras(n, to);
-  G.delayedCall(.72, function(){ busy = false; });
-}
-
-/* ---------- entradas ---------- */
-var hold = null, holdIv = null;
-$('pedalHit').addEventListener('pointerdown', function(e){
-  e.preventDefault(); mark();
-  if(level === MAX){ go(0); return; }
-  go(level + 1);
-  hold = setTimeout(function(){ holdIv = setInterval(function(){ if(level < MAX) go(level + 1); }, 780); }, 450);
+// VIP: each amenity lights up as you pass it
+gsap.utils.toArray('#vipList li').forEach(li=>{
+  ScrollTrigger.create({trigger:li, start:'top 78%', onEnter:()=>li.classList.add('on'), onLeaveBack:()=>li.classList.remove('on')});
 });
-['pointerup','pointerleave','pointercancel'].forEach(function(ev){
-  $('pedalHit').addEventListener(ev, function(){ clearTimeout(hold); clearInterval(holdIv); });
-});
-$('pedalHit').addEventListener('keydown', function(e){
-  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); mark(); go(level + 1); }
+// Clube card: tilts in and the sheen crosses once
+gsap.fromTo('#card', {rotateX:28, rotateZ:-5, y:40}, {rotateX:0, rotateZ:0, y:0, ease:'none', scrollTrigger:{trigger:'#card', start:'top 95%', end:'top 45%', scrub:true}});
+gsap.fromTo('#card', {'--sheen':'-80%'}, {'--sheen':'120%', ease:'none', scrollTrigger:{trigger:'#card', start:'top 70%', end:'bottom 30%', scrub:true}});
+
+// GIRO: the ground changes from LED yellow to night ink while the chair turns
+const giroTl = gsap.timeline({scrollTrigger:{trigger:'#giro', start:'top top', end:()=>'+='+innerHeight*1.15, scrub:true}});
+giroTl.fromTo('#night', {clipPath:()=>`circle(0% at ${isDesk()?74:50}% 40%)`}, {clipPath:()=>`circle(150% at ${isDesk()?74:50}% 40%)`, ease:'power1.in', duration:.7}, .12)
+      .to('#gA', {autoAlpha:0, y:-30, duration:.2}, .2)
+      .fromTo('#gB', {autoAlpha:0, y:30}, {autoAlpha:1, y:0, duration:.3}, .6)
+      .to('.next', {backgroundColor:'#FFD000', color:'#151821', duration:.3}, .5)
+      .to('.next .go', {backgroundColor:'#151821', duration:.3}, .5)
+      .to('.next .go svg', {stroke:'#FFD000', duration:.3}, .5);
+
+// trail draws itself
+gsap.fromTo('#trail', {'--p':0}, {'--p':1, ease:'none', scrollTrigger:{trigger:'#trail', start:'top 80%', end:'bottom 55%', scrub:true}});
+gsap.utils.toArray('#trail li').forEach((li,i)=>gsap.from(li,{x:-16,autoAlpha:.25,duration:.7,ease:'lbs',scrollTrigger:{trigger:li,start:'top 80%'}}));
+
+// headings of the panels: lines rise from a mask (only the panels, not every block)
+gsap.utils.toArray('.panel h2').forEach(h=>{
+  const sp = new SplitText(h,{type:'lines',mask:'lines'});
+  gsap.from(sp.lines,{yPercent:100,duration:.9,ease:'lbs',stagger:.09,scrollTrigger:{trigger:h,start:'top 85%'}});
 });
 
-$('cont').addEventListener('click', function(){ mark(); go(level === MAX ? 0 : level + 1); });
-document.querySelectorAll('[data-go]').forEach(function(b){
-  b.addEventListener('click', function(){ mark(); var n = +b.dataset.go; if(busy){ busy = false; } go(n); });
+/* =========================================================
+   6. Continuation bar — always shows where to go next
+   ========================================================= */
+const order = ['porta','sentar','vip','clube','unidades','giro','academy','trilha','turma','fim'].map(id=>document.getElementById(id));
+const stops = { sentar:()=>sectionTop($('#sentar'))+innerHeight*1.2, giro:()=>sectionTop($('#giro'))+innerHeight*1.2 };
+function stopOf(el){ return stops[el.id] ? stops[el.id]() : sectionTop(el); }
+const next = $('#next'), nextLabel = $('#nextLabel'), rail = $('#rail');
+function current(){
+  const y = scrollY + innerHeight*0.45; let idx=0;
+  order.forEach((el,i)=>{ if(sectionTop(el) <= y) idx=i; });
+  // inside a scene before its stop, "next" is finishing that scene
+  return idx;
+}
+function updateNext(){
+  const i = current(), el = order[i];
+  const atEnd = i===order.length-1;
+  let label = el.dataset.next || 'Voltar para a porta';
+  const inScene = stops[el.id] && scrollY < stopOf(el) - 40;
+  if(inScene) label = el.id==='sentar' ? 'Sentar: subir a cadeira' : 'Girar a cadeira';
+  nextLabel.textContent = label;
+  next.classList.toggle('up', atEnd);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  rail.style.setProperty('--p', Math.min(1, scrollY/max).toFixed(3));
+}
+next.addEventListener('click',()=>{
+  killDemo();
+  const i = current(), el = order[i];
+  if(i===order.length-1) return goTo(0);
+  if(stops[el.id] && scrollY < stopOf(el)-40) return goTo(stopOf(el));
+  goTo(stopOf(order[i+1]));
 });
+bSit.addEventListener('click',e=>{ e.preventDefault(); killDemo(); goTo(stopOf($('#sentar'))); });
+bBack.addEventListener('click',e=>{ e.preventDefault(); killDemo(); goTo(stopOf($('#giro'))); });
+addEventListener('scroll', updateNext, {passive:true});
 
-/* rolar sobe a cadeira */
-var acc = 0, accT = null;
-window.addEventListener('wheel', function(e){
-  if(busy){ acc = 0; return; }
-  acc += e.deltaY;
-  clearTimeout(accT); accT = setTimeout(function(){ acc = 0; }, 160);
-  if(acc > 35){ acc = 0; mark(); go(level + 1); }
-  else if(acc < -35){ acc = 0; mark(); go(level - 1); }
-}, {passive:true});
-
-/* deslizar sobe a cadeira */
-var ty = null, tx = null, tt = 0;
-window.addEventListener('touchstart', function(e){ ty = e.touches[0].clientY; tx = e.touches[0].clientX; tt = Date.now(); }, {passive:true});
-window.addEventListener('touchmove', function(e){ if(e.cancelable && !e.target.closest('a,button')) e.preventDefault(); }, {passive:false});
-window.addEventListener('touchend', function(e){
-  if(ty === null) return;
-  var t = e.changedTouches[0], dy = ty - t.clientY, dx = tx - t.clientX;
-  ty = null;
-  if(Math.abs(dy) < 40 || Math.abs(dy) < Math.abs(dx)) return;
-  mark();
-  go(level + (dy > 0 ? 1 : -1));
-}, {passive:true});
-
-window.addEventListener('keydown', function(e){
-  if(e.target.closest && e.target.closest('a,button') && (e.key === ' ' || e.key === 'Enter')) return;
-  if(['ArrowDown','PageDown',' '].indexOf(e.key) > -1){ e.preventDefault(); mark(); go(level + 1); }
-  else if(['ArrowUp','PageUp'].indexOf(e.key) > -1){ e.preventDefault(); mark(); go(level - 1); }
-  else if(e.key === 'Home'){ mark(); go(0); }
-  else if(e.key === 'End'){ mark(); go(MAX); }
-});
-
-/* ---------- abertura ---------- */
-function lightWord(){
-  letters.forEach(function(l, i){
-    if(G && !reduce) G.delayedCall(i * .07, function(){ l.classList.add('lit'); });
-    else l.classList.add('lit');
-  });
-}
-function demoPump(){
-  /* a cadeira bombeia sozinha uma vez: ensina o gesto sem tutorial */
-  if(touched || level !== 0) { lightWord(); return; }
-  pressPedal();
-  if(G && !reduce){
-    G.timeline().to(seat, {y:-16, duration:.22, ease:'lift'}).to(seat, {y:0, duration:.7, ease:'glide', delay:.35});
-    segs.slice(0, Math.ceil(segs.length/MAX)).forEach(function(s, i){
-      G.delayedCall(i*.04, function(){ s.classList.add('on'); });
-      G.delayedCall(1.2 + i*.02, function(){ if(level === 0) s.classList.remove('on'); });
-    });
-  }
-  lightWord();
-}
-
-updateChrome(); paintLed(); poseChair(true);
-if(G && !reduce){
-  G.from(lines(panels[0]), {yPercent:105, duration:.9, stagger:.09, ease:'glide'});
-  G.from('.command, .skip, .notice', {opacity:0, duration:.7, stagger:.08, delay:.45, ease:'glide'});
-  G.from(pose, {y:40, opacity:0, duration:1.1, ease:'glide'});
-}
-setTimeout(demoPump, 1000);
+function refresh(){ fitName(); build(); fitWord(); updateNext(); }
+ScrollTrigger.addEventListener('refresh', refresh);
+addEventListener('resize', ()=>ScrollTrigger.refresh());
+document.fonts && document.fonts.ready.then(()=>ScrollTrigger.refresh());
+refresh();
+window.__lbs = {S,D,goTo,stopOf,demo,top:sectionTop};
 })();
 </script>
 </body>
