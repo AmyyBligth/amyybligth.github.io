@@ -4,695 +4,613 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Lucas Barbershop — sente ou fique atrás da cadeira</title>
-<meta name="description" content="Prévia conceito não oficial feita pelo Amity Luna Studio para a Lucas Barbershop, Fortaleza.">
-<meta name="theme-color" content="#FFD000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFD000'/%3E%3Cpath d='M10 5h5v13h8v4H10z' fill='%23151821'/%3E%3Cpath d='M23 22l4 5h-5l-3-5' fill='%23151821'/%3E%3Cpath d='M14 22v5M10 27h8' stroke='%23151821' stroke-width='2.4'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/onest.woff2" as="font" type="font/woff2" crossorigin>
+<title>Lucas Barbershop · Fortaleza · prévia conceito não oficial</title>
+<meta name="description" content="Prévia conceito não oficial da Lucas Barbershop, Fortaleza, desde 2009. Por Amity Luna Studio.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preload" href="assets/oranienbaum-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fotos/fachada-noite.webp" as="image">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-@font-face{font-family:"Anybody";src:url(assets/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
-@font-face{font-family:"Onest";src:url(assets/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Oranienbaum";src:url(assets/oranienbaum-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jost";src:url(assets/jost-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Jost";src:url(assets/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+
 :root{
-  --led:#FFD000; --led-2:#FFE15C; --ink:#151821; --ink-2:#1F2431; --ink-3:#2B3142;
-  --ox:#3A1714; --ox-2:#56231D; --cream:#FFF6D6; --chrome:#C9CED3;
-  --text:#16130F;
-  --bar:58px;
-  --disp:"Anybody", "Arial Narrow", sans-serif;
-  --body:"Onest", system-ui, sans-serif;
+  /* paleta: só MARCA-LUCAS.md */
+  --preto:#0A0A0A; --preto2:#161616;
+  --amarelo:#F2C400; --amarelo-luz:#FFD400; --amarelo-sombra:#C79A00;
+  --ouro:#C9A227; --ouro-brilho:#E3C565; --ouro-sombra:#8A6D1F;
+  --off:#F5F1E8;
+  --pedra:#B98A5E; --pedra-esc:#8A6A4A; --rejunte:#D8C3A5;
+  --madeira:#7A4A2B; --madeira2:#9C6535;
+  --grafite:#2B2B2B;
+  --ambar:#FFB84D;
+  --serif:"Oranienbaum","Bodoni 72","Didot",Georgia,serif;
+  --sans:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+  --dock:58px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;background:var(--led)}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{font-family:var(--body);color:var(--text);background:var(--led);overflow-x:hidden;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
-::selection{background:var(--ink);color:var(--led)}
+html{-webkit-text-size-adjust:100%;background:var(--preto)}
+body{background:var(--preto);color:var(--off);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.5;overflow-x:clip;padding-bottom:var(--dock)}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
-.dark :focus-visible,.dark:focus-visible{outline-color:var(--led)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- stage (the chair) ---------- */
-.stage{position:fixed;inset:0;z-index:0;pointer-events:none;perspective:1100px;perspective-origin:50% 40%;overflow:hidden}
-.night{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 38%,#232838 0%,#151821 60%);clip-path:circle(0% at 50% 40%)}
-.anchor{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.g{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
-.f{position:absolute;left:0;top:0;display:block}
-.floor{position:absolute;left:50%;top:50%;width:0;height:0}
-.shadow{position:absolute;width:300px;height:70px;margin:-35px 0 0 -150px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,0,.42),rgba(60,40,0,.18) 60%,transparent)}
-/* leather */
-.lea{background:
-  radial-gradient(circle,#0c0505 0 1.7px,transparent 2.6px) 0 0/26px 26px,
-  radial-gradient(circle,#0c0505 0 1.7px,transparent 2.6px) 13px 13px/26px 26px,
-  repeating-linear-gradient(45deg,transparent 0 17.4px,rgba(0,0,0,.38) 17.4px 18.4px),
-  repeating-linear-gradient(-45deg,transparent 0 17.4px,rgba(0,0,0,.38) 17.4px 18.4px),
-  radial-gradient(130% 95% at 32% 22%,#6a3328 0%,#3a1814 42%,#1a0a08 100%)}
-.lea-flat{background:radial-gradient(120% 100% at 30% 20%,#5c2b22 0%,#331411 50%,#180908 100%)}
-.lea-side{background:linear-gradient(180deg,#3d1915,#1a0a08)}
-.lea-top{background:linear-gradient(90deg,#2a110e,#5a2a21 40%,#2a110e)}
-.rnd{border-radius:16px}
-.chr{background:linear-gradient(90deg,#5d636a,#f3f5f7 28%,#9aa1a8 52%,#e6e9ec 74%,#545a61)}
-.chr-v{background:linear-gradient(180deg,#5d636a,#f3f5f7 30%,#9aa1a8 55%,#e6e9ec 76%,#545a61)}
-.disc{border-radius:50%;background:radial-gradient(circle at 40% 38%,#ffffff 0,#dfe3e7 18%,#9ea5ac 46%,#6c737a 70%,#3d4248 100%)}
-.disc2{border-radius:50%;background:radial-gradient(circle at 42% 40%,#f6f7f8,#a4abb2 60%,#50565c)}
-.plate{background:repeating-linear-gradient(90deg,#4c5258 0 3px,#eef1f3 3px 7px,#8d949b 7px 10px),#888}
-.academy-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--led);text-align:center;font-family:var(--disp);font-stretch:62%;font-weight:800;letter-spacing:.02em;line-height:.9}
-.academy-mark b{font-size:44px;font-weight:900;border:2px dashed rgba(255,208,0,.75);border-radius:10px;padding:8px 12px 6px}
-.academy-mark span{font-size:15px;font-weight:700;opacity:.9}
+/* ---------- tipografia da marca ---------- */
+.serif{font-family:var(--serif);font-weight:400}
+.h{font-family:var(--serif);font-weight:400;text-transform:uppercase;line-height:.94;letter-spacing:.005em}
+.ouro{background:linear-gradient(180deg,var(--ouro-brilho) 8%,var(--ouro) 52%,var(--ouro-sombra) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sigla{font-family:var(--serif);text-transform:uppercase;letter-spacing:.34em;font-size:13px;line-height:1.2}
+.apoio{font-family:var(--sans);font-weight:500;text-transform:uppercase;letter-spacing:.22em;font-size:11px}
+.filete{display:block;height:1px;width:64px;background:linear-gradient(90deg,var(--ouro),var(--ouro-brilho) 50%,var(--ouro))}
 
-/* ---------- top notice + brand ---------- */
-.notice{position:relative;z-index:3;font-size:11.5px;line-height:1.3;margin-left:auto;max-width:21ch;text-align:right;opacity:.85}
-.notice b{font-weight:650}
+/* botões: pílula cheia só para conversão; texto se move dentro */
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:0 22px;border-radius:999px;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;overflow:hidden;position:relative;white-space:nowrap}
+.btn span{display:inline-block;transition:transform .45s cubic-bezier(.3,.7,.1,1)}
+.btn:hover span{transform:translateX(3px)}
+.btn-ouro{background:linear-gradient(180deg,var(--ouro-brilho),var(--ouro) 60%,var(--ouro-sombra));color:var(--preto)}
+.btn-preto{background:var(--preto);color:var(--amarelo-luz)}
+.btn-linha{box-shadow:inset 0 0 0 1px currentColor}
+.wa-ico{width:18px;height:18px;flex:none}
 
-/* ---------- layout ---------- */
-main{position:relative;z-index:1}
-section{position:relative}
-.wrap{padding:0 20px}
-.disp{font-family:var(--disp);font-weight:850;font-stretch:58%;line-height:.86;letter-spacing:-.01em}
+/* ---------- aviso de prévia ---------- */
+.aviso{font-family:var(--sans);font-weight:500;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,241,232,.62);text-align:center;padding:8px 12px 0}
 
-/* hero */
-#porta{min-height:100svh;display:flex;flex-direction:column;padding-bottom:calc(var(--bar) + 22px)}
-.brand{display:flex;align-items:center;gap:10px;padding:12px 18px 0}
-.brand svg{width:30px;height:30px;flex:none}
-.brand small{font-size:12px;line-height:1.25;white-space:nowrap}
-.name{padding:10px 18px 0;text-transform:uppercase;font-weight:900}
-.name span{display:block;white-space:nowrap;width:max-content}
-.name .l1{font-stretch:150%;font-size:19vw;line-height:.82}
-.name .l2{font-stretch:50%;font-size:20vw;line-height:.9}
-.hero-space{flex:1 1 auto;min-height:150px;position:relative}
-.drag-hit{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
-.drag-hit:active{cursor:grabbing}
-.hero-foot{padding:0 20px}
-.wall{font-family:var(--disp);font-stretch:70%;font-weight:750;font-size:clamp(23px,6.6vw,34px);line-height:1.02;max-width:17ch;margin-bottom:14px}
-.wall small{display:block;font-family:var(--body);font-size:12.5px;font-weight:500;margin-top:6px;letter-spacing:0;font-stretch:100%}
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:10px 14px;border-radius:14px;border:2.5px solid var(--ink);background:transparent;color:var(--ink);font:700 16px/1.1 var(--body);text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .25s}
-.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .35s cubic-bezier(.16,1,.3,1);z-index:-1}
-.btn:hover::before,.btn.lit::before{transform:none}
-.btn:hover,.btn.lit{color:var(--led)}
-.btn.solid{background:var(--ink);color:var(--led)}
-.btn.solid::before{background:var(--ox-2)}
-.btn svg{width:20px;height:20px;flex:none}
-.proof{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:12.5px;line-height:1.3}
-.proof b{font-weight:750}
-.proof span:last-child{opacity:.7;text-align:right}
+/* =================== 1. A PORTA (fachada real) =================== */
+.porta{position:relative;height:100svh;min-height:560px;background:var(--preto);display:flex;flex-direction:column;overflow:hidden}
+.porta-top{padding:6px 18px 10px;display:flex;flex-direction:column;align-items:center}
+.lockup{display:flex;align-items:center;gap:12px;margin-top:6px}
+.lockup svg{width:clamp(44px,12vw,64px);height:auto;flex:none}
+.lockup-txt{display:flex;flex-direction:column;align-items:center}
+.lockup .nm{font-family:var(--serif);font-size:clamp(54px,16vw,92px);line-height:.82;letter-spacing:.03em;color:var(--off);text-shadow:0 0 18px rgba(245,241,232,.28)}
+.lockup .bs{font-family:var(--sans);font-weight:500;font-size:clamp(11px,3.2vw,15px);letter-spacing:.5em;margin-right:-.5em;color:var(--amarelo-luz);margin-top:6px}
+.lockup .ds{font-family:var(--serif);font-size:9px;letter-spacing:.3em;color:var(--amarelo-luz);opacity:.85;margin-top:3px}
+.porta-stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-start;padding-bottom:calc(var(--dock) + 6px)}
+.frame{position:relative;height:100%;aspect-ratio:640/1136;max-width:100%;max-height:100%}
+.frame>img,.frame .in>img{width:100%;height:100%;object-fit:contain}
+.frame .in{position:absolute;inset:0}
+.js .frame .in{clip-path:circle(0% at 45% 66.5%)}
+.frame .ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.frame .ring circle{fill:none;stroke:var(--amarelo-luz);stroke-width:7;filter:drop-shadow(0 0 6px rgba(255,212,0,.9))}
+.porta-dica{position:absolute;left:50%;top:.6%;transform:translateX(-50%);text-align:center;width:max-content;max-width:90%;pointer-events:none}
+.porta-dica p{font-family:var(--serif);font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--off);text-shadow:0 1px 8px #000}
+.porta-sobre{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:7% 7% 6%;pointer-events:none}
+.porta-sobre .frase{color:var(--preto);font-size:clamp(28px,8.6vw,46px);max-width:9.5em;margin-top:6%}
+.porta-sobre .escolha{display:flex;flex-direction:column;gap:10px;pointer-events:auto}
+.porta-sobre .escolha .btn{justify-content:center}
+.js .porta-sobre{visibility:hidden}
 
-/* scenes */
-.scene{height:240vh}
-.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.big-word{position:absolute;left:14px;right:auto;top:2.5%;width:max-content;font-family:var(--disp);font-weight:300;font-stretch:50%;font-size:clamp(70px,24vw,260px);line-height:.8;color:rgba(21,24,33,.14);text-transform:uppercase;white-space:nowrap;letter-spacing:-.02em}
-.ride{position:absolute;left:0;right:0;bottom:calc(var(--bar) + 16px);padding:0 20px}
-.ride h2{font-size:clamp(40px,12vw,96px);text-transform:none}
-.ride p{max-width:30ch;margin-top:12px;font-size:16.5px}
-.ride .who{font-size:12.5px;margin-top:8px;opacity:.75}
+/* =================== 2. SENTAR (parede amarela) =================== */
+.sentar{background:var(--amarelo);color:var(--preto);padding:72px 18px 64px;position:relative}
+.sentar .lado{color:var(--preto)}
+.sentar h2{font-size:clamp(46px,13.5vw,104px);margin:14px 0 18px}
+.sentar .lead{font-size:19px;line-height:1.45;max-width:30em;font-weight:300}
+.sentar .lead b{font-weight:500}
+.foto{position:relative;margin-top:34px}
+.foto img{width:100%}
+.foto figcaption{margin-top:10px;font-family:var(--serif);font-size:15px;letter-spacing:.04em}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.par figure{margin:0}
+.par figure:nth-child(2){margin-top:48px}
+.atend{margin-top:56px;border-top:1px solid rgba(10,10,10,.35);padding-top:26px}
+.atend h3{font-size:clamp(34px,10vw,64px)}
+.atend ul{list-style:none;margin:20px 0 26px;display:grid;gap:14px}
+.atend li{display:flex;gap:14px;align-items:baseline;font-size:18px}
+.atend li .serif{font-size:26px;line-height:1;text-transform:uppercase;min-width:1.2em}
+.atend .nota{font-size:14px;margin-top:14px;opacity:.8}
 
-/* panels */
-.panel{background:var(--led);padding:72px 20px 88px}
-.panel h2{font-size:clamp(46px,14vw,110px);margin-bottom:18px}
-.lead{font-size:18px;max-width:34ch}
-.small{font-size:13.5px;opacity:.82}
+/* =================== 3. SALA VIP (grafite + ripado + LED âmbar) =================== */
+.vip{background:var(--grafite);color:var(--off);padding:72px 18px 64px;position:relative;overflow:hidden}
+.vip::before{content:"";position:absolute;top:0;bottom:0;right:0;width:30%;background:repeating-linear-gradient(90deg,var(--madeira) 0 14px,#5e381f 14px 17px,var(--madeira2) 17px 30px,#5e381f 30px 33px);opacity:.92}
+.vip .conteudo{position:relative;max-width:74%}
+.vip h2{font-size:clamp(50px,15vw,110px);margin:12px 0 10px}
+.vip .onde{font-size:15px;opacity:.8}
+.prateleiras{list-style:none;margin-top:34px}
+.prateleiras li{position:relative;padding:16px 0 12px;font-family:var(--serif);font-size:clamp(21px,6vw,30px);line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
+.prateleiras li::after{content:"";position:absolute;left:0;right:-40vw;bottom:0;height:2px;background:var(--ambar);box-shadow:0 0 12px 2px rgba(255,184,77,.65),0 6px 22px rgba(255,184,77,.35);transform-origin:left;transform:scaleX(var(--led,1))}
+.vip .acao{margin-top:36px}
 
-/* VIP room */
-#vip{background:var(--ox);color:var(--cream)}
-#vip h2{color:var(--led)}
-.vip-list{list-style:none;margin:26px 0 22px;border-top:1px solid rgba(255,246,214,.18)}
-.vip-list li{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,246,214,.18);font-family:var(--disp);font-stretch:66%;font-weight:700;font-size:clamp(26px,7.6vw,44px);line-height:1;color:rgba(255,246,214,.28);transition:color .5s}
-.vip-list li.on{color:var(--cream)}
-.vip-list li i{width:12px;height:12px;border-radius:50%;flex:none;background:rgba(255,208,0,.18);transform:translateY(-3px);transition:background .5s,box-shadow .5s}
-.vip-list li.on i{background:var(--led);box-shadow:0 0 14px 2px rgba(255,208,0,.65)}
-.vip-where{font-size:15px;max-width:34ch;opacity:.9}
+/* =================== 4. CLUBE LBS (arte preta + dourado) =================== */
+.clube{background:var(--preto);padding:80px 18px 70px;position:relative}
+.clube .selo{display:flex;align-items:center;gap:12px;color:var(--ouro-brilho)}
+.clube .selo svg{width:40px}
+.clube h2{font-size:clamp(44px,13vw,100px);margin:22px 0 18px}
+.clube p{font-size:18px;max-width:28em;color:rgba(245,241,232,.86)}
+.clube .foto{margin-top:30px}
+.clube .acao{margin-top:28px}
 
-/* clube card */
-.card{position:relative;margin:28px 0 24px;aspect-ratio:1.586;max-width:440px;border-radius:20px;background:radial-gradient(120% 140% at 15% 0%,#2B3142,#151821 60%);color:var(--cream);padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 40px -18px rgba(60,40,0,.55);transform-style:preserve-3d;overflow:hidden}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,224,92,.22) 48%,transparent 60%);transform:translateX(var(--sheen,-60%))}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start}
-.card .ttl{font-family:var(--disp);font-stretch:58%;font-weight:900;font-size:44px;line-height:.85;color:var(--led)}
-.card svg{width:40px;height:40px}
-.card p{font-size:13.5px;line-height:1.35;max-width:30ch;opacity:.9}
+/* =================== 5. HISTÓRIAS LBS (tijolo/pedra) =================== */
+.historias{background:var(--pedra-esc);color:var(--off);padding:72px 18px 64px}
+.historias .grid{display:grid;gap:26px}
+.historias blockquote{font-family:var(--serif);font-size:clamp(28px,8vw,52px);line-height:1.08;text-transform:uppercase}
+.historias .sigla{color:var(--rejunte)}
 
-/* unidades */
-.units{display:grid;gap:14px;margin-top:26px}
-.unit{background:var(--ink);color:var(--cream);border-radius:18px;padding:20px}
-.unit h3{font-family:var(--disp);font-stretch:62%;font-weight:850;font-size:34px;line-height:.95;color:var(--led)}
-.unit address{font-style:normal;margin:8px 0 4px;font-size:16px}
-.unit .note{font-size:13.5px;opacity:.75;min-height:1.2em}
-.unit .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.unit .btn{border-color:var(--led);color:var(--led);flex:1 1 auto;min-height:50px;font-size:15px}
-.unit .btn::before{background:var(--led)}
-.unit .btn:hover{color:var(--ink)}
-.unit .btn.solid{background:var(--led);color:var(--ink)}
-.unit .btn.solid::before{background:var(--cream)}
-.rating{display:flex;align-items:flex-end;gap:18px;margin-top:26px}
-.rating b{font-family:var(--disp);font-stretch:58%;font-weight:900;font-size:72px;line-height:.8}
-.rating span{font-size:14px;line-height:1.3;max-width:18ch;padding-bottom:4px}
+/* =================== 6. UNIDADES (fachada) =================== */
+.unidades{background:var(--preto);padding:80px 18px 64px}
+.unidades h2{font-size:clamp(44px,13vw,100px);margin:0 0 10px}
+.unidade{padding:28px 0;border-top:1px solid rgba(201,162,39,.4)}
+.unidade:last-of-type{border-bottom:1px solid rgba(201,162,39,.4)}
+.unidade h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,10vw,60px);line-height:1;text-transform:uppercase;color:var(--off)}
+.unidade .end{margin:8px 0 4px;font-size:17px}
+.unidade .info{font-size:14px;color:var(--amarelo-luz);letter-spacing:.04em}
+.unidade .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.unidades .notas{margin-top:26px;font-size:16px;color:rgba(245,241,232,.8)}
+.unidades .notas .serif{font-size:40px;color:var(--amarelo-luz);vertical-align:-6px;margin:0 2px}
+.fachadas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.fachadas figure:nth-child(2){margin-top:40px}
+.fachadas figcaption,.unidades .leg{font-family:var(--serif);font-size:14px;color:rgba(245,241,232,.7);margin-top:8px}
 
-/* giro */
-#giro .ride h2{font-size:clamp(40px,12vw,96px)}
-.g-a,.g-b{position:absolute;left:20px;right:20px;bottom:calc(var(--bar) + 16px)}
-.g-b{color:var(--led);opacity:0}
+/* =================== 7. O ESPELHO (o giro para trás da cadeira) =================== */
+.giro{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--amarelo);color:var(--preto)}
+.giro-a,.giro-b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:24px 18px calc(var(--dock) + 10px)}
+.giro .txt{width:100%;text-align:center;flex:none}
+.giro .txt .sigla{display:block;margin-bottom:8px}
+.giro .txt h2{font-size:clamp(34px,10vw,72px)}
+.giro .img{flex:1;min-height:0;display:flex;justify-content:center;margin-top:16px;width:100%}
+.giro .img img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.giro-b{background:var(--preto);color:var(--off)}
+.js .giro-b{clip-path:circle(0px at 50% 50%)}
+.giro .ring2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.giro .ring2 circle{fill:none;stroke:var(--amarelo-luz);stroke-width:6;filter:drop-shadow(0 0 8px rgba(255,212,0,.9))}
 
-/* academy (dark) */
-.dark{background:var(--ink);color:var(--cream)}
-.dark h2{color:var(--led)}
-#academy{padding-top:80px}
-.founder{margin-top:26px;padding-left:16px;border-left:3px solid var(--led);font-size:16px;max-width:34ch}
-.founder b{display:block;font-family:var(--disp);font-stretch:66%;font-size:28px;font-weight:800;line-height:1;color:var(--cream);margin-bottom:4px}
-.trail{position:relative;margin:34px 0 10px;padding-left:34px;list-style:none}
-.trail::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;background:var(--ink-3);border-radius:2px}
-.trail .fill{position:absolute;left:9px;top:8px;width:3px;height:calc(100% - 16px);background:var(--led);border-radius:2px;transform-origin:top;transform:scaleY(var(--p,1))}
-.trail li{position:relative;padding:0 0 30px}
-.trail li::before{content:"";position:absolute;left:-31px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--ink);border:3px solid var(--led)}
-.trail li b{display:block;font-family:var(--disp);font-stretch:62%;font-weight:850;font-size:clamp(30px,8.6vw,48px);line-height:.95;color:var(--cream)}
-.trail li span{font-size:14.5px;opacity:.75}
-.quote{font-family:var(--disp);font-stretch:70%;font-weight:700;font-size:clamp(28px,8vw,46px);line-height:1;color:var(--led);margin:18px 0 10px;max-width:16ch}
-.dark .btn{border-color:var(--led);color:var(--led)}
-.dark .btn::before{background:var(--led)}
-.dark .btn:hover,.dark .btn.lit{color:var(--ink)}
-.dark .btn.solid{background:var(--led);color:var(--ink)}
-.dark .btn.solid::before{background:var(--cream)}
-.cta-col{display:grid;gap:10px;margin-top:24px;max-width:440px}
+/* =================== 8. ACADEMY =================== */
+.academy{background:var(--preto);padding:76px 18px 40px}
+.academy h2{font-size:clamp(50px,15vw,116px);margin:18px 0 16px}
+.academy p{font-size:18px;max-width:30em;color:rgba(245,241,232,.86)}
+.academy .metodo{margin-top:30px;display:grid;gap:4px}
+.academy .metodo .h{font-size:clamp(30px,9vw,56px)}
+.academy .fundador{margin-top:28px;padding-left:16px;border-left:1px solid var(--ouro)}
+.academy .fundador .serif{font-size:24px;line-height:1.1;text-transform:uppercase;color:var(--off)}
+.trilha{position:relative;padding:40px 0 10px 54px;margin-top:30px}
+.trilha svg.linha{position:absolute;left:14px;top:40px;width:26px;height:calc(100% - 50px);overflow:visible}
+.trilha .passo{position:relative;padding:0 0 44px}
+.trilha .passo::before{content:"";position:absolute;left:-46px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--preto);box-shadow:inset 0 0 0 2px var(--ouro)}
+.trilha .passo.aceso::before{background:var(--amarelo-luz);box-shadow:0 0 14px rgba(255,212,0,.8)}
+.trilha .passo .h{font-size:clamp(32px,9.5vw,60px)}
+.trilha .passo p{margin-top:6px;font-size:17px}
+.trilha .citacao{font-family:var(--serif);font-size:clamp(26px,7.6vw,46px);line-height:1.08;text-transform:uppercase;margin-top:6px}
+.academy .acao{margin:34px 0 10px}
+.academy .vagas{font-size:14px;color:var(--amarelo-luz);letter-spacing:.04em;margin-top:10px}
 
-/* footer */
-footer{position:relative;z-index:1;background:var(--led);color:var(--ink);padding:64px 20px calc(var(--bar) + 40px)}
-footer .disp{font-size:clamp(80px,27vw,240px);text-transform:uppercase}
-footer .since{font-size:18px;max-width:34ch;margin:16px 0 26px}
-.f-grid{display:grid;gap:18px;font-size:15px}
-.f-grid h4{font-family:var(--disp);font-stretch:62%;font-size:22px;font-weight:800;line-height:1;margin-bottom:4px}
-.f-notice{margin-top:34px;padding-top:16px;border-top:2px solid var(--ink);font-size:12.5px;max-width:52ch}
+/* =================== RODAPÉ =================== */
+.rodape{background:var(--preto);border-top:1px solid rgba(201,162,39,.35);padding:56px 18px 40px;text-align:center}
+.rodape svg{width:84px;margin:0 auto 16px}
+.rodape .nm{font-family:var(--serif);font-size:56px;line-height:.85;letter-spacing:.03em}
+.rodape .bs{font-weight:500;font-size:12px;letter-spacing:.5em;margin-right:-.5em;color:var(--amarelo-luz);margin-top:6px}
+.rodape blockquote{font-family:var(--serif);font-size:22px;line-height:1.2;max-width:20em;margin:28px auto 26px;text-transform:uppercase}
+.rodape .contatos{display:grid;gap:10px;justify-items:center;font-size:16px}
+.rodape .contatos a{text-decoration:none;border-bottom:1px solid rgba(201,162,39,.5)}
+.rodape .fim{margin-top:34px;font-size:12px;color:rgba(245,241,232,.55);line-height:1.6}
 
-/* continuation bar */
-.next{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;height:var(--bar);display:flex;align-items:center;gap:12px;padding:0 8px 0 16px;border-radius:16px;background:var(--ink);color:var(--cream);text-decoration:none;border:0;font:inherit;cursor:pointer;text-align:left;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
-.next .t{flex:1;min-width:0;font-size:14px;line-height:1.2}
-.next .t small{display:block;font-size:11.5px;opacity:.6}
-.next .t b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.next .go{width:42px;height:42px;border-radius:12px;background:var(--led);display:grid;place-items:center;flex:none}
-.next .go svg{width:20px;height:20px;transition:transform .4s cubic-bezier(.16,1,.3,1)}
-.next.up .go svg{transform:rotate(180deg)}
-.next .rail{position:absolute;left:16px;right:58px;bottom:7px;height:2px;background:rgba(255,246,214,.12);border-radius:2px;overflow:hidden}
-.next .rail i{position:absolute;inset:0;background:var(--led);transform-origin:left;transform:scaleX(var(--p,0))}
+/* =================== DOCK "Próximo" (sempre visível) =================== */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;height:var(--dock);background:rgba(10,10,10,.94);border-top:1px solid rgba(201,162,39,.45);display:flex;align-items:center;gap:12px;padding:0 10px 0 14px;padding-bottom:env(safe-area-inset-bottom)}
+.poste{width:12px;height:34px;border-radius:6px;overflow:hidden;position:relative;flex:none;box-shadow:0 0 0 1.5px var(--ouro);background:var(--off)}
+.poste i{position:absolute;left:0;right:0;top:-34px;height:68px;background:repeating-linear-gradient(-35deg,var(--preto) 0 6px,var(--ouro) 6px 12px,var(--off) 12px 18px)}
+.dock .onde{flex:1;min-width:0;line-height:1.15}
+.dock .onde small{display:block;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,241,232,.55)}
+.dock .onde b{display:block;font-family:var(--serif);font-weight:400;font-size:17px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .prox{min-height:42px;padding:0 18px;font-size:12px}
+.dock .prog{position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--amarelo-luz);transform-origin:left;transform:scaleX(0)}
 
-/* small screens */
-@media (max-height:700px){
-  .wall{font-size:21px;margin-bottom:10px}
-  .btn{min-height:50px}
-}
-/* desktop: chair lives on the right, content on the left */
-@media (min-width:960px){
+/* ---------- desktop ---------- */
+@media (min-width:900px){
   body{font-size:18px}
-  .wrap,.panel,.hero-foot,.ride,footer{padding-left:6vw;padding-right:6vw}
-  .name{padding-left:5.6vw}
-  .brand{padding-left:6vw;padding-right:4vw}
-  #porta{max-width:58vw}
-  .hero-space{min-height:60px}
-  .wall{font-size:clamp(40px,4.2vw,64px);max-width:14ch}
-  .notice{max-width:30ch}
-  .drag-hit{display:none}
-  .panel,.dark{background:transparent}
-  #vip{background:transparent;color:var(--ink)}
-  #vip h2{color:var(--ink)}
-  .vip-panel{background:var(--ox);color:var(--cream);border-radius:28px;padding:44px;max-width:44vw}
-  #vip .vip-panel h2{color:var(--led)}
-  .panel > .inner,.dark > .inner{max-width:44vw}
-  .ride{max-width:52vw;bottom:9vh}
-  .g-a,.g-b{left:6vw;right:auto;max-width:44vw;bottom:9vh}
-  .big-word{left:6vw;top:5%}
-  .units{grid-template-columns:1fr 1fr}
-  .next{left:auto;right:24px;bottom:24px;width:360px}
-  footer .inner{max-width:60vw}
-  .f-grid{grid-template-columns:1fr 1fr}
+  .porta{flex-direction:row;align-items:stretch}
+  .porta-top{flex:1;justify-content:center;align-items:flex-start;padding:40px 4vw 90px 6vw}
+  .aviso{position:absolute;top:0;left:0;right:0}
+  .lockup svg{width:96px}
+  .lockup .nm{font-size:clamp(90px,9vw,150px)}
+  .lockup .bs{font-size:18px}
+  .porta-stage{flex:none;width:auto;padding:46px 6vw calc(var(--dock) + 14px) 0;align-items:center}
+  .frame{height:100%;max-width:none}
+  .porta-intro{display:block!important;max-width:24em;margin-top:34px;font-size:19px;color:rgba(245,241,232,.82)}
+  .sentar,.vip,.clube,.historias,.unidades,.academy{padding-left:8vw;padding-right:8vw}
+  .sentar .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:6vw;align-items:start}
+  .sentar .col-txt{position:sticky;top:60px}
+  .foto{margin-top:0}
+  .vip .conteudo{max-width:60%}
+  .clube .wrap,.historias .grid,.academy .wrap{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+  .clube .foto{margin-top:0}
+  .unidades .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:start}
+  .giro-a,.giro-b{flex-direction:row;gap:5vw;padding:40px 8vw calc(var(--dock) + 20px);justify-content:center}
+  .giro .txt{text-align:left;max-width:34vw}
+  .giro .img{flex:none;height:100%;width:auto;margin-top:0}
+  .dock{padding:0 24px}
 }
+.porta-intro{display:none}
 </style>
 </head>
 <body>
 
-<div class="stage" aria-hidden="true">
-  <div class="night" id="night"></div>
-  <div class="floor" id="floor"><div class="shadow" id="shadow"></div></div>
-  <div class="anchor" id="anchor"></div>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="#0A0A0A"/>
+    <circle cx="50" cy="50" r="46.5" fill="none" stroke="#C9A227" stroke-width="2.2"/>
+    <g fill="#F5F1E8">
+      <path d="M36.5 41.5C35.6 33 36.4 25.5 40.2 21.6C42.8 19.3 46.2 21.4 50 21.4C53.8 21.4 57.2 19.3 59.8 21.6C63.6 25.5 64.4 33 63.5 41.5Z"/>
+      <path d="M19.5 40.2C21.2 36.6 25 38.8 29.5 40.6C36 43 43 43.6 50 43.6C57 43.6 64 43 70.5 40.6C75 38.8 78.8 36.6 80.5 40.2C82 44.6 76.4 49.6 66 50.4C55.4 51.2 44.6 51.2 34 50.4C23.6 49.6 18 44.6 19.5 40.2Z"/>
+      <path d="M30.5 59.5C35 63.6 40 64.6 44 64.2L50 63.4L56 64.2C60 64.6 65 63.6 69.5 59.5C69.6 71.5 63.5 82.2 50 87C36.5 82.2 30.4 71.5 30.5 59.5Z"/>
+    </g>
+    <path d="M50 41.6C43 41.6 36.6 41 30.8 39.2M50 41.6C57 41.6 63.4 41 69.2 39.2" stroke="#0A0A0A" stroke-width="1.6" fill="none"/>
+    <path d="M32.5 63.2C35.5 66 39 65.6 42 63.6C45 61.6 48 62 50 63.8C52 62 55 61.6 58 63.6C61 65.6 64.5 66 67.5 63.2C66 67.6 60.6 69.8 55.6 68.6C53.4 68.1 51.6 68.7 50 69.8C48.4 68.7 46.6 68.1 44.4 68.6C39.4 69.8 34 67.6 32.5 63.2Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M32.5 63.2C35.5 66 39 65.6 42 63.6C45 61.6 48 62 50 63.8C52 62 55 61.6 58 63.6C61 65.6 64.5 66 67.5 63.2C66 67.6 60.6 69.8 55.6 68.6C53.4 68.1 51.6 68.7 50 69.8C48.4 68.7 46.6 68.1 44.4 68.6C39.4 69.8 34 67.6 32.5 63.2Z" fill="#F5F1E8"/>
+  </symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
 
 <main>
-  <!-- PORTA -->
-  <section id="porta" data-next="Sentar na cadeira" aria-label="Início">
-    <div class="brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#151821"/><path d="M10 5h5v13h8v4H10z" fill="#FFD000"/><path d="M23 22l4 5h-5l-3-5" fill="#FFD000"/><path d="M14 22v5M10 27h8" stroke="#FFD000" stroke-width="2.4"/></svg>
-      <small>Grupo Lucas Barbershop<br>Fortaleza, desde 2009</small>
-      <p class="notice"><b>Prévia conceito não oficial</b> do Amity Luna Studio. Não é o site oficial da LBS.</p>
-    </div>
-    <h1 class="name disp" id="name"><span class="l1">Lucas</span><span class="l2">Barbershop</span></h1>
-    <div class="hero-space"><div class="drag-hit" id="dragHit" aria-hidden="true"></div></div>
-    <div class="hero-foot">
-      <p class="wall" id="wall">Seu sucesso começa com a sua autoestima.</p>
-      <div class="choice">
-        <a class="btn solid" id="bSit" href="#sentar">Sentar</a>
-        <a class="btn" id="bBack" href="#giro">Ficar atrás dela</a>
-      </div>
-      <p class="proof"><span><b>4,9</b> e <b>4,8</b> no Google, nas duas unidades</span><span>Frase da parede da LBS</span></p>
-    </div>
-  </section>
 
-  <!-- SENTAR: footrest lifts, chair rises, info rides up -->
-  <section id="sentar" class="scene" data-next="A Sala VIP" aria-label="Sentar na cadeira">
-    <div class="sticky">
-      <div class="big-word" id="bigWord" aria-hidden="true">autoestima</div>
-      <div class="ride" id="ride">
-        <h2 class="disp">Não é apenas corte e barba. É estratégia.</h2>
-        <p>Valorizar o que você quer transmitir com a sua imagem.</p>
-        <p class="who">Palavras da própria LBS.</p>
+<!-- ============ 1. A PORTA ============ -->
+<section class="porta" id="porta" data-label="A porta">
+  <div class="porta-top">
+    <p class="aviso">Prévia conceito não oficial · feita por Amity Luna Studio</p>
+    <div class="lockup">
+      <svg role="img" aria-label="Logo Lucas Barbershop"><use href="#logo"/></svg>
+      <h1 class="lockup-txt"><span class="nm">LUCAS</span><span class="bs">BARBERSHOP</span><span class="ds">DESDE 2009</span></h1>
+    </div>
+    <p class="porta-intro">Desde 2009 elevando a autoestima dos homens. Duas unidades em Fortaleza. Role e entre pela porta.</p>
+  </div>
+  <div class="porta-stage">
+    <div class="frame" id="frame">
+      <img src="assets/fotos/fachada-noite.webp" width="640" height="1136" alt="Fachada da Lucas Barbershop à noite: letreiro iluminado e, pela porta de vidro, o salão amarelo.">
+      <div class="in"><img src="assets/fotos/interior-cadeira.webp" width="640" height="1136" alt="Dentro do salão: parede amarela, cliente na cadeira preta e barbeiro trabalhando." loading="eager"></div>
+      <svg class="ring" viewBox="0 0 640 1136" preserveAspectRatio="none" aria-hidden="true"><circle id="ring" cx="288" cy="755" r="0"/></svg>
+      <div class="porta-dica" id="dica" aria-hidden="true"><p>Role e entre</p></div>
+      <div class="porta-sobre" id="sobre">
+        <p class="h frase">Não é apenas corte e barba. É estratégia.</p>
+        <div class="escolha">
+          <a class="btn btn-ouro" href="#sentar"><span>Sentar na cadeira</span></a>
+          <a class="btn btn-linha" style="background:rgba(10,10,10,.55)" href="#giro"><span>Ficar atrás dela</span></a>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- VIP -->
-  <section id="vip" class="panel" data-next="O Clube LBS" aria-labelledby="vipT">
-    <div class="vip-panel inner">
-      <h2 class="disp" id="vipT">Sala VIP</h2>
-      <p class="vip-where">Na unidade Complexo, uma sala privativa para o seu atendimento. Tudo isto fica só com você:</p>
-      <ul class="vip-list" id="vipList">
-        <li><i></i>Banheiro privativo</li>
-        <li><i></i>Lavatório exclusivo</li>
-        <li><i></i>Vaporizador de ozônio</li>
-        <li><i></i>Massageador</li>
-        <li><i></i>Frigobar</li>
-        <li><i></i>A trilha sonora que você escolher</li>
-      </ul>
-      <a class="btn solid" style="max-width:440px;background:var(--led);color:var(--ink)" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20agendar%20na%20Sala%20VIP%20da%20unidade%20Complexo." target="_blank" rel="noopener">Pedir a Sala VIP no WhatsApp</a>
-    </div>
-  </section>
-
-  <!-- CLUBE -->
-  <section id="clube" class="panel" data-next="Escolher a unidade" aria-labelledby="clubeT">
-    <div class="inner">
-      <h2 class="disp" id="clubeT">Clube LBS</h2>
-      <p class="lead">Para quem valoriza sua imagem e a liberdade de manter seu estilo sempre alinhado.</p>
-      <div class="card" id="card">
-        <div class="top"><span class="ttl">Clube<br>LBS</span>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5h5v13h8v4H10z" fill="#FFD000"/><path d="M23 22l4 5h-5l-3-5" fill="#FFD000"/><path d="M14 22v5M10 27h8" stroke="#FFD000" stroke-width="2.4"/></svg></div>
-        <p>Membro do clube da Lucas Barbershop. Estilo sempre alinhado.</p>
+<!-- ============ 2. SENTAR ============ -->
+<section class="sentar" id="sentar" data-label="Sentar na cadeira">
+  <div class="wrap">
+    <div class="col-txt">
+      <p class="sigla lado">Sentar na cadeira</p>
+      <h2 class="h tit-linhas">Sua imagem fala por você todos os dias.</h2>
+      <p class="lead">Não é apenas corte e barba. <b>É estratégia</b>: valorizar o que você quer transmitir com a sua imagem.</p>
+      <div class="atend">
+        <h3 class="h">Como ser atendido?</h3>
+        <ul>
+          <li><span class="serif">I</span><span>Por ordem de chegada.</span></li>
+          <li><span class="serif">II</span><span>Com horário marcado, pelo AppBarber ou no WhatsApp.</span></li>
+        </ul>
+        <a class="btn btn-preto" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20marcar%20um%20hor%C3%A1rio%20na%20Lucas%20Barbershop." target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg><span>WhatsApp (85) 98702-9338</span></a>
       </div>
-      <a class="btn" style="max-width:440px" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20saber%20como%20funciona%20o%20Clube%20LBS." target="_blank" rel="noopener">Perguntar como entrar no Clube</a>
     </div>
-  </section>
+    <div class="col-fotos">
+      <figure class="foto revela-logo">
+        <img src="assets/fotos/cliente-capa.webp" width="640" height="1136" loading="lazy" alt="Cliente de cabelo descolorido sentado na cadeira, capa preta com o logo dourado, contra a parede amarela.">
+        <figcaption>A capa preta com o logo dourado, contra a parede amarela.</figcaption>
+      </figure>
+      <div class="par">
+        <figure class="revela"><img src="assets/fotos/corte-parede-amarela.webp" width="900" height="1600" loading="lazy" alt="Barbeiro passando a máquina no cliente, parede amarela ao fundo."></figure>
+        <figure class="revela"><img src="assets/fotos/barba-retro.webp" width="720" height="1280" loading="lazy" alt="Barba sendo aparada na tesoura, bigode de pontas viradas, placas retrô na parede de tijolo."></figure>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- UNIDADES -->
-  <section id="unidades" class="panel" data-next="Ficar atrás da cadeira" aria-labelledby="uniT">
-    <div class="inner">
-      <h2 class="disp" id="uniT">Duas cadeiras esperando você</h2>
-      <p class="lead">Escolha a unidade e a mensagem para o WhatsApp já vai pronta. Também dá para agendar pelo AppBarber.</p>
-      <div class="units">
-        <div class="unit">
+<!-- ============ 3. SALA VIP ============ -->
+<section class="vip" id="vip" data-label="Sala VIP">
+  <div class="conteudo">
+    <p class="sigla" style="color:var(--ambar)">Unidade Complexo</p>
+    <h2 class="h">Sala <span class="ouro">VIP</span></h2>
+    <p class="onde">Sala privativa na unidade Complexo, com tudo isto:</p>
+    <ul class="prateleiras">
+      <li>Banheiro privativo</li>
+      <li>Lavatório exclusivo</li>
+      <li>Vaporizador de ozônio</li>
+      <li>Massageador</li>
+      <li>Frigobar</li>
+      <li>Trilha sonora à sua escolha</li>
+    </ul>
+    <div class="acao"><a class="btn btn-ouro" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20saber%20da%20Sala%20VIP%20da%20unidade%20Complexo." target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg><span>Reservar a Sala VIP</span></a></div>
+  </div>
+</section>
+
+<!-- ============ 4. CLUBE LBS ============ -->
+<section class="clube" id="clube" data-label="Clube LBS">
+  <div class="wrap">
+    <div>
+      <div class="selo"><svg aria-hidden="true"><use href="#logo"/></svg><span class="sigla">Clube LBS</span></div>
+      <h2 class="h letreiro">Para quem valoriza sua <span class="ouro">imagem.</span></h2>
+      <span class="filete"></span>
+      <p style="margin-top:18px">E a liberdade de manter seu estilo sempre alinhado.</p>
+      <div class="acao"><a class="btn btn-ouro" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20saber%20como%20funciona%20o%20Clube%20LBS." target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg><span>Quero saber do Clube</span></a></div>
+    </div>
+    <figure class="foto revela"><img src="assets/fotos/retrato-logo.webp" width="900" height="1200" loading="lazy" alt="Retrato de cliente de camisa branca, com o círculo do logo da Lucas Barbershop ao fundo."></figure>
+  </div>
+</section>
+
+<!-- ============ 5. HISTÓRIAS LBS ============ -->
+<section class="historias" id="historias" data-label="Histórias LBS">
+  <div class="grid">
+    <div>
+      <p class="sigla">Histórias LBS</p>
+      <blockquote style="margin-top:16px">Desde 2009, homens escolhem a LBS para cuidar da sua imagem e elevar sua autoestima.</blockquote>
+    </div>
+    <figure class="foto revela"><img src="assets/fotos/historias-leo.webp" width="900" height="1601" loading="lazy" alt="Post Histórias LBS: Léo, cliente, diante da parede de tijolo com o logo da Lucas Barbershop."></figure>
+  </div>
+</section>
+
+<!-- ============ 6. UNIDADES ============ -->
+<section class="unidades" id="unidades" data-label="As unidades">
+  <div class="wrap">
+    <div>
+      <h2 class="h letreiro">Onde fica a <span class="ouro">Lucas Barbershop?</span></h2>
+      <p style="color:rgba(245,241,232,.8)">Duas unidades em Fortaleza.</p>
+      <div style="margin-top:26px">
+        <div class="unidade">
           <h3>Complexo</h3>
-          <address>Av. Rogaciano Leite, 2850<br>Fortaleza, CE</address>
-          <p class="note">Unidade com a Sala VIP.</p>
-          <div class="row">
-            <a class="btn solid" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20agendar%20na%20unidade%20Complexo%20(Av.%20Rogaciano%20Leite%2C%202850)." target="_blank" rel="noopener">Agendar aqui</a>
-            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Lucas%20Barbershop%20Av.%20Rogaciano%20Leite%202850%20Fortaleza" target="_blank" rel="noopener">Mapa</a>
+          <p class="end">Av. Rogaciano Leite, 2850</p>
+          <p class="info">Onde fica a Sala VIP</p>
+          <div class="acoes">
+            <a class="btn btn-linha" href="https://www.google.com/maps/search/?api=1&query=Lucas%20Barbershop%20Av.%20Rogaciano%20Leite%202850%20Fortaleza" target="_blank" rel="noopener"><span>Ver no mapa</span></a>
+            <a class="btn btn-ouro" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20ser%20atendido%20na%20unidade%20Complexo%20(Av.%20Rogaciano%20Leite)." target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg><span>WhatsApp</span></a>
           </div>
         </div>
-        <div class="unit">
+        <div class="unidade">
           <h3>Jardim das Oliveiras</h3>
-          <address>Rua Padre Francisco Pita, 380<br>Fortaleza, CE</address>
-          <p class="note">Aberta até as 20h.</p>
-          <div class="row">
-            <a class="btn solid" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20agendar%20na%20unidade%20Jardim%20das%20Oliveiras%20(Rua%20Padre%20Francisco%20Pita%2C%20380)." target="_blank" rel="noopener">Agendar aqui</a>
-            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Lucas%20Barbershop%20Rua%20Padre%20Francisco%20Pita%20380%20Fortaleza" target="_blank" rel="noopener">Mapa</a>
+          <p class="end">Rua Padre Francisco Pita, 380</p>
+          <p class="info">Aberta até as 20h</p>
+          <div class="acoes">
+            <a class="btn btn-linha" href="https://www.google.com/maps/search/?api=1&query=Lucas%20Barbershop%20Rua%20Padre%20Francisco%20Pita%20380%20Fortaleza" target="_blank" rel="noopener"><span>Ver no mapa</span></a>
+            <a class="btn btn-ouro" href="https://wa.me/5585987029338?text=Ol%C3%A1!%20Quero%20ser%20atendido%20na%20unidade%20Jardim%20das%20Oliveiras." target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg><span>WhatsApp</span></a>
           </div>
         </div>
       </div>
-      <div class="rating"><b>4,9</b><b>4,8</b><span>As notas das duas unidades no Google.</span></div>
+      <p class="notas">Notas <span class="serif">4,9</span> e <span class="serif">4,8</span> no Google.</p>
     </div>
-  </section>
-
-  <!-- GIRO: the chair turns, the visitor ends up behind it -->
-  <section id="giro" class="scene" data-next="LBS Barber Academy" aria-label="Ficar atrás da cadeira">
-    <div class="sticky">
-      <div class="g-a" id="gA">
-        <h2 class="disp" style="font-size:clamp(40px,12vw,96px)">Agora fique do outro lado.</h2>
-        <p style="margin-top:12px;max-width:30ch">Role e a cadeira gira. Atrás dela fica quem segura a tesoura.</p>
-      </div>
-      <div class="g-b" id="gB">
-        <h2 class="disp" style="font-size:clamp(46px,14vw,110px)">Formamos barbeiros.</h2>
-        <p style="margin-top:12px;max-width:30ch;color:var(--cream)">Atrás da cadeira mora a LBS Barber Academy.</p>
-      </div>
+    <div class="fachadas">
+      <figure class="revela"><img src="assets/fotos/fachada-noite-2.webp" width="640" height="1136" loading="lazy" alt="Fachada de tijolo preto à noite, letreiro Lucas Barbershop iluminado e o salão amarelo visto pela porta."></figure>
+      <figure class="revela"><img src="assets/fotos/fachada-dia.webp" width="640" height="1136" loading="lazy" alt="Fachada de dia: letreiro Lucas, barber pole e porta de vidro."></figure>
+      <figcaption style="grid-column:1/-1">As fachadas: preto, letreiro iluminado e o amarelo lá dentro.</figcaption>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ACADEMY -->
-  <section id="academy" class="panel dark" data-next="Da formação à equipe" aria-labelledby="acaT">
-    <div class="inner">
-      <h2 class="disp" id="acaT">LBS Barber Academy</h2>
-      <p class="lead">Curso de barbeiro profissional, exclusivo, com o Método LBS. As turmas têm vagas limitadas.</p>
-      <div class="founder"><b>Lucas Lima</b>Fundador do Grupo Lucas Barbershop, com 17 anos de experiência.</div>
-    </div>
-  </section>
+<!-- ============ 7. O ESPELHO: ficar atrás dela ============ -->
+<section class="giro" id="giro" data-label="Ficar atrás dela">
+  <div class="giro-a">
+    <div class="txt"><span class="sigla">Na frente do espelho</span><h2 class="h">Quem senta, se vê.</h2></div>
+    <div class="img"><img id="espelho" src="assets/fotos/espelho-led-pedra.webp" width="640" height="1136" loading="lazy" alt="Cliente sorrindo no espelho redondo de LED amarelo, na parede de pedra; o barbeiro em primeiro plano, atrás dele."></div>
+  </div>
+  <div class="giro-b" id="giroB">
+    <div class="txt"><span class="sigla" style="color:var(--ouro-brilho)">Atrás da cadeira</span><h2 class="h">Quem fica atrás dela, <span class="ouro">forma.</span></h2></div>
+    <div class="img"><img src="assets/fotos/atras-da-cadeira.webp" width="640" height="1136" loading="lazy" alt="Barbeiro de preto atrás da cadeira, cortando o cabelo do cliente contra a parede amarela."></div>
+  </div>
+  <svg class="ring2" aria-hidden="true"><circle id="ring2" cx="0" cy="0" r="0"/></svg>
+</section>
 
-  <section id="trilha" class="panel dark" data-next="Perguntar pela próxima turma" aria-labelledby="triT">
-    <div class="inner">
-      <h2 class="disp" id="triT" style="font-size:clamp(40px,12vw,92px)">Da formação à oportunidade profissional.</h2>
-      <ol class="trail" id="trail">
-        <i class="fill" aria-hidden="true"></i>
-        <li><b>Aluno</b><span>da LBS Barber Academy</span></li>
-        <li><b>Aluno destaque</b><span>Eric Barber se destacou na turma</span></li>
-        <li><b>Equipe Lucas Barbershop</b><span>e agora integra a equipe da casa</span></li>
-      </ol>
-      <p class="small">Do post da LBS de 12/12/2026.</p>
-    </div>
-  </section>
-
-  <section id="turma" class="panel dark" data-next="Voltar para a porta" aria-labelledby="turT">
-    <div class="inner">
-      <h2 class="disp" id="turT" style="font-size:clamp(40px,12vw,92px)">A próxima turma</h2>
-      <p class="lead">Datas, formato e valores ficam com a equipe de cursos. É só perguntar.</p>
-      <div class="cta-col">
-        <a class="btn solid" href="https://wa.me/5585986025420?text=Ol%C3%A1!%20Quero%20saber%20da%20pr%C3%B3xima%20turma%20da%20LBS%20Barber%20Academy." target="_blank" rel="noopener">Perguntar pela próxima turma</a>
-        <p class="small">WhatsApp dos cursos: (85) 98602-5420</p>
+<!-- ============ 8. ACADEMY ============ -->
+<section class="academy" id="academy" data-label="LBS Barber Academy">
+  <div class="wrap">
+    <div>
+      <p class="sigla" style="color:var(--ouro-brilho)">LBS Barber Academy</p>
+      <h2 class="h letreiro">Formamos <span class="ouro">barbeiros.</span></h2>
+      <p>Curso de barbeiro profissional, exclusivo, com o <b style="font-weight:500">Método LBS</b>. Turmas com vagas limitadas.</p>
+      <div class="fundador">
+        <p class="serif">Lucas Lima</p>
+        <p style="font-size:15px">Fundador do Grupo Lucas Barbershop. 17 anos de experiência.</p>
       </div>
     </div>
-  </section>
+    <figure class="foto revela"><img src="assets/fotos/lavatorio-tijolo.webp" width="640" height="1136" loading="lazy" alt="Barbeiro sorrindo enquanto lava o cabelo de um cliente no lavatório, parede de tijolo e placas retrô."></figure>
+  </div>
+
+  <div class="trilha" id="trilha" data-label="Da formação à oportunidade">
+    <svg class="linha" viewBox="0 0 26 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="13" y1="0" x2="13" y2="100" stroke="rgba(201,162,39,.25)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <line id="linhaOuro" x1="13" y1="0" x2="13" y2="100" stroke="#FFD400" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="passo"><p class="h">Formação</p><p>LBS Barber Academy e Método LBS.</p></div>
+    <div class="passo"><p class="h">Destaque</p><p>Eric Barber foi aluno destaque da LBS Barber Academy.</p></div>
+    <div class="passo"><p class="h">Equipe</p><p>Agora integra a equipe Lucas Barbershop. (post de 12/12/2026)</p></div>
+    <div class="passo" style="padding-bottom:10px"><p class="citacao"><span class="ouro">Da formação à oportunidade profissional.</span></p></div>
+  </div>
+
+  <figure class="foto revela"><img src="assets/fotos/salao-equipe.webp" width="640" height="1136" loading="lazy" alt="O salão da Lucas Barbershop: barbeiros de preto trabalhando, piso de madeira, pilar de pedra e parede amarela ao fundo." style="max-width:560px"></figure>
+
+  <div class="acao">
+    <a class="btn btn-ouro" href="https://wa.me/5585986025420?text=Ol%C3%A1!%20Quero%20saber%20da%20pr%C3%B3xima%20turma%20da%20LBS%20Barber%20Academy." target="_blank" rel="noopener"><svg class="wa-ico"><use href="#wa"/></svg><span>Quero a próxima turma</span></a>
+    <p class="vagas">WhatsApp de cursos: (85) 98602-5420</p>
+  </div>
+</section>
+
 </main>
 
-<footer id="fim" data-next="Voltar para a porta">
-  <div class="inner">
-    <div class="disp">LBS</div>
-    <p class="since">Desde 2009, homens escolhem a LBS para cuidar da sua imagem e elevar sua autoestima.</p>
-    <div class="f-grid">
-      <div><h4>Para sentar</h4>WhatsApp <a href="https://wa.me/5585987029338" target="_blank" rel="noopener">(85) 98702-9338</a><br>Av. Rogaciano Leite, 2850<br>Rua Padre Francisco Pita, 380</div>
-      <div><h4>Para ficar atrás</h4>Cursos <a href="https://wa.me/5585986025420" target="_blank" rel="noopener">(85) 98602-5420</a><br>Instagram <a href="https://www.instagram.com/lucasbarbershopofc/" target="_blank" rel="noopener">@lucasbarbershopofc</a></div>
-    </div>
-    <p class="f-notice"><b>Prévia conceito não oficial.</b> Feita pelo Amity Luna Studio para apresentar uma ideia de site à Lucas Barbershop. Não é o site oficial do negócio. A cadeira é uma ilustração 3D, não uma foto da loja.</p>
+<footer class="rodape" id="fim" data-label="Fim">
+  <svg aria-hidden="true" viewBox="0 0 100 100"><use href="#logo"/></svg>
+  <p class="nm">LUCAS</p>
+  <p class="bs">BARBERSHOP</p>
+  <blockquote>Seu sucesso começa com a sua autoestima.</blockquote>
+  <div class="contatos">
+    <a href="https://wa.me/5585987029338" target="_blank" rel="noopener">Atendimento (85) 98702-9338</a>
+    <a href="https://wa.me/5585986025420" target="_blank" rel="noopener">Cursos (85) 98602-5420</a>
+    <a href="https://www.instagram.com/lucasbarbershopofc/" target="_blank" rel="noopener">@lucasbarbershopofc</a>
   </div>
+  <p class="fim">Prévia conceito não oficial, sem vínculo com a Lucas Barbershop.<br>Fotos do Instagram público da barbearia, usadas só nesta prévia.<br>Feita por Amity Luna Studio.</p>
 </footer>
 
-<button class="next" id="next" type="button" aria-label="Continuar">
-  <span class="t"><small>Próximo</small><b id="nextLabel">Sentar na cadeira</b></span>
-  <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#151821" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
-  <span class="rail"><i id="rail"></i></span>
-</button>
+<nav class="dock" aria-label="Navegação">
+  <span class="prog" id="prog"></span>
+  <span class="poste" aria-hidden="true"><i id="poste"></i></span>
+  <div class="onde"><small>Próximo</small><b id="proxLabel">Entrar na barbearia</b></div>
+  <button class="btn btn-ouro prox" id="prox" type="button"><span>Próximo</span></button>
+</nav>
 
 <script src="assets/gsap.min.js"></script>
 <script src="assets/ScrollTrigger.min.js"></script>
-<script src="assets/CustomEase.min.js"></script>
 <script src="assets/SplitText.min.js"></script>
-<script src="assets/Draggable.min.js"></script>
+<script src="assets/CustomEase.min.js"></script>
+<script src="assets/DrawSVGPlugin.min.js"></script>
 <script src="assets/lenis.min.js"></script>
 <script>
 (function(){
-/* =========================================================
-   1. The chair — built from CSS 3D planes
-   ========================================================= */
-const anchor = document.getElementById('anchor');
-function G(parent, tf){ const g=document.createElement('div'); g.className='g'; if(tf) g.style.transform=tf; parent.appendChild(g); return g; }
-function F(parent, cls, w, h, tf, extra){
-  const d=document.createElement('i'); d.className='f '+cls;
-  d.style.width=w+'px'; d.style.height=h+'px'; d.style.margin=(-h/2)+'px 0 0 '+(-w/2)+'px';
-  d.style.transform=tf; if(extra) Object.assign(d.style, extra); parent.appendChild(d); return d;
-}
-function chromeShade(a){ // static key light from front-left
-  const l = 0.5 + 0.5*Math.cos((a+35)*Math.PI/180);
-  const c1 = Math.round(70+150*l), c2=Math.round(110+140*l);
-  return `linear-gradient(180deg, rgb(${c1},${c1+4},${c1+8}), rgb(${c2},${c2+3},${c2+6}) 45%, rgb(${c1-20},${c1-16},${c1-12}))`;
-}
-function cyl(parent, r, h, cy, n, extra){
-  const w = 2*r*Math.tan(Math.PI/n)+0.8;
-  for(let i=0;i<n;i++){ const a=i*360/n;
-    F(parent,'',w,h,`translate3d(0,${cy}px,0) rotateY(${a}deg) translateZ(${r}px)`, Object.assign({background:chromeShade(a)}, extra||{}));
+  var html=document.documentElement;
+  function semMotor(){html.classList.remove('js');}
+  if(!window.gsap||!window.ScrollTrigger){semMotor();return;}
+  gsap.registerPlugin(ScrollTrigger,SplitText,CustomEase,DrawSVGPlugin);
+  ScrollTrigger.config({ignoreMobileResize:true});
+
+  /* curvas da casa LBS: a porta pesada e o letreiro acendendo */
+  CustomEase.create('porta','M0,0 C0.38,0 0.12,0.72 0.42,0.92 0.62,1.02 0.78,1 1,1');
+  CustomEase.create('letreiro','M0,0 C0.1,0.6 0.2,0.32 0.32,0.78 0.44,1.06 0.6,0.98 1,1');
+
+  var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var toque=matchMedia('(hover: none)').matches;
+
+  /* Lenis: só desktop com mouse e sem movimento reduzido */
+  var lenis=null;
+  if(window.Lenis&&!toque&&!reduz){
+    lenis=new Lenis({lerp:.12});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});
+    gsap.ticker.lagSmoothing(0);
   }
-}
-const rig = G(anchor);
-// base (static)
-const base = G(rig);
-F(base,'disc',214,214,'translate3d(0,212px,0) rotateX(90deg)');
-cyl(base,107,10,207,28);
-F(base,'disc2',214,214,'translate3d(0,202px,0) rotateX(90deg)');
-cyl(base,34,84,160,14);           // pump housing
-F(base,'disc2',68,68,'translate3d(0,118px,0) rotateX(90deg)');
-// pump pedal
-const ped = G(base,'translate3d(30px,186px,18px) rotateY(-35deg)');
-F(ped,'chr',70,8,'translate3d(35px,0,0)');
-F(ped,'plate',34,26,'translate3d(78px,2px,0) rotateX(90deg)');
-// lift group
-const lift = G(rig);
-cyl(lift,16,146,137,12);          // piston (slides out of the housing)
-F(lift,'disc2',140,120,'translate3d(0,62px,0) rotateX(90deg)',{borderRadius:'18px'}); // seat pan
-// seat cushion
-F(lift,'lea rnd',172,152,'translate3d(0,26px,0) rotateX(90deg)');
-F(lift,'lea-side',172,38,'translate3d(0,45px,76px)',{borderRadius:'0 0 12px 12px'});
-F(lift,'lea-side',152,38,'translate3d(-86px,45px,0) rotateY(-90deg)');
-F(lift,'lea-side',152,38,'translate3d(86px,45px,0) rotateY(90deg)');
-// backrest (reclined a little)
-const back = G(lift,'translate3d(0,30px,-70px) rotateX(-9deg)');
-F(back,'lea rnd',172,214,'translate3d(0,-107px,0)');
-const rear = F(back,'lea-flat rnd academy-mark',172,214,'translate3d(0,-107px,-14px) rotateY(180deg)');
-rear.innerHTML='<b>LBS</b><span>Barber<br>Academy</span>';
-F(back,'lea-top',172,14,'translate3d(0,-214px,-7px) rotateX(90deg)',{borderRadius:'7px'});
-F(back,'lea-side',14,200,'translate3d(-86px,-104px,-7px) rotateY(90deg)');
-F(back,'lea-side',14,200,'translate3d(86px,-104px,-7px) rotateY(90deg)');
-// headrest
-F(back,'chr',12,40,'translate3d(0,-232px,-8px)');
-F(back,'lea rnd',112,48,'translate3d(0,-262px,-2px)',{borderRadius:'14px'});
-F(back,'lea-flat',112,48,'translate3d(0,-262px,-14px) rotateY(180deg)',{borderRadius:'14px'});
-F(back,'lea-top',112,12,'translate3d(0,-286px,-8px) rotateX(90deg)',{borderRadius:'6px'});
-// armrests
-[-1,1].forEach(s=>{
-  const arm = G(lift,`translate3d(${s*100}px,0,4px)`);
-  F(arm,'lea-top',30,150,'translate3d(0,-16px,0) rotateX(90deg)',{borderRadius:'14px'});
-  F(arm,'lea-side',150,20,`translate3d(${s*15}px,-6px,0) rotateY(90deg)`,{borderRadius:'10px'});
-  F(arm,'lea-side',150,20,`translate3d(${-s*15}px,-6px,0) rotateY(90deg)`,{borderRadius:'10px'});
-  F(arm,'lea-side',30,20,'translate3d(0,-6px,75px)',{borderRadius:'10px'});
-  // chrome U-frame under the armrest, down to the seat
-  F(arm,'',132,58,`translate3d(${-s*2}px,24px,2px) rotateY(90deg)`,{border:'7px solid #d3d7db',borderTop:'0',borderRadius:'0 0 34px 34px',borderLeftColor:'#eef0f2',borderRightColor:'#9aa1a8'});
-  F(arm,'',132,58,`translate3d(${-s*4}px,24px,2px) rotateY(90deg)`,{border:'7px solid #8d949b',borderTop:'0',borderRadius:'0 0 34px 34px'});
-});
-// footrest on its hinge (front-bottom edge of the seat)
-const foot = G(lift,'translate3d(0,64px,78px)');
-const footR = G(foot);
-F(footR,'lea-flat',150,104,'translate3d(0,54px,0)',{borderRadius:'4px 4px 10px 10px'});
-F(footR,'lea-flat',150,104,'translate3d(0,54px,-1px) rotateY(180deg)');
-F(footR,'chr-v',7,118,'translate3d(-78px,58px,0)');
-F(footR,'chr-v',7,118,'translate3d(78px,58px,0)');
-F(footR,'plate',164,44,'translate3d(0,116px,20px) rotateX(90deg)',{borderRadius:'4px'});
-F(footR,'chr',164,8,'translate3d(0,116px,42px)');
+  function irPara(y){ if(lenis) lenis.scrollTo(y,{duration:1.3}); else window.scrollTo({top:y,behavior:reduz?'auto':'smooth'}); }
 
-/* chair state + render */
-const S = {x:0,y:0,s:1,yaw:-28,tilt:-11,lift:0,foot:14};   // driven by scroll
-const D = {yaw:0,lift:0,foot:0,y:0};                         // demo / drag / idle layer
-const shadow = document.getElementById('shadow'), floor = document.getElementById('floor');
-function render(){
-  const yaw = S.yaw + D.yaw, L = S.lift + D.lift, ft = S.foot + D.foot;
-  anchor.style.transform = `translate3d(${S.x}px,${S.y + D.y}px,0) scale(${S.s}) rotateX(${S.tilt}deg) rotateY(${yaw}deg)`;
-  lift.style.transform = `translate3d(0,${-L}px,0)`;
-  footR.style.transform = `rotateX(${ft}deg)`;
-  floor.style.transform = `translate3d(${S.x}px,${S.y + 212*S.s}px,0) scale(${S.s*(1.05 - L/700)})`;
-}
+  /* ---------- entrada do letreiro (fachada acende) ---------- */
+  var nm=document.querySelector('.lockup .nm');
+  var sNm=new SplitText(nm,{type:'chars'});
+  var intro=gsap.timeline({defaults:{ease:'letreiro'}});
+  intro.from('.lockup svg',{opacity:0,rotate:-90,duration:1.1,ease:'porta'})
+       .from(sNm.chars,{opacity:.08,color:'#8A6D1F',textShadow:'0 0 0 rgba(0,0,0,0)',duration:.9,stagger:.11},.2)
+       .from('.lockup .bs',{opacity:0,letterSpacing:'1.1em',duration:1.2,ease:'porta'},.6)
+       .from('.lockup .ds',{opacity:0,duration:.6},1.1)
+       .from('.frame',{opacity:0,y:24,duration:1.2,ease:'porta'},.3)
+       .from('#dica',{opacity:0,duration:.8},1.4);
 
-/* =========================================================
-   2. Layout-dependent chair keyframes, driven by scroll
-   ========================================================= */
-const isDesk = () => innerWidth >= 960;
-const $ = s => document.querySelector(s);
-let track = [];
-function sectionTop(el){ return el.getBoundingClientRect().top + scrollY; }
-function build(){
-  const W = innerWidth, H = innerHeight, desk = isDesk();
-  const hs = $('.hero-space').getBoundingClientRect();
-  const heroTop = hs.top + scrollY;
-  // fit the chair (model ~300 tall above floor 212, ~290 below head) into the hero space
-  const room = Math.max(hs.height, 150);
-  // model: ~470px tall, visual centre ~22px above the anchor
-  let sHero = desk ? Math.min(H*0.8/470, W*0.42/300) : Math.min(W/300, room/470);
-  sHero = Math.max(0.42, Math.min(sHero, 1.4));
-  const xD = desk ? W*0.24 : 0;
-  const yHero = desk ? H*0.0 : (heroTop + hs.height/2 - H/2) + 10*sHero;
-  const sit = $('#sentar'), giro = $('#giro'), vip = $('#vip'), aca = $('#academy');
-  const sitT = sectionTop(sit), sitH = sit.offsetHeight, giT = sectionTop(giro), giH = giro.offsetHeight;
-  const sScene = desk ? sHero : Math.min(W/290, H*0.5/470);
-  const ySit = desk ? H*0.05 : -H*0.5 + H*0.13 + 300*sScene;   // chair top ~13% from the top (lifted)
-  const yGiro = desk ? H*0.05 : -H*0.5 + H*0.07 + 270*sScene;
-  const hero = {x:xD,y:yHero,s:sHero,yaw:-28,tilt:-11,lift:0,foot:14};
-  const sat  = {x:xD,y:ySit,s:sScene,yaw:-58,tilt:-12,lift:78,foot:80};
-  const pre  = {x:xD,y:yGiro,s:sScene,yaw:-24,tilt:-10,lift:36,foot:14};
-  const post = {x:xD,y:yGiro,s:sScene,yaw:156,tilt:-10,lift:36,foot:14};
-  track = [
-    [0, hero],
-    [sitT + H*0.05, hero],
-    [sitT + H*1.1, sat],
-    [giT - H*0.2, sat],
-    [giT + H*0.1, pre],
-    [giT + H*1.1, post],
-    [1e9, post]
-  ];
-}
-const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
-function sample(y){
-  for(let i=0;i<track.length-1;i++){
-    const [a,A]=track[i],[b,B]=track[i+1];
-    if(y<=b){ const t = b===a?1:ease(Math.min(1,Math.max(0,(y-a)/(b-a))));
-      for(const k in A) S[k]=A[k]+(B[k]-A[k])*t; return; }
+  /* ---------- 1. A PORTA: o círculo do logo nasce na porta de vidro ---------- */
+  var frame=document.getElementById('frame'), inner=frame.querySelector('.in'), ring=document.getElementById('ring'), sobre=document.getElementById('sobre');
+  var estado={r:0};
+  function pintaPorta(){
+    inner.style.clipPath='circle('+estado.r+'% at 45% 66.5%)';
+    ring.setAttribute('r',(estado.r*9.22).toFixed(1));
+    ring.style.opacity=estado.r<1?0:Math.max(0,1-(estado.r-60)/30);
   }
-}
+  pintaPorta();
+  var tlPorta=gsap.timeline({paused:true});
+  tlPorta.to(estado,{r:96,duration:1,ease:'power1.in',onUpdate:pintaPorta})
+         .to('#dica',{opacity:0,duration:.15},0)
+         .set(sobre,{visibility:'visible'},.72)
+         .fromTo('#sobre .frase',{opacity:0,y:18},{opacity:1,y:0,duration:.22},.72)
+         .fromTo('#sobre .escolha .btn',{opacity:0,y:14},{opacity:1,y:0,duration:.2,stagger:.06},.8);
+  var stPorta=ScrollTrigger.create({trigger:'#porta',start:'top top',end:'+=130%',pin:true,scrub:.6,animation:tlPorta,
+    onUpdate:function(){ if(demo&&window.scrollY>4){demo.kill();demo=null;pintaPorta();} }});
 
-/* =========================================================
-   3. If GSAP is missing, keep a still, readable chair
-   ========================================================= */
-build(); sample(scrollY); render();
-if(!window.gsap){ addEventListener('scroll',()=>{sample(scrollY);render();},{passive:true}); addEventListener('resize',()=>{build();sample(scrollY);render();}); return; }
-
-gsap.registerPlugin(ScrollTrigger, CustomEase, SplitText, Draggable);
-CustomEase.create('lbs','M0,0 C0.16,1 0.3,1 1,1');
-// hydraulic: two short strokes and a settle — the pump of the pedal
-CustomEase.create('pump','M0,0 C0.12,0.52 0.2,0.55 0.3,0.5 0.4,0.46 0.46,0.95 0.6,1.02 0.75,1.05 0.85,1 1,1');
-
-const touch = matchMedia('(hover:none)').matches || 'ontouchstart' in window;
-let lenis = null;
-if(!touch && window.Lenis){
-  lenis = new Lenis({lerp:0.12});
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
-}
-function goTo(target){
-  const y = typeof target==='number' ? target : sectionTop(target);
-  if(lenis) lenis.scrollTo(y,{duration:1.8,easing:t=>1-Math.pow(1-t,4)});
-  else window.scrollTo({top:y,behavior:'smooth'});
-}
-
-/* idle: the chair breathes on its axis — the concept moving at rest */
-let t0 = performance.now(), idleAmp = 1;
-gsap.ticker.add(()=>{
-  const t=(performance.now()-t0)/1000;
-  sample(scrollY);
-  const heroish = Math.max(0, 1 - scrollY/(innerHeight*0.9));
-  D.idle = Math.sin(t*0.55)*7*idleAmp;
-  const y0 = D.yaw; D.yaw = y0 + D.idle; render(); D.yaw = y0;
-});
-
-/* hero entrance (closes in ~1.2s) */
-const split = new SplitText('#name span', {type:'chars', mask:'chars'});
-gsap.from(split.chars, {yPercent:110, duration:.9, ease:'lbs', stagger:.03});
-gsap.from('.hero-foot > *', {y:24, autoAlpha:0, duration:.8, ease:'lbs', stagger:.09, delay:.25});
-gsap.from(D, {y:-60, duration:1.2, ease:'pump', onUpdate:render});
-
-/* =========================================================
-   4. Demo ~1s after load: the chair shows both of its sides
-   ========================================================= */
-const bSit = $('#bSit'), bBack = $('#bBack');
-let demoDone = false;
-const demo = gsap.timeline({delay:1.0, paused:false, onComplete:()=>demoDone=true})
-  .to(D, {foot:62, lift:46, duration:.9, ease:'pump'}, 0)
-  .add(()=>bSit.classList.add('lit'), 0.1)
-  .to(D, {foot:0, lift:0, duration:.7, ease:'lbs'}, 1.25)
-  .add(()=>{bSit.classList.remove('lit'); bBack.classList.add('lit');}, 1.45)
-  .to(D, {yaw:-170, duration:1.3, ease:'lbs'}, 1.45)
-  .to(D, {yaw:0, duration:1.2, ease:'lbs'}, 3.3)
-  .add(()=>bBack.classList.remove('lit'), 3.6);
-function killDemo(){ if(demoDone) return; demoDone=true; demo.kill(); bSit.classList.remove('lit'); bBack.classList.remove('lit'); gsap.to(D,{yaw:0,foot:0,lift:0,duration:.6,ease:'lbs'}); }
-['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,killDemo,{once:true,passive:true}));
-
-/* drag the chair around in the hero (extra, never required) */
-Draggable.create(document.createElement('div'), {
-  trigger:'#dragHit', type:'x', allowNativeTouchScrolling:true, dragResistance:0,
-  onPress(){ killDemo(); this.y0 = D.yaw; },
-  onDrag(){ D.yaw = this.y0 + this.x*0.9; },
-  onRelease(){ gsap.to(D,{yaw:0,duration:1.1,ease:'lbs'}); gsap.set(this.target,{x:0}); this.update(); }
-});
-
-/* =========================================================
-   5. Scenes
-   ========================================================= */
-// SENTAR: the info rides up with the footrest; the word stretches as the chair rises
-const wordState={w:50,wt:250};
-const sitTl = gsap.timeline({scrollTrigger:{trigger:'#sentar', start:'top top', end:()=>'+='+innerHeight*1.15, scrub:true}});
-const rideSplit = new SplitText('#ride h2', {type:'lines', mask:'lines'});
-sitTl.fromTo('#ride', {y:()=>innerHeight*0.3}, {y:0, ease:'none', duration:.75}, 0)
-     .from(rideSplit.lines, {yPercent:100, stagger:.08, ease:'lbs', duration:.4}, .1)
-     .from('#ride p', {autoAlpha:0, y:20, stagger:.1, duration:.3}, .4)
-     .fromTo(wordState, {w:50, wt:250}, {w:150, wt:900, ease:'none', onUpdate:drawWord}, 0)
-     .fromTo('#bigWord', {color:'rgba(21,24,33,.12)'}, {color:'rgba(21,24,33,.92)', ease:'none'}, 0);
-// the name is set as a poster: each line fills the measure exactly
-function fitName(){
-  const box=$('#name'), avail = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft)*2;
-  const maxH = innerHeight * (isDesk() ? 0.2 : 0.095);
-  box.querySelectorAll('span.l1, span.l2').forEach(sp=>{
-    sp.style.fontSize='100px'; const w=sp.scrollWidth||sp.getBoundingClientRect().width;
-    sp.style.fontSize = Math.min(100*avail/w, maxH/0.82) + 'px';
+  /* demonstração ~1s depois de carregar: a porta abre um pouco, mostra o salão, e volta */
+  var demo=null;
+  gsap.delayedCall(1.05,function(){
+    if(window.scrollY>4) return;
+    demo=gsap.timeline({onInterrupt:function(){ScrollTrigger.update();}})
+      .to(estado,{r:24,duration:1.4,ease:'porta',onUpdate:pintaPorta})
+      .to('#dica',{opacity:.25,duration:.3},0)
+      .to({},{duration:.8})
+      .to(estado,{r:0,duration:1,ease:'power2.inOut',onUpdate:pintaPorta})
+      .to('#dica',{opacity:1,duration:.4});
   });
-}
-fitName();
-// the big word must not exceed the viewport when stretched
-function drawWord(){
-  const el=$('#bigWord'); el.style.fontStretch=wordState.w+'%'; el.style.fontWeight=Math.round(wordState.wt);
-  el.style.fontSize='100px'; const avail = isDesk()? innerWidth*0.5 : innerWidth-28;
-  el.style.fontSize = Math.min(100*avail/el.scrollWidth, innerHeight*0.2)+'px';
-}
-function fitWord(){ drawWord(); }
 
-// VIP: each amenity lights up as you pass it
-gsap.utils.toArray('#vipList li').forEach(li=>{
-  ScrollTrigger.create({trigger:li, start:'top 78%', onEnter:()=>li.classList.add('on'), onLeaveBack:()=>li.classList.remove('on')});
-});
-// Clube card: tilts in and the sheen crosses once
-gsap.fromTo('#card', {rotateX:28, rotateZ:-5, y:40}, {rotateX:0, rotateZ:0, y:0, ease:'none', scrollTrigger:{trigger:'#card', start:'top 95%', end:'top 45%', scrub:true}});
-gsap.fromTo('#card', {'--sheen':'-80%'}, {'--sheen':'120%', ease:'none', scrollTrigger:{trigger:'#card', start:'top 70%', end:'bottom 30%', scrub:true}});
+  /* ---------- títulos: linhas sobem de trás do filete (só nos lados amarelos) ---------- */
+  gsap.utils.toArray('.tit-linhas').forEach(function(el){
+    var s=new SplitText(el,{type:'lines',mask:'lines'});
+    gsap.from(s.lines,{yPercent:105,duration:1.1,stagger:.09,ease:'porta',scrollTrigger:{trigger:el,start:'top 82%'}});
+  });
+  /* títulos nas artes pretas: acendem como o letreiro da fachada */
+  gsap.utils.toArray('.letreiro').forEach(function(el){
+    var s=new SplitText(el,{type:'words'});
+    gsap.from(s.words,{opacity:.06,duration:.7,stagger:.12,ease:'letreiro',scrollTrigger:{trigger:el,start:'top 80%'}});
+  });
 
-// GIRO: the ground changes from LED yellow to night ink while the chair turns
-const giroTl = gsap.timeline({scrollTrigger:{trigger:'#giro', start:'top top', end:()=>'+='+innerHeight*1.15, scrub:true}});
-giroTl.fromTo('#night', {clipPath:()=>`circle(0% at ${isDesk()?74:50}% 40%)`}, {clipPath:()=>`circle(150% at ${isDesk()?74:50}% 40%)`, ease:'power1.in', duration:.7}, .12)
-      .to('#gA', {autoAlpha:0, y:-30, duration:.2}, .2)
-      .fromTo('#gB', {autoAlpha:0, y:30}, {autoAlpha:1, y:0, duration:.3}, .6)
-      .to('.next', {backgroundColor:'#FFD000', color:'#151821', duration:.3}, .5)
-      .to('.next .go', {backgroundColor:'#151821', duration:.3}, .5)
-      .to('.next .go svg', {stroke:'#FFD000', duration:.3}, .5);
+  /* ---------- fotos: a moldura revela a foto inteira (a foto nunca escala) ---------- */
+  gsap.utils.toArray('.revela-logo').forEach(function(fig){
+    var img=fig.querySelector('img');
+    gsap.fromTo(img,{clipPath:'circle(0% at 50% 88%)'},{clipPath:'circle(120% at 50% 88%)',ease:'none',scrollTrigger:{trigger:fig,start:'top 85%',end:'top 25%',scrub:.5}});
+  });
+  gsap.utils.toArray('.revela').forEach(function(fig,i){
+    var img=fig.querySelector('img');
+    gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.3,ease:'porta',scrollTrigger:{trigger:fig,start:'top 88%'}});
+  });
 
-// trail draws itself
-gsap.fromTo('#trail', {'--p':0}, {'--p':1, ease:'none', scrollTrigger:{trigger:'#trail', start:'top 80%', end:'bottom 55%', scrub:true}});
-gsap.utils.toArray('#trail li').forEach((li,i)=>gsap.from(li,{x:-16,autoAlpha:.25,duration:.7,ease:'lbs',scrollTrigger:{trigger:li,start:'top 80%'}}));
+  /* ---------- 3. Sala VIP: o LED âmbar corre por baixo de cada prateleira ---------- */
+  gsap.utils.toArray('.prateleiras li').forEach(function(li){
+    gsap.fromTo(li,{'--led':0,color:'rgba(245,241,232,.35)'},{'--led':1,color:'rgba(245,241,232,1)',ease:'none',scrollTrigger:{trigger:li,start:'top 86%',end:'top 58%',scrub:.4}});
+  });
 
-// headings of the panels: lines rise from a mask (only the panels, not every block)
-gsap.utils.toArray('.panel h2').forEach(h=>{
-  const sp = new SplitText(h,{type:'lines',mask:'lines'});
-  gsap.from(sp.lines,{yPercent:100,duration:.9,ease:'lbs',stagger:.09,scrollTrigger:{trigger:h,start:'top 85%'}});
-});
+  /* ---------- 7. O espelho: o anel de LED do espelho se abre e leva para trás da cadeira ---------- */
+  var giro=document.getElementById('giro'), giroB=document.getElementById('giroB'), esp=document.getElementById('espelho'), ring2=document.getElementById('ring2');
+  var g={r:0}, ox=0, oy=0, rMax=1;
+  function mede(){
+    var a=giro.getBoundingClientRect(), b=esp.getBoundingClientRect();
+    ox=b.left-a.left+b.width*.61; oy=b.top-a.top+b.height*.523;
+    rMax=Math.hypot(Math.max(ox,a.width-ox),Math.max(oy,a.height-oy))+20;
+    ring2.setAttribute('cx',ox); ring2.setAttribute('cy',oy);
+    pintaGiro();
+  }
+  function pintaGiro(){
+    var r=g.r*rMax;
+    giroB.style.clipPath='circle('+(g.r<=0?0:r)+'px at '+ox+'px '+oy+'px)';
+    ring2.setAttribute('r',g.r<=0?0:r);
+    ring2.style.opacity=g.r<=0?0:Math.max(0,1-(g.r-.55)/.35);
+  }
+  var tlGiro=gsap.timeline({paused:true});
+  tlGiro.to('.giro-a .txt',{opacity:.25,duration:.25},0)
+        .to(g,{r:1,duration:1,ease:'porta',onUpdate:pintaGiro},.05)
+        .from('.giro-b .txt',{opacity:0,y:20,duration:.3},.7);
+  ScrollTrigger.create({trigger:giro,start:'top top',end:'+=140%',pin:true,scrub:.6,animation:tlGiro,onRefresh:mede});
+  esp.addEventListener('load',function(){ScrollTrigger.refresh();});
 
-/* =========================================================
-   6. Continuation bar — always shows where to go next
-   ========================================================= */
-const order = ['porta','sentar','vip','clube','unidades','giro','academy','trilha','turma','fim'].map(id=>document.getElementById(id));
-const stops = { sentar:()=>sectionTop($('#sentar'))+innerHeight*1.2, giro:()=>sectionTop($('#giro'))+innerHeight*1.2 };
-function stopOf(el){ return stops[el.id] ? stops[el.id]() : sectionTop(el); }
-const next = $('#next'), nextLabel = $('#nextLabel'), rail = $('#rail');
-function current(){
-  const y = scrollY + innerHeight*0.45; let idx=0;
-  order.forEach((el,i)=>{ if(sectionTop(el) <= y) idx=i; });
-  // inside a scene before its stop, "next" is finishing that scene
-  return idx;
-}
-function updateNext(){
-  const i = current(), el = order[i];
-  const atEnd = i===order.length-1;
-  let label = el.dataset.next || 'Voltar para a porta';
-  const inScene = stops[el.id] && scrollY < stopOf(el) - 40;
-  if(inScene) label = el.id==='sentar' ? 'Sentar: subir a cadeira' : 'Girar a cadeira';
-  nextLabel.textContent = label;
-  next.classList.toggle('up', atEnd);
-  const max = document.documentElement.scrollHeight - innerHeight;
-  rail.style.setProperty('--p', Math.min(1, scrollY/max).toFixed(3));
-}
-next.addEventListener('click',()=>{
-  killDemo();
-  const i = current(), el = order[i];
-  if(i===order.length-1) return goTo(0);
-  if(stops[el.id] && scrollY < stopOf(el)-40) return goTo(stopOf(el));
-  goTo(stopOf(order[i+1]));
-});
-bSit.addEventListener('click',e=>{ e.preventDefault(); killDemo(); goTo(stopOf($('#sentar'))); });
-bBack.addEventListener('click',e=>{ e.preventDefault(); killDemo(); goTo(stopOf($('#giro'))); });
-addEventListener('scroll', updateNext, {passive:true});
+  /* ---------- 8. Trilha formação → equipe: a linha se desenha ---------- */
+  var passos=gsap.utils.toArray('.trilha .passo');
+  gsap.fromTo('#linhaOuro',{drawSVG:'0%'},{drawSVG:'100%',ease:'none',scrollTrigger:{trigger:'#trilha',start:'top 70%',end:'bottom 60%',scrub:.4}});
+  passos.forEach(function(p){ ScrollTrigger.create({trigger:p,start:'top 62%',onEnter:function(){p.classList.add('aceso')},onLeaveBack:function(){p.classList.remove('aceso')}}); });
 
-function refresh(){ fitName(); build(); fitWord(); updateNext(); }
-ScrollTrigger.addEventListener('refresh', refresh);
-addEventListener('resize', ()=>ScrollTrigger.refresh());
-document.fonts && document.fonts.ready.then(()=>ScrollTrigger.refresh());
-refresh();
-window.__lbs = {S,D,goTo,stopOf,demo,top:sectionTop};
+  /* ---------- poste de barbeiro girando no dock (sempre em movimento, do jeito das artes dele) ---------- */
+  gsap.fromTo('#poste',{y:0},{y:21.97,duration:.9,ease:'none',repeat:-1});
+
+  /* ---------- DOCK "Próximo" ---------- */
+  var alvos=[], lbl=document.getElementById('proxLabel'), prog=document.getElementById('prog');
+  var nomes={sentar:'Sentar na cadeira',vip:'Sala VIP',clube:'Clube LBS',historias:'Histórias LBS',unidades:'As unidades',giro:'Ficar atrás dela',academy:'LBS Barber Academy',trilha:'Da formação à equipe',fim:'Contatos'};
+  function calcAlvos(){
+    alvos=[{y:stPorta.end-2,n:'Entrar na barbearia'}];
+    ['sentar','vip','clube','historias','unidades','giro'].forEach(function(id){
+      var el=document.getElementById(id); alvos.push({y:Math.round(el.getBoundingClientRect().top+window.scrollY),n:nomes[id]});
+    });
+    var stG=ScrollTrigger.getAll().filter(function(s){return s.trigger===giro})[0];
+    if(stG) alvos.push({y:stG.end-2,n:'Atravessar o espelho'});
+    ['academy','trilha','fim'].forEach(function(id){
+      var el=document.getElementById(id); alvos.push({y:Math.round(el.getBoundingClientRect().top+window.scrollY)-(id==='trilha'?80:0),n:nomes[id]});
+    });
+    alvos.sort(function(a,b){return a.y-b.y});
+    atualiza();
+  }
+  function proximo(){ var y=window.scrollY; for(var i=0;i<alvos.length;i++){ if(alvos[i].y>y+12) return alvos[i]; } return null; }
+  function atualiza(){
+    var p=proximo(); lbl.textContent=p?p.n:'Voltar para a porta';
+    var max=document.documentElement.scrollHeight-innerHeight; prog.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')';
+  }
+  document.getElementById('prox').addEventListener('click',function(){ var p=proximo(); if(demo) demo.kill(); irPara(p?p.y:0); });
+  ScrollTrigger.addEventListener('refresh',calcAlvos);
+  addEventListener('scroll',atualiza,{passive:true});
+
+  /* âncoras internas respeitam o pin */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href').slice(1), el=document.getElementById(id); if(!el) return;
+      e.preventDefault(); if(demo) demo.kill();
+      irPara(Math.round(el.getBoundingClientRect().top+window.scrollY));
+    });
+  });
+
+  addEventListener('load',function(){ScrollTrigger.refresh();});
+  calcAlvos();
+  window.__lbs={tlPorta:tlPorta,tlGiro:tlGiro,st:stPorta};
 })();
 </script>
 </body>
