@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>First Slice — cakes cut warm at 07:40 (concept site)</title>
+<meta name="description" content="First Slice: whole cakes baked before dawn, the first slice cut warm at 07:40. A fictional concept site by Amity Luna Studio.">
+<meta name="theme-color" content="#1A100C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%232A1A14'/%3E%3Cpath d='M24 24 L33 44 A20 20 0 0 1 15 44 Z' fill='%23F1E6D2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,300;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cocoa:#1A100C;     /* the dark plate */
+  --cocoa2:#2A1A14;
+  --cocoa3:#3A271F;
+  --cream:#F1E6D2;
+  --cream2:#CDBBA0;
+  --crumb:#E3C394;
+  --pad:clamp(18px,5vw,70px);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--cocoa);color:var(--cream);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--cream);color:var(--cocoa)}
+a{color:inherit}
+:focus-visible{outline:1.5px solid var(--cream);outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+
+/* ---------- stage ---------- */
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 70% at 50% 64%,#2b1b14 0%,#1A100C 62%,#120a07 100%)}
+.top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:16px var(--pad);z-index:6;font-size:13px;letter-spacing:.02em;color:var(--cream2)}
+.top b{color:var(--cream);font-weight:500}
+.top a{text-decoration:none;border-bottom:1px solid var(--cream2);color:var(--cream)}
+.name{position:absolute;left:var(--pad);top:44px;z-index:5;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(74px,22vw,240px);line-height:.8;letter-spacing:-.03em}
+.name span{display:block}
+.name span:nth-child(2){padding-left:.62em;font-weight:500}
+.clock{position:absolute;right:var(--pad);top:calc(44px + clamp(74px,22vw,240px)*.86);z-index:5;text-align:right;font-size:13px;color:var(--cream2);line-height:1.35}
+.clock b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:34px;color:var(--cream);line-height:1}
+
+.plate{position:absolute;left:50%;top:62%;width:min(96vw,72vh);aspect-ratio:1;transform:translate(-50%,-50%);z-index:2}
+.disc{position:absolute;inset:0;clip-path:circle(50% at 50% 50%);border-radius:50%}
+.disc img,.slice img,.sliceSide i{position:absolute;width:174.76%;max-width:none;left:-36.9%;top:-7.28%;height:auto}
+.gap{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.liftwrap{position:absolute;inset:0;filter:drop-shadow(0 26px 22px rgba(0,0,0,.65));z-index:3;will-change:transform}
+.slice,.sliceSide{position:absolute;inset:0}
+.sliceSide{background:linear-gradient(180deg,#f0d6a8,#c99a5e);}
+.cuts{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:4}
+.cuts line{stroke:#1a0f0b;stroke-width:.55;stroke-linecap:round}
+.knife{position:absolute;left:0;top:0;width:66%;z-index:5;pointer-events:none;transform-origin:0 50%;filter:drop-shadow(0 12px 10px rgba(0,0,0,.55))}
+.steam{position:absolute;inset:-30% 0 0 0;pointer-events:none;z-index:4;overflow:visible}
+.steam path{fill:none;stroke:rgba(255,248,236,.8);stroke-width:3;stroke-linecap:round;filter:blur(2.2px)}
+.hint{position:absolute;left:0;right:0;bottom:18px;z-index:6;text-align:center;font-size:13px;color:var(--cream2);letter-spacing:.04em}
+.hint i{display:block;width:1px;height:26px;margin:6px auto 0;background:linear-gradient(var(--cream2),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.served{position:absolute;left:var(--pad);right:var(--pad);top:clamp(168px,21svh,230px);z-index:7;opacity:0;pointer-events:none}
+.served .k{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream2)}
+.served h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:34px;line-height:1;margin:4px 0 10px}
+.served a{display:inline-flex;gap:10px;align-items:center;background:var(--cream);color:var(--cocoa);text-decoration:none;font-weight:500;font-size:15px;padding:13px 18px;pointer-events:auto}
+.served a span{display:inline-block;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.served a:hover span{transform:translateX(4px)}
+.served small{display:block;font-size:13px;color:var(--cream2);margin-top:8px}
+
+/* ---------- the case ---------- */
+section{position:relative}
+.h2{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(52px,14vw,150px);line-height:.86;letter-spacing:-.02em}
+.case{padding:clamp(80px,13vw,160px) var(--pad) 40px}
+.case .sub{color:var(--cream2);max-width:38ch;margin-top:14px}
+.menu{list-style:none;margin-top:32px}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:20px 0;border-top:1px solid var(--cocoa3);position:relative}
+.menu li:last-child{border-bottom:1px solid var(--cocoa3)}
+.menu b{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.05}
+.menu .p{font-family:var(--serif);font-style:italic;font-size:26px}
+.menu span{grid-column:1/-1;color:var(--cream2);font-size:15px;max-width:42ch}
+.menu li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--cream);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.menu li:hover::before{transform:scaleX(1)}
+.case figure{margin-top:30px}
+.case figcaption,.bench figcaption{font-size:13px;color:var(--cream2);margin-top:8px}
+
+.bench{background:var(--cream);color:var(--cocoa);padding:clamp(70px,12vw,150px) var(--pad) 60px}
+.bench .h2{color:var(--cocoa2)}
+.bench p{max-width:40ch;margin-top:14px;font-size:17px;color:#4a3529}
+.bench .duo{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:30px}
+.bench .duo .a{grid-column:1/5}
+.bench .duo .b{grid-column:3/7;margin-top:-50px}
+.bench figcaption{color:#6d5546}
+.bench .hours{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:15.5px}
+.bench .hours dt{color:#7b6353}
+
+.foot{padding:56px var(--pad) 40px}
+.foot .big{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(70px,20vw,220px);line-height:.8;color:var(--cocoa3)}
+.foot dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:22px;font-size:15px}
+.foot dt{color:var(--cream2)}
+.note{font-size:12.5px;color:var(--cream2);margin-top:24px;padding-left:10px;border-left:1px solid var(--cream2);max-width:60ch}
+
+@media (min-width:900px){
+  .plate{left:62%;top:54%;width:min(60vw,88vh)}
+  .clock{top:auto;bottom:60px;right:auto;left:var(--pad);text-align:left}
+  .served{left:var(--pad);right:auto;bottom:auto;top:46%;max-width:340px}
+  .case{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+  .bench .duo{grid-template-columns:repeat(12,1fr);gap:20px}
+  .bench .duo .a{grid-column:1/7}.bench .duo .b{grid-column:7/12;margin-top:120px}
+}
+@media (prefers-reduced-motion:reduce){.hint i{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="stage" id="stage" aria-label="The first slice">
+  <div class="top"><span><b>Rua das Flores 31</b> · open 07:30</span><a href="#case">The case</a></div>
+  <h1 class="name"><span>First</span><span>Slice</span></h1>
+  <p class="clock"><b>07:40</b>the first slice,<br>still warm</p>
+
+  <div class="plate" id="plate">
+    <div class="disc"><img src="img/cake-top.jpg" alt="Today’s honey and toasted almond cake, whole, on a dark plate" width="1800" height="1200"></div>
+    <svg class="gap" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><radialGradient id="holeGrad" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0d0705"/><stop offset="1" stop-color="#1b110c"/></radialGradient></defs>
+      <polygon id="hole" fill="url(#holeGrad)" points="50,50 50,50 50,50"/>
+      <polygon id="faceA" fill="#d9b07a" points="50,50 50,50 50,50 50,50"/>
+      <polygon id="faceB" fill="#c99a5e" points="50,50 50,50 50,50 50,50"/>
+    </svg>
+    <svg class="cuts" viewBox="0 0 100 100" aria-hidden="true"><line id="cutA" x1="50" y1="50" x2="50" y2="50"/><line id="cutB" x1="50" y1="50" x2="50" y2="50"/></svg>
+    <div class="liftwrap" id="lift">
+      <div class="sliceSide" id="sliceSide"></div>
+      <div class="slice" id="slice"><img src="img/cake-top.jpg" alt="" aria-hidden="true" width="1800" height="1200"></div>
+    </div>
+    <svg class="steam" id="steam" viewBox="0 0 100 130" aria-hidden="true">
+      <path d="M46 92 C42 80 52 74 47 62 S44 44 49 34"/>
+      <path d="M52 94 C56 82 47 76 53 64 S56 48 51 36"/>
+      <path d="M58 92 C54 82 62 74 58 64 S60 50 57 42"/>
+    </svg>
+    <svg class="knife" id="knife" viewBox="0 0 300 40" aria-hidden="true">
+      <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DB9A"/><stop offset=".5" stop-color="#C9A24B"/><stop offset="1" stop-color="#8E6A22"/></linearGradient></defs>
+      <path d="M0 20 Q4 9 20 8 L196 8 L196 30 L22 30 Q4 29 0 20 Z" fill="url(#gold)"/>
+      <path d="M2 21 L196 29" stroke="#FFF2C8" stroke-width="1.2" opacity=".8"/>
+      <rect x="196" y="5" width="10" height="30" rx="2" fill="#6d5022"/>
+      <rect x="206" y="7" width="92" height="26" rx="10" fill="#2A1A14"/>
+      <circle cx="226" cy="20" r="2.6" fill="#C9A24B"/><circle cx="276" cy="20" r="2.6" fill="#C9A24B"/>
+    </svg>
+  </div>
+
+  <p class="hint" id="hint">Scroll to cut the first slice<i></i></p>
+  <div class="served" id="served">
+    <span class="k">Today · honey &amp; toasted almond</span>
+    <h2>This one’s yours.</h2>
+    <a href="https://wa.me/?text=Hi%20First%20Slice%20%E2%80%94%20please%20save%20me%20tomorrow%E2%80%99s%20first%20slice%20(07%3A40).">Save tomorrow’s first slice <span>→</span></a>
+    <small>or order the whole cake, 24 hours ahead</small>
+  </div>
+</section>
+
+<section class="case" id="case" aria-labelledby="caseH">
+  <div>
+    <h2 class="h2" id="caseH">The case</h2>
+    <p class="sub">Four cakes, baked before dawn and cut only when they’ve rested. Whole cakes are 22 cm and feed ten, or eight people who know what they like.</p>
+    <figure><img src="img/plated.jpg" alt="A slice of layered chocolate cake on a blue plate" width="1800" height="2700" loading="lazy"><figcaption>Dark chocolate &amp; sea salt, Thursday batch.</figcaption></figure>
+  </div>
+  <ul class="menu">
+    <li><b>Honey &amp; toasted almond</b><em class="p">$58</em><span>The 07:40 cake. Orange-blossom honey, almonds roasted the night before.</span></li>
+    <li><b>Dark chocolate &amp; sea salt</b><em class="p">$64</em><span>70% cocoa ganache between three layers, flaked salt on the last.</span></li>
+    <li><b>Vanilla bean cream</b><em class="p">$60</em><span>Chiffon sponge, whipped cream set with mascarpone, a whole pod per cake.</span></li>
+    <li><b>Burnt cheesecake</b><em class="p">$56</em><span>Black on top, barely set in the middle. Cut after it has slept.</span></li>
+    <li><b>The first slice</b><em class="p">$9</em><span>One a day, cut warm at 07:40. Reserved the evening before.</span></li>
+  </ul>
+</section>
+
+<section class="bench" aria-labelledby="benchH">
+  <h2 class="h2" id="benchH">From five<br>in the morning</h2>
+  <p>Inês Carvalho starts the ovens at five, alone, with the radio low. By half seven the case is full and the first cake has rested exactly long enough to cut.</p>
+  <div class="duo">
+    <figure class="a"><img src="img/bench.jpg" alt="Baker levelling a sponge on a steel bench" width="1800" height="2700" loading="lazy"><figcaption>Levelling the chiffon at 06:10.</figcaption></figure>
+    <figure class="b"><img src="img/cut-cake.jpg" alt="Chocolate cake with one slice taken" width="1800" height="2250" loading="lazy"><figcaption>What’s left by eleven.</figcaption></figure>
+  </div>
+  <dl class="hours"><dt>Tue–Sat</dt><dd>07:30 – 15:00, or until the case is empty</dd><dt>Sun</dt><dd>08:00 – 12:00</dd><dt>Mon</dt><dd>closed, the ovens cool</dd></dl>
+</section>
+</main>
+<footer class="foot">
+  <div class="big" aria-hidden="true">First Slice</div>
+  <dl><dt>Shop</dt><dd>Rua das Flores 31</dd><dt>Baker</dt><dd>Inês Carvalho</dd><dt>Order</dt><dd><a href="https://wa.me/?text=Hi%20First%20Slice">WhatsApp, 24 h ahead</a></dd></dl>
+  <p class="note">Concept site. First Slice is a fictional business, designed by Amity Luna Studio to show what a bakery website can do. Photography: Pexels.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var A1 = 68, A2 = 112, RC = 42.6, RP = 50; // wedge angles (deg, screen coords), cake radius %, plate radius %
+  var rad = function(a){ return a * Math.PI / 180; };
+  var pt = function(a, r){ return [50 + r * Math.cos(rad(a)), 50 + r * Math.sin(rad(a))]; };
+  function arcPts(a1, a2, r, n){ var o = []; for (var i = 0; i <= n; i++) o.push(pt(a1 + (a2 - a1) * i / n, r)); return o; }
+  var wedge = [[50, 50]].concat(arcPts(A1, A2, RC + .4, 16));
+  var poly = function(ps){ return ps.map(function(p){ return p[0].toFixed(2) + '% ' + p[1].toFixed(2) + '%'; }).join(','); };
+  var slice = document.getElementById('slice'), side = document.getElementById('sliceSide'), lift = document.getElementById('lift');
+  slice.style.clipPath = 'polygon(' + poly(wedge) + ')';
+  side.style.clipPath = 'polygon(' + poly(wedge) + ')';
+  var hole = document.getElementById('hole'), faceA = document.getElementById('faceA'), faceB = document.getElementById('faceB');
+  var cutA = document.getElementById('cutA'), cutB = document.getElementById('cutB'), knife = document.getElementById('knife'), plate = document.getElementById('plate');
+  var steam = document.getElementById('steam'), served = document.getElementById('served'), hint = document.getElementById('hint');
+  var clamp = function(v){ return Math.max(0, Math.min(1, v)); };
+  var ease = function(t){ return 1 - Math.pow(1 - t, 3); };
+
+  function render(p){
+    var c1 = clamp(p / .3), c2 = clamp((p - .3) / .3), l = ease(clamp((p - .62) / .38));
+    // cut lines from the centre to the rim
+    var e1 = pt(A1, RC * c1), e2 = pt(A2, RC * c2);
+    cutA.setAttribute('x2', e1[0]); cutA.setAttribute('y2', e1[1]);
+    cutB.setAttribute('x2', e2[0]); cutB.setAttribute('y2', e2[1]);
+    // the knife rides the active cut
+    var W = plate.clientWidth, a = c1 < 1 ? A1 : A2, prog = c1 < 1 ? c1 : c2;
+    var showKnife = l < .25;
+    var kx = (50 + (RC * prog - 4) * Math.cos(rad(a))) / 100 * W, ky = (50 + (RC * prog - 4) * Math.sin(rad(a))) / 100 * W;
+    knife.style.opacity = showKnife ? 1 : 0;
+    knife.style.transform = 'translate(' + kx + 'px,' + (ky - knife.clientHeight / 2) + 'px) rotate(' + (a + 180) + 'deg) translateX(-8%)';
+    // the slice lifts out of the plate, toward you
+    var bis = rad((A1 + A2) / 2), d = l * 22;
+    lift.style.transform = 'translate(' + (Math.cos(bis) * d - l * 6) + '%,' + (Math.sin(bis) * d + l * 4) + '%) scale(' + (1 + .4 * l) + ') rotate(' + (-6 * l) + 'deg)';
+    lift.style.filter = 'drop-shadow(0 ' + (10 + 40 * l) + 'px ' + (10 + 30 * l) + 'px rgba(0,0,0,' + (.35 + .4 * l) + '))';
+    side.style.transform = 'translateY(' + (l * 2.4) + '%)';
+    var gapOn = l > 0 ? 1 : 0;
+    hole.setAttribute('points', gapOn ? wedge.map(function(q){ return q.join(','); }).join(' ') : '50,50 50,50 50,50');
+    // exposed crumb on the cut faces of what remains
+    var w = 2.2 * Math.min(1, l * 3);
+    var fA = [[50, 50], pt(A1, RC), pt(A1 - w, RC), pt(A1 - w * 3, 4)], fB = [[50, 50], pt(A2, RC), pt(A2 + w, RC), pt(A2 + w * 3, 4)];
+    faceA.setAttribute('points', fA.map(function(q){ return q.join(','); }).join(' '));
+    faceB.setAttribute('points', fB.map(function(q){ return q.join(','); }).join(' '));
+    faceA.style.opacity = faceB.style.opacity = gapOn;
+    steam.style.opacity = clamp((l - .3) / .4);
+    served.style.opacity = clamp((l - .7) / .3);
+    document.querySelector('.clock').style.opacity = 1 - clamp((l - .4) / .3);
+    served.style.transform = 'translateY(' + (1 - clamp((l - .7) / .3)) * 16 + 'px)';
+    hint.style.opacity = 1 - clamp(p / .08);
+  }
+  window.__slice = render;
+
+  if (reduce || !window.gsap || !window.ScrollTrigger) { render(1); return; }
+  gsap.registerPlugin(CustomEase, ScrollTrigger);
+  CustomEase.create('crumb', 'M0,0 C0.16,0.84 0.3,1 1,1');
+  render(0);
+  var st = ScrollTrigger.create({ trigger: '#stage', start: 'top top', end: '+=120%', pin: true, scrub: .5, onUpdate: function(s){ render(s.progress); } });
+  // steam keeps rising once the cake is open — the concept moving at rest
+  gsap.utils.toArray('#steam path').forEach(function(p, i){
+    gsap.fromTo(p, { y: 6, opacity: 0 }, { y: -22, opacity: 1, duration: 2.6, repeat: -1, delay: i * .8, ease: 'sine.inOut', yoyo: false, keyframes: { opacity: [0, 1, 0] } });
+  });
+  gsap.from('.name span', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'crumb', stagger: .1 });
+  gsap.from('.plate', { rotation: -14, opacity: 0, scale: .94, duration: 1.4, ease: 'crumb' });
+  gsap.utils.toArray('.menu li').forEach(function(li, i){ gsap.from(li, { opacity: 0, y: 18, duration: .8, ease: 'crumb', delay: i * .06, scrollTrigger: { trigger: '.menu', start: 'top 85%' } }); });
+  gsap.utils.toArray('.case figure, .duo figure').forEach(function(f){ gsap.from(f, { clipPath: 'circle(0% at 50% 50%)', duration: 1.5, ease: 'crumb', scrollTrigger: { trigger: f, start: 'top 85%' } }); });
+  if (window.Lenis && !matchMedia('(pointer: coarse)').matches) { var lenis = new Lenis({ lerp: .12 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(function(t){ lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0); }
+})();
+</script>
+</body>
+</html>

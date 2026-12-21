@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mirror Hour — paint correction under the inspection light (concept site)</title>
+<meta name="description" content="Mirror Hour: paint correction and coatings, judged under a cold LED. A fictional concept site by Amity Luna Studio.">
+<meta name="theme-color" content="#07090B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%2307090B'/%3E%3Ccircle cx='24' cy='24' r='13' fill='none' stroke='%23CFE8FF' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%23CFE8FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wet:#07090B; --wet2:#0E1216; --wet3:#161C22;
+  --led:#CFE8FF; --led2:#7FC4FF;
+  --steel:#8C98A4; --text:#E8EEF3;
+  --pad:clamp(18px,5vw,70px);
+  --wide:'Michroma',system-ui,sans-serif;
+  --body:'Sora',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--wet);color:var(--text);-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-weight:300;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--led);color:var(--wet)}
+a{color:inherit}
+:focus-visible{outline:1.5px solid var(--led);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+b,strong{font-weight:600}
+
+.hero{position:relative}
+.top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);font-size:12px;letter-spacing:.06em;color:var(--steel);pointer-events:none}
+.top b{color:var(--text)}
+.top .lamp{display:inline-flex;align-items:center;gap:7px}
+.top .lamp i{width:7px;height:7px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led2)}
+.name{position:absolute;left:var(--pad);right:var(--pad);top:44px;z-index:5;font-family:var(--wide);font-weight:400;font-size:clamp(36px,10.6vw,120px);line-height:1.02;letter-spacing:.02em;text-transform:uppercase;pointer-events:none;mix-blend-mode:difference;color:#fff}
+.name span{display:block}
+.name span+span{color:#fff;-webkit-text-stroke:0}
+
+.panel{position:relative;aspect-ratio:1800/2563;max-height:100vh;width:100%;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;cursor:none}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.panel .dark{filter:brightness(.34) contrast(1.15) saturate(.4)}
+.panel .lit{filter:brightness(1.12) contrast(1.12) saturate(.55) hue-rotate(-8deg);
+  -webkit-mask-image:radial-gradient(circle var(--r,120px) at var(--x,50%) var(--y,50%),#000 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.25) 70%,transparent 100%);
+          mask-image:radial-gradient(circle var(--r,120px) at var(--x,50%) var(--y,50%),#000 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.25) 70%,transparent 100%)}
+.panel .cold{position:absolute;inset:0;background:radial-gradient(circle var(--r,120px) at var(--x,50%) var(--y,50%),rgba(207,232,255,.28),rgba(127,196,255,.08) 60%,transparent 100%);mix-blend-mode:screen;pointer-events:none}
+.panel canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.lamp-ring{position:absolute;left:var(--x,50%);top:var(--y,50%);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:1.5px solid var(--led);box-shadow:0 0 18px 4px rgba(127,196,255,.6),inset 0 0 8px rgba(207,232,255,.8);pointer-events:none;z-index:3}
+.meter{position:absolute;left:var(--pad);right:var(--pad);bottom:18px;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;pointer-events:none}
+.meter .m{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);line-height:1.4}
+.meter .m b{display:block;font-family:var(--wide);font-weight:400;font-size:26px;letter-spacing:0;color:var(--text);line-height:1.1}
+.meter .m.r{text-align:right}
+.meter .m.r b{color:var(--led)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--wet3);z-index:5}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--led2),var(--led))}
+.hint{position:absolute;left:0;right:0;top:56%;z-index:4;text-align:center;font-size:13px;letter-spacing:.06em;color:var(--led);pointer-events:none;transition:opacity .5s;text-shadow:0 0 12px rgba(0,0,0,.9)}
+
+.book{padding:22px var(--pad) 10px;display:grid;gap:12px}
+.book p{color:#b7c2cc;max-width:38ch;font-size:16.5px}
+.book p b{color:var(--text)}
+.book a{justify-self:start;display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--wide);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:16px 18px;border:1.5px solid var(--led);color:var(--led);position:relative;overflow:hidden}
+.book a::before{content:"";position:absolute;inset:0;background:var(--led);transform:translateX(-101%);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.book a:hover{color:var(--wet)}
+.book a:hover::before{transform:none}
+.book a span{position:relative}
+.book small{color:var(--steel);font-size:13px}
+
+section{position:relative}
+.h2{font-family:var(--wide);font-weight:400;text-transform:uppercase;font-size:clamp(30px,8.4vw,92px);line-height:1.04;letter-spacing:.01em}
+.h2 i{font-style:normal;color:var(--led)}
+.work{padding:clamp(80px,13vw,160px) var(--pad) 30px}
+.work .sub{color:#a6b2bc;max-width:40ch;margin-top:14px}
+.ladder{list-style:none;margin-top:30px}
+.ladder li{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:18px 0;border-top:1px solid var(--wet3);position:relative}
+.ladder li:last-child{border-bottom:1px solid var(--wet3)}
+.ladder b{font-family:var(--wide);font-weight:400;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.ladder .p{font-family:var(--wide);font-size:15px;color:var(--led)}
+.ladder span{grid-column:1/-1;color:#a6b2bc;font-size:15px;max-width:44ch}
+.ladder .lvl{display:block;height:2px;grid-column:1/-1;background:var(--wet3);margin-top:8px}
+.ladder .lvl i{display:block;height:100%;background:var(--led);width:var(--w)}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:30px var(--pad) 20px}
+.gallery figure{margin:0}
+.gallery figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.gallery .a{grid-column:1/7}
+.gallery .b{grid-column:1/4}
+.gallery .c{grid-column:4/7;margin-top:60px}
+.foot{padding:50px var(--pad) 40px;background:var(--wet2);margin-top:50px}
+.foot .big{font-family:var(--wide);font-size:clamp(36px,10vw,120px);line-height:1;color:var(--wet3);text-transform:uppercase}
+.foot dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:20px;font-size:15px}
+.foot dt{color:var(--steel)}
+.note{font-size:12.5px;color:var(--steel);margin-top:24px;padding-left:10px;border-left:2px solid var(--led);max-width:60ch}
+
+/* landscape phones + desktop: panel right, words left */
+@media (min-width:700px) and (orientation:landscape){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:100vh}
+  .panel{grid-column:2;height:100vh;width:auto;max-height:none}
+  .name{right:auto;max-width:48vw;font-size:clamp(28px,5.2vw,96px)}
+  .book{grid-column:1;grid-row:1;align-self:end;padding-bottom:30px}
+  .meter{left:auto;right:var(--pad);width:min(46vw,520px)}
+  .hint{left:auto;right:0;width:min(60vw,680px)}
+  .work{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+  .gallery{grid-template-columns:repeat(12,1fr);gap:20px}
+  .gallery .a{grid-column:1/8}.gallery .b{grid-column:8/13;margin-top:100px}.gallery .c{grid-column:3/8;margin-top:0}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .hero{grid-template-columns:minmax(0,1fr) 60vw}
+  .panel{width:60vw;height:100vh}
+  .panel img{object-fit:cover;object-position:50% 64%}
+  .meter{width:52vw}
+  .name{top:36px;font-size:clamp(24px,4.4vw,60px)}
+  .book{padding-bottom:16px;gap:8px}.book p{font-size:14px}
+  .meter .m b{font-size:20px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <header class="top"><span><b>Mirror Hour</b> · Bay 2, Quarry Lane</span><span class="lamp"><i aria-hidden="true"></i>6,500 K</span></header>
+  <h1 class="name"><span>Mirror</span><span>Hour</span></h1>
+
+  <figure class="panel" id="panel" aria-label="Move your finger over the paint: it is the inspection light">
+    <img class="dark" src="img/front.jpg" alt="Front quarter of a black car: headlight, grille and a wet-looking bonnet" width="1800" height="2563">
+    <img class="lit" src="img/front.jpg" alt="" aria-hidden="true" width="1800" height="2563">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <i class="cold" aria-hidden="true"></i>
+    <i class="lamp-ring" aria-hidden="true"></i>
+    <p class="hint" id="hint">Your finger is the inspection light</p>
+    <div class="meter" aria-live="polite">
+      <div class="m">Swirls found<b id="found">0</b></div>
+      <div class="m r">Corrected<b id="fixed">0</b></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+  </figure>
+
+  <div class="book">
+    <p>Every car is judged at <b>the mirror hour</b>: shop lights off, one cold lamp on, and you standing next to us. If you can still find a swirl, we go again.</p>
+    <a href="https://wa.me/?text=Hi%20Mirror%20Hour%20%E2%80%94%20I%E2%80%99d%20like%20to%20book%20a%20free%20paint%20inspection."><span>Book a free inspection</span><span>→</span></a>
+    <small>45 minutes in the dark bay. No charge, no hard sell.</small>
+  </div>
+</div>
+
+<section class="work" aria-labelledby="workH">
+  <div>
+    <h2 class="h2" id="workH">How deep<br>we <i>go</i></h2>
+    <p class="sub">Paint is measured before anything touches it. We remove the least clear coat that gets the mirror back, and we write down how much was left.</p>
+  </div>
+  <ul class="ladder">
+    <li><b>Gloss enhancement</b><span class="p">$290</span><span>One polish stage. Takes out light wash marring, keeps the most clear coat.</span><i class="lvl" style="--w:35%"><i></i></i></li>
+    <li><b>Two-stage correction</b><span class="p">$640</span><span>Cut, then refine. The swirls under the lamp in the hero: gone.</span><i class="lvl" style="--w:70%"><i></i></i></li>
+    <li><b>Ceramic, five years</b><span class="p">$1,100</span><span>Two-stage correction first, then the coating cured overnight in the bay.</span><i class="lvl" style="--w:100%"><i></i></i></li>
+    <li><b>Maintenance wash</b><span class="p">$90</span><span>Two-bucket, pH-neutral, dried with air. So the swirls don’t come back.</span><i class="lvl" style="--w:15%"><i></i></i></li>
+  </ul>
+</section>
+
+<div class="gallery">
+  <figure class="a"><img src="img/emerge.jpg" alt="Black supercar emerging from shadow under studio light" width="1800" height="1785" loading="lazy"><figcaption>After two stages, before the coating.</figcaption></figure>
+  <figure class="b"><img src="img/polish.jpg" alt="Detailer polishing a red car with a machine polisher" width="1800" height="3200" loading="lazy"><figcaption>Cut stage, Saturday.</figcaption></figure>
+  <figure class="c"><img src="img/detailer.jpg" alt="Detailer leaning over a panel with a polisher" width="1800" height="2250" loading="lazy"><figcaption>Kai checks every panel twice.</figcaption></figure>
+</div>
+</main>
+<footer class="foot">
+  <div class="big" aria-hidden="true">Mirror Hour</div>
+  <dl><dt>Bay</dt><dd>Bay 2, 40 Quarry Lane</dd><dt>Detailers</dt><dd>Kai Moreno, Sol Ibáñez</dd><dt>Hours</dt><dd>Mon–Sat 08:00–18:00 · inspections after dark</dd></dl>
+  <p class="note">Concept site. Mirror Hour is a fictional business, designed by Amity Luna Studio to show what a detailing website can do. Photography: Pexels; swirl marks are simulated.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var panel = document.getElementById('panel'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var foundEl = document.getElementById('found'), fixedEl = document.getElementById('fixed'), bar = document.getElementById('barFill'), hint = document.getElementById('hint');
+  // seeded random so the paint has the same scratches every visit
+  var seed = 7; function rnd(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var N = 6500, S = [];
+  for (var i = 0; i < N; i++) { var a = rnd() * Math.PI; S.push({ x: .04 + rnd() * .92, y: .2 + rnd() * .78, dx: Math.cos(a), dy: Math.sin(a), l: 3 + rnd() * 9, seen: false }); }
+  var GX = 24, GY = 34, polish = new Float32Array(GX * GY);
+  var lx = .5, ly = .55, user = false, down = false, last = 0, t0 = 0, seenCount = 0, R = 120;
+  function size(){ var r = panel.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); R = Math.max(110, r.width * .38); panel.style.setProperty('--r', R + 'px'); }
+  function cell(x, y){ var gx = Math.min(GX - 1, Math.max(0, Math.floor(x * GX))), gy = Math.min(GY - 1, Math.max(0, Math.floor(y * GY))); return gy * GX + gx; }
+  function draw(){
+    var W = cv.width, H = cv.height, d = W / panel.clientWidth, Rp = R * d;
+    ctx.clearRect(0, 0, W, H);
+    var px = lx * W, py = ly * H;
+    ctx.lineCap = 'round';
+    for (var i = 0; i < N; i++) {
+      var s = S[i], sx = s.x * W, sy = s.y * H, vx = sx - px, vy = sy - py, dist = Math.sqrt(vx * vx + vy * vy);
+      if (dist > Rp * 1.15 || dist < 2) continue;
+      var dot = Math.abs((vx * s.dx + vy * s.dy) / dist);          // swirls only flash when they run across the light — the hologram
+      var b = Math.pow(1 - dot, 16) * Math.pow(1 - dist / (Rp * 1.15), .7) * (1 - polish[cell(s.x, s.y)]);
+      if (b < .03) continue;
+      if (!s.seen && b > .25) { s.seen = true; seenCount++; }
+      ctx.strokeStyle = 'rgba(226,240,255,' + Math.min(1, b * 1.4).toFixed(3) + ')';
+      ctx.lineWidth = (.6 + .9 * b) * d;
+      var hl = s.l * d * (.6 + b);
+      ctx.beginPath(); ctx.moveTo(sx - s.dx * hl, sy - s.dy * hl); ctx.lineTo(sx + s.dx * hl, sy + s.dy * hl); ctx.stroke();
+    }
+  }
+  function stats(){
+    var sum = 0; for (var i = 0; i < polish.length; i++) sum += polish[i];
+    // only the painted area counts (top fifth of the photo is background)
+    var pct = Math.min(100, Math.round(sum / (polish.length * .62) * 100));
+    foundEl.textContent = (seenCount).toLocaleString('en-US'); fixedEl.innerHTML = pct + '<span style="font-family:var(--body);font-weight:300">%</span>'; bar.style.width = pct + '%';
+  }
+  function setLight(x, y){ lx = x; ly = y; panel.style.setProperty('--x', (x * 100) + '%'); panel.style.setProperty('--y', (y * 100) + '%'); }
+  function frame(t){
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+    if (!user) { t0 += dt; setLight(.5 + .3 * Math.sin(t0 * .55), .58 + .2 * Math.sin(t0 * .37 + 1)); }   // the lamp drifts on its own until you take it
+    if (user && down) {
+      // dwell polishes: cells under the lamp lose their swirls
+      var r = .09;
+      for (var gy = 0; gy < GY; gy++) for (var gx = 0; gx < GX; gx++) {
+        var cx = (gx + .5) / GX, cy = (gy + .5) / GY, ddx = (cx - lx) * panel.clientWidth, ddy = (cy - ly) * panel.clientHeight, dd = Math.sqrt(ddx * ddx + ddy * ddy) / (R * .9);
+        if (dd < 1) { var k = gy * GX + gx; polish[k] = Math.min(1, polish[k] + dt * .9 * (1 - dd)); }
+      }
+    }
+    draw(); stats();
+    requestAnimationFrame(frame);
+  }
+  function pos(e){ var r = panel.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
+  panel.addEventListener('pointerdown', function(e){ user = true; down = true; panel.setPointerCapture && panel.setPointerCapture(e.pointerId); var p = pos(e); setLight(p[0], p[1]); hint.style.opacity = 0; e.preventDefault(); });
+  panel.addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse' || down) { user = true; var p = pos(e); setLight(p[0], p[1]); hint.style.opacity = 0; } });
+  panel.addEventListener('pointerup', function(){ down = false; });
+  panel.addEventListener('pointercancel', function(){ down = false; });
+  panel.addEventListener('mouseenter', function(){ down = true; });
+  panel.addEventListener('mouseleave', function(){ down = false; user = false; });
+  addEventListener('resize', size); size();
+  if (reduce) { setLight(.55, .6); draw(); stats(); }
+  else requestAnimationFrame(frame);
+
+  if (!window.gsap || reduce) return;
+  gsap.registerPlugin(CustomEase, ScrollTrigger);
+  CustomEase.create('led', 'M0,0 C0.1,0.9 0.25,1 1,1');
+  gsap.from('.name span', { opacity: 0, letterSpacing: '.3em', duration: 1.4, ease: 'led', stagger: .12 });
+  gsap.utils.toArray('.ladder li').forEach(function(li, i){ gsap.from(li.querySelector('.lvl i'), { scaleX: 0, transformOrigin: '0 50%', duration: 1.2, ease: 'led', scrollTrigger: { trigger: li, start: 'top 88%' } }); });
+  gsap.utils.toArray('.gallery figure').forEach(function(f){ gsap.from(f, { clipPath: 'circle(0% at 50% 50%)', duration: 1.4, ease: 'led', scrollTrigger: { trigger: f, start: 'top 88%' } }); });
+  if (window.Lenis && !matchMedia('(pointer: coarse)').matches) { var lenis = new Lenis({ lerp: .12 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(function(t){ lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0); }
+})();
+</script>
+</body>
+</html>

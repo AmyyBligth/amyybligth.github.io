@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vesper Blade — barbers after dark (concept site)</title>
+<meta name="description" content="Vesper Blade: skin fades, razor work and late chairs until 22:00. A fictional concept site by Amity Luna Studio.">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%230B1220'/%3E%3Cpath d='M10 9 L24 40 L38 9' fill='none' stroke='%23E8ECF1' stroke-width='5'/%3E%3Ccircle cx='24' cy='40' r='4' fill='%236E1423'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1220;      /* ink navy ground */
+  --ink2:#121C30;     /* layered navy */
+  --ink3:#1B2740;
+  --steel:#E8ECF1;    /* steel-white type */
+  --steel2:#9AA6B8;   /* brushed steel */
+  --ox:#6E1423;       /* the one oxblood stripe */
+  --ox2:#8E1C30;
+  --pad:clamp(18px,4.8vw,64px);
+  --disp:'Antonio',Impact,sans-serif;
+  --body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--steel);-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ox);color:var(--steel)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.num{font-variant-numeric:tabular-nums}
+
+/* the oxblood stripe: one, running the full page */
+.stripe{position:absolute;top:0;bottom:0;left:calc(var(--pad) - 10px);width:5px;background:var(--ox);z-index:1;pointer-events:none}
+
+/* ---------- top ---------- */
+.top{position:relative;z-index:3;display:flex;align-items:center;gap:12px;padding:14px var(--pad) 4px calc(var(--pad) + 6px)}
+.mark{width:30px;height:30px;flex:none}
+.top .who{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.top .who small{display:block;font-family:var(--body);font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;color:var(--steel2);margin-top:3px}
+.clock{margin-left:auto;text-align:right;font-size:12.5px;line-height:1.3;color:var(--steel2)}
+.clock b{display:block;color:var(--steel);font-weight:600;font-size:13.5px}
+.clock .num{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.02em}
+
+/* ---------- hero ---------- */
+.hero{position:relative;z-index:2}
+.name{position:relative;font-family:var(--disp);font-weight:700;text-transform:uppercase;line-height:.82;letter-spacing:-.01em;font-size:clamp(62px,17.4vw,230px);padding:6px var(--pad) 10px calc(var(--pad) + 6px);white-space:nowrap;display:flex;gap:.16em;align-items:flex-end}
+.name span{display:inline-block;padding-bottom:.1em;margin-bottom:-.1em;background:linear-gradient(100deg,#c8d0db 0%,#f4f7fa 30%,#9aa6b8 48%,#eef2f6 62%,#c8d0db 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:temper 7s linear infinite}
+.name span:nth-child(2){animation-delay:-1.6s}
+@keyframes temper{from{background-position:120% 0}to{background-position:-120% 0}}
+.name .thin{font-weight:300;font-size:.26em;letter-spacing:.14em;line-height:1.1;color:var(--steel2);-webkit-text-fill-color:var(--steel2);background:none;animation:none;padding-bottom:.5em;writing-mode:vertical-rl;transform:rotate(180deg)}
+
+.chair{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#05080f;overflow:hidden;aspect-ratio:1800/2264}
+.chair img{position:absolute;inset:0;width:100%;height:100%}
+.chair .clean{filter:contrast(1.08) brightness(1.04)}
+.chair .rough{filter:blur(7px) brightness(.5) contrast(.9);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,transparent calc(var(--y,0%) - 1px),rgba(0,0,0,.55) calc(var(--y,0%) + 3%),#000 calc(var(--y,0%) + 11%));
+          mask-image:linear-gradient(180deg,transparent 0,transparent calc(var(--y,0%) - 1px),rgba(0,0,0,.55) calc(var(--y,0%) + 3%),#000 calc(var(--y,0%) + 11%))}
+.chair .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,.0),rgba(11,18,32,.55));mix-blend-mode:multiply;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent calc(var(--y,0%) + 2%),#000 calc(var(--y,0%) + 14%));mask-image:linear-gradient(180deg,transparent calc(var(--y,0%) + 2%),#000 calc(var(--y,0%) + 14%))}
+.edge{position:absolute;left:0;right:0;top:var(--y,0%);height:2px;margin-top:-1px;background:linear-gradient(90deg,rgba(232,236,241,0),#fff 18%,#fff 82%,rgba(232,236,241,0));box-shadow:0 0 14px 2px rgba(220,230,245,.55),0 0 2px #fff;pointer-events:none;opacity:var(--edgeOn,1)}
+.razor{position:absolute;left:0;right:0;top:var(--y,0%);height:0;z-index:4;pointer-events:none}
+.razor svg{position:absolute;right:-6%;top:-34px;width:84%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6));pointer-events:auto;cursor:grab;touch-action:none}
+.razor svg:active{cursor:grabbing}
+.razor .glint{animation:glint 2.6s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes glint{0%,30%{transform:translateX(-120px);opacity:0}45%{opacity:.9}70%,100%{transform:translateX(520px);opacity:0}}
+.chair figcaption{position:absolute;left:calc(var(--pad) + 6px);bottom:14px;z-index:3;font-size:12.5px;color:rgba(232,236,241,.8);text-shadow:0 1px 8px rgba(0,0,0,.8);pointer-events:none;max-width:60%}
+.hair{position:absolute;width:3px;height:1px;background:#d8dde4;pointer-events:none;z-index:3;border-radius:1px}
+.grip-hint{position:absolute;right:calc(var(--pad));top:calc(var(--y,0%) + 34px);z-index:4;font-size:12.5px;color:var(--steel);display:flex;gap:8px;align-items:center;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.9);transition:opacity .4s}
+.grip-hint svg{width:12px;height:26px}
+.grip-hint .tick{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+
+/* the tear-off slip */
+.slipzone{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 6px);height:168px;z-index:3}
+.stub{position:absolute;left:calc(var(--pad) + 6px);right:var(--pad);top:0;height:16px;background:var(--steel);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.slip{position:absolute;left:calc(var(--pad) + 6px);right:var(--pad);top:14px;background:var(--steel);color:var(--ink);padding:16px 18px 16px 18px;transform-origin:8% 0;
+  -webkit-mask:radial-gradient(circle 3.5px at 7px 0,transparent 98%,#000) -7px 0/14px 100% repeat-x;mask:radial-gradient(circle 3.5px at 7px 0,transparent 98%,#000) -7px 0/14px 100% repeat-x;
+  display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:end;box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
+.slip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ox)}
+.slip .k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#4b5567;grid-column:1/-1}
+.slip h2{font-family:var(--disp);font-weight:700;font-size:40px;line-height:.95;text-transform:uppercase;letter-spacing:.005em;grid-column:1/-1;white-space:nowrap}
+.slip .when{font-size:14px;color:#2b3445;line-height:1.35}
+.slip .when b{font-weight:600}
+.slip a.hold{grid-column:2;align-self:end;text-decoration:none;background:var(--ink);color:var(--steel);font-weight:600;font-size:14px;padding:12px 14px;position:relative;overflow:hidden;white-space:nowrap}
+.slip a.hold::before{content:"";position:absolute;inset:0;background:var(--ox);transform:translateX(-101%);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.slip a.hold:hover::before,.slip a.hold:focus-visible::before{transform:none}
+.slip a.hold span{position:relative}
+.lede{position:relative;z-index:2;padding:6px var(--pad) 0 calc(var(--pad) + 6px);font-size:17px;max-width:34ch;color:#cdd4de}
+.lede b{color:var(--steel);font-weight:600}
+.proof{position:relative;z-index:2;padding:12px var(--pad) 0 calc(var(--pad) + 6px);font-size:14px;color:var(--steel2);display:flex;gap:10px;align-items:baseline}
+.proof strong{font-family:var(--disp);font-size:26px;color:var(--steel);font-weight:700}
+
+/* ---------- cut list ---------- */
+section{position:relative;z-index:2}
+.h2{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(44px,12vw,120px);line-height:.94;letter-spacing:-.005em}
+.h2 i{font-style:normal;color:var(--steel2);font-weight:300}
+.cuts{padding:clamp(70px,12vw,150px) var(--pad) 40px calc(var(--pad) + 6px)}
+.cuts p.sub{color:var(--steel2);max-width:38ch;margin-top:12px}
+.list{list-style:none;margin-top:28px;border-top:1px solid var(--ink3)}
+.list li{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 0 16px;border-bottom:1px solid var(--ink3);overflow:hidden}
+.list li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--steel);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.list li:hover::after{transform:scaleX(1)}
+.list b{font-family:var(--disp);font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.list .p{font-family:var(--disp);font-weight:700;font-size:26px;line-height:1;font-style:normal}
+.list span{grid-column:1/-1;color:var(--steel2);font-size:14.5px;max-width:44ch}
+.list .t{font-size:12.5px;color:var(--steel2);letter-spacing:.06em}
+
+/* ---------- after dark ---------- */
+.dark{padding:clamp(60px,10vw,130px) 0 30px}
+.dark .wrap{padding:0 var(--pad) 0 calc(var(--pad) + 6px)}
+.frames{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:26px;padding:0 var(--pad) 0 calc(var(--pad) + 6px)}
+.frames figure{position:relative;margin:0}
+.frames img{width:100%;height:auto}
+.frames figcaption{font-size:12.5px;color:var(--steel2);margin-top:6px}
+.frames .a{grid-column:1/7}
+.frames .b{grid-column:1/4}
+.frames .c{grid-column:4/7;margin-top:46px}
+.hours{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px}
+.hours dt{color:var(--steel2)}
+.hours .late{color:var(--steel);font-weight:600}
+
+/* ---------- foot ---------- */
+.foot{background:var(--ink2);padding:56px var(--pad) 40px calc(var(--pad) + 6px);margin-top:50px}
+.foot .big{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(60px,18vw,200px);line-height:.82;color:var(--ink3);-webkit-text-stroke:1px #33405a}
+.foot dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:22px;font-size:15px}
+.foot dt{color:var(--steel2)}
+.note{font-size:12.5px;color:var(--steel2);margin-top:26px;padding-left:10px;border-left:2px solid var(--ox);max-width:60ch}
+
+@media (min-width:900px){
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;grid-template-rows:auto auto 1fr;column-gap:40px}
+  .name{grid-column:1/-1;font-size:clamp(120px,13vw,220px)}
+  .chair{grid-column:2;grid-row:2/4;max-height:calc(100vh - 60px);width:auto;justify-self:end;height:calc(100vh - 230px)}
+  .left{grid-column:1;grid-row:2}
+  .slipzone{max-width:600px;margin-top:20px}
+  .lede{font-size:24px;max-width:28ch;margin-top:10px}
+  .proof{font-size:16px}.proof strong{font-size:34px}
+  .frames{grid-template-columns:repeat(12,1fr);gap:18px}
+  .frames .a{grid-column:1/8}.frames .b{grid-column:8/13;margin-top:120px}.frames .c{grid-column:3/8;margin-top:0}
+  .cuts{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px}
+}
+@media (prefers-reduced-motion:reduce){
+  .name span,.razor .glint,.grip-hint .tick{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+
+<header class="top">
+  <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 8 L24 41 L39 8" fill="none" stroke="#E8ECF1" stroke-width="4.5" stroke-linejoin="miter"/><path d="M39 8 L45 5" stroke="#9AA6B8" stroke-width="3"/><circle cx="24" cy="41" r="4.2" fill="#6E1423"/></svg>
+  <div class="who">Vesper Blade<small>Barbers after dark · Lantern Row</small></div>
+  <div class="clock"><b>Open till 22:00</b>next chair <span class="num">19:40</span></div>
+</header>
+
+<main>
+<div class="hero">
+  <h1 class="name" aria-label="Vesper Blade"><span>Vesper</span><span>Blade</span></h1>
+
+  <figure class="chair" id="chair">
+    <img class="clean" src="img/hero.jpg" alt="A client in the chair after a high skin fade, curls left long on top" width="1800" height="2264">
+    <img class="rough" src="img/hero.jpg" alt="" aria-hidden="true" width="1800" height="2264">
+    <div class="tint" aria-hidden="true"></div>
+    <div class="edge" aria-hidden="true"></div>
+    <div class="razor" aria-hidden="false">
+      <svg id="razor" viewBox="0 0 420 70" role="slider" tabindex="0" aria-label="Drag the razor down the portrait" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <defs>
+          <linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F8FB"/><stop offset=".45" stop-color="#C3CBD6"/><stop offset=".55" stop-color="#8E99AA"/><stop offset="1" stop-color="#DDE3EA"/></linearGradient>
+          <linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A2A3C"/><stop offset="1" stop-color="#4E0D19"/></linearGradient>
+          <clipPath id="bc"><path d="M8 34 L250 34 L262 22 Q270 14 262 8 L40 8 Q20 8 8 34 Z"/></clipPath>
+        </defs>
+        <!-- blade: the bottom edge sits on the cut line -->
+        <path d="M8 34 L250 34 L262 22 Q270 14 262 8 L40 8 Q20 8 8 34 Z" fill="url(#bl)"/>
+        <path d="M8 34 L250 34" stroke="#fff" stroke-width="1.5"/>
+        <g clip-path="url(#bc)"><rect class="glint" x="0" y="0" width="34" height="40" fill="rgba(255,255,255,.85)" transform="skewX(-20)"/></g>
+        <path d="M60 14 L230 14" stroke="#7d8898" stroke-width="1" opacity=".6"/>
+        <!-- tang + pivot + scale -->
+        <path d="M262 8 L282 18 L266 26 Z" fill="#B6BFCB"/>
+        <rect x="276" y="10" width="140" height="20" rx="10" fill="url(#sc)"/>
+        <circle cx="285" cy="20" r="4" fill="#D7DDE5"/><circle cx="404" cy="20" r="3" fill="#D7DDE5"/>
+      </svg>
+    </div>
+    <div class="grip-hint" id="hint" aria-hidden="true"><svg viewBox="0 0 12 26"><path class="tick" d="M6 2 V20 M1 15 L6 21 L11 15" stroke="#E8ECF1" stroke-width="1.6" fill="none"/></svg>Drag the razor down</div>
+    <figcaption>Teo’s high skin fade, finished at 21:10 on a Thursday.</figcaption>
+  </figure>
+
+  <div class="left">
+    <div class="slipzone" id="slipzone">
+      <div class="stub" aria-hidden="true"></div>
+      <div class="slip" id="slip">
+        <span class="k">Chair 2 · tonight</span>
+        <h2>Book the chair</h2>
+        <span class="when"><b>19:40</b> with Teo · skin fade</span>
+        <a class="hold" href="https://wa.me/?text=Hi%20Vesper%20Blade%20%E2%80%94%20can%20I%20take%20the%2019%3A40%20chair%20with%20Teo%20tonight%3F" id="hold"><span>Hold it →</span></a>
+      </div>
+    </div>
+    <p class="lede">Fades, razor lines and hot towels <b>until ten at night</b>, for the people who work all day. Walk in after the gym; leave sharp.</p>
+    <p class="proof"><strong class="num">4.9</strong> on Google · 412 reviews · since 2017</p>
+  </div>
+</div>
+
+<section class="cuts" aria-labelledby="cutsH">
+  <div>
+    <h2 class="h2" id="cutsH">The cut<br><i>list</i></h2>
+    <p class="sub">Every chair is booked in 45-minute blocks so nobody waits under the lights. Prices include the hot towel and the neck shave.</p>
+  </div>
+  <ul class="list">
+    <li><b>Skin fade</b><em class="p num">$48</em><span>Foil-close at the bottom, blended by hand, finished with the straight razor.</span><span class="t">45 MIN</span></li>
+    <li><b>Scissor cut</b><em class="p num">$52</em><span>Length kept on top, shaped dry so it falls the way you actually wear it.</span><span class="t">45 MIN</span></li>
+    <li><b>Hot-towel shave</b><em class="p num">$45</em><span>Two towels, pre-shave oil, one pass with the grain, one against.</span><span class="t">40 MIN</span></li>
+    <li><b>Fade + beard</b><em class="p num">$68</em><span>The full chair: fade, beard sculpt, razor line on the cheeks.</span><span class="t">60 MIN</span></li>
+    <li><b>Line-up</b><em class="p num">$20</em><span>Between cuts. Edges and neck, ten minutes, no booking needed after 20:00.</span><span class="t">10 MIN</span></li>
+  </ul>
+</section>
+
+<section class="dark" aria-labelledby="darkH">
+  <div class="wrap">
+    <h2 class="h2" id="darkH">After<br><i>dark</i></h2>
+  </div>
+  <div class="frames">
+    <figure class="a"><img src="img/razor.jpg" alt="Straight razor on the cheek line of a bearded client" width="1800" height="1200" loading="lazy"><figcaption>The cheek line, one pass.</figcaption></figure>
+    <figure class="b"><img src="img/chair.jpg" alt="Restored red barber chair by the window" width="1800" height="2700" loading="lazy"><figcaption>Chair 2, the late one.</figcaption></figure>
+    <figure class="c"><img src="img/shave.jpg" alt="Hot-towel shave with a straight razor" width="1800" height="1200" loading="lazy"><figcaption>Hot towel, then the blade.</figcaption></figure>
+  </div>
+  <div class="wrap">
+    <dl class="hours">
+      <dt>Mon–Wed</dt><dd>12:00 – 21:00</dd>
+      <dt>Thu–Fri</dt><dd class="late">12:00 – 22:00</dd>
+      <dt>Sat</dt><dd>10:00 – 18:00</dd>
+      <dt>Sun</dt><dd>closed — the blades get honed</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="big" aria-hidden="true">Vesper</div>
+  <dl>
+    <dt>Chair</dt><dd>14 Lantern Row, Northside</dd>
+    <dt>Barbers</dt><dd>Teo Marchetti, Ade Bello</dd>
+    <dt>Book</dt><dd><a href="https://wa.me/?text=Hi%20Vesper%20Blade">WhatsApp the shop</a></dd>
+  </dl>
+  <p class="note">Concept site. Vesper Blade is a fictional business, designed by Amity Luna Studio to show what a barbershop website can do. Photography: Pexels.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var chair = document.getElementById('chair'), razor = document.getElementById('razor'), hint = document.getElementById('hint');
+  var slip = document.getElementById('slip');
+  var p = 0, torn = false, dragging = false;
+  var hasG = !!window.gsap;
+  if (hasG) { gsap.registerPlugin(CustomEase, ScrollTrigger); CustomEase.create('strop', 'M0,0 C0.12,0.72 0.24,1 1,1'); }
+
+  function set(v){
+    p = Math.max(0, Math.min(1, v));
+    chair.style.setProperty('--y', (p * 100).toFixed(2) + '%');
+    razor.setAttribute('aria-valuenow', Math.round(p * 100));
+    chair.style.setProperty('--edgeOn', p > .995 ? 0 : 1);
+    if (dragging) hint.style.opacity = 0;
+    if (p >= .97 && !torn) tear();
+  }
+  // hair dust falls off the edge while cutting
+  var lastDust = 0;
+  function dust(){
+    var now = performance.now(); if (now - lastDust < 28 || !hasG) return; lastDust = now;
+    var r = chair.getBoundingClientRect();
+    var b = document.createElement('i'); b.className = 'hair';
+    var x = r.width * (0.22 + Math.random() * 0.6);
+    b.style.left = x + 'px'; b.style.top = (r.height * p) + 'px';
+    b.style.transform = 'rotate(' + (Math.random() * 180) + 'deg)';
+    chair.appendChild(b);
+    gsap.to(b, { y: 40 + Math.random() * 90, x: (Math.random() - .5) * 40, rotation: '+=' + (Math.random() * 300), opacity: 0, duration: .9 + Math.random() * .6, ease: 'power1.in', onComplete: function(){ b.remove(); } });
+  }
+  function tear(){
+    torn = true;
+    if (!hasG || reduce) { slip.style.transform = 'translateY(10px) rotate(-3deg)'; return; }
+    var tl = gsap.timeline();
+    tl.to(slip, { rotation: 2.5, duration: .12, ease: 'power2.out' })
+      .to(slip, { y: 26, rotation: -4.5, duration: .75, ease: 'strop' })
+      .to(slip, { y: 18, rotation: -3, duration: .9, ease: 'sine.inOut' });
+    gsap.to('.razor svg', { xPercent: 70, opacity: 0, duration: .8, ease: 'strop', delay: .15 });
+    gsap.fromTo('.stub', { scaleY: 1 }, { scaleY: .55, transformOrigin: '50% 0', duration: .4, ease: 'strop' });
+  }
+  function yFrom(e){ var r = chair.getBoundingClientRect(); return (e.clientY - r.top) / r.height; }
+  var grabOffset = 0;
+  function down(e){ dragging = true; grabOffset = yFrom(e) - p; razor.setPointerCapture && razor.setPointerCapture(e.pointerId); e.preventDefault(); }
+  function move(e){ if (!dragging) return; var v = yFrom(e) - grabOffset; if (v > p) dust(); set(Math.max(p - .02, v)); }
+  function up(){ dragging = false; }
+  razor.addEventListener('pointerdown', down);
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  razor.addEventListener('keydown', function(e){ if (e.key === 'ArrowDown') { set(p + .08); e.preventDefault(); } if (e.key === 'ArrowUp') { set(p - .08); e.preventDefault(); } });
+
+  if (reduce) { set(1); }
+  else {
+    set(0.2);
+    // the razor breathes on the line while it waits — the concept moving at rest
+    if (hasG) gsap.to(razor, { y: 4, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  }
+  if (hasG && !reduce) {
+    gsap.from('.name span', { yPercent: 104, duration: 1.1, ease: 'strop', stagger: .09, clipPath: 'inset(0 0 100% 0)' });
+    gsap.from('.slip', { y: 30, opacity: 0, duration: .9, ease: 'strop', delay: .35 });
+    gsap.utils.toArray('.list li').forEach(function(li, i){
+      gsap.from(li, { clipPath: 'inset(0 100% 0 0)', duration: .9, ease: 'strop', scrollTrigger: { trigger: li, start: 'top 88%' }, delay: i * .04 });
+    });
+    gsap.utils.toArray('.frames figure').forEach(function(f){
+      gsap.from(f, { clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'strop', scrollTrigger: { trigger: f, start: 'top 85%' } });
+    });
+    if (window.Lenis && !matchMedia('(pointer: coarse)').matches) {
+      var lenis = new Lenis({ lerp: .12 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function(t){ lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0);
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stencil &amp; Thorn — one-of-one flash tattoo (concept site)</title>
+<meta name="description" content="Stencil & Thorn: every design on the wall is tattooed once. A fictional concept site by Amity Luna Studio.">
+<meta name="theme-color" content="#0B0A0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%230B0A0C'/%3E%3Cpath d='M24 4 L28 30 L24 44 L20 30 Z' fill='%23EEE6D3'/%3E%3Cpath d='M10 20 Q24 30 38 20' fill='none' stroke='%237A4FE0' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Karla:wght@400;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0B0A0C;
+  --black2:#151318;
+  --paper:#EEE6D3;     /* flash paper */
+  --paper2:#E2D8C0;
+  --violet:#7A4FE0;    /* stencil transfer violet */
+  --violet2:#A88BF0;
+  --ink:#141015;
+  --mute:#9C93A3;
+  --pad:clamp(18px,4.8vw,64px);
+  --bl:'Pirata One',serif;
+  --body:'Karla',system-ui,sans-serif;
+  --sheet:'Courier Prime',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--black);color:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:16.5px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--violet);color:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:2px dashed var(--violet2);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+
+/* thorn-vine rule */
+.thorn{display:block;width:100%;height:18px}
+.thorn path{fill:none;stroke:var(--violet);stroke-width:1.4}
+.thorn .t{fill:var(--violet);stroke:none}
+
+/* ---------- top ---------- */
+.top{display:flex;align-items:center;gap:10px;padding:14px var(--pad) 0}
+.top .open{font-family:var(--sheet);font-size:12px;color:var(--mute);letter-spacing:.02em}
+.top .open b{color:var(--paper);font-weight:700}
+.top .book{margin-left:auto;font-size:14px;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--violet);padding-bottom:2px}
+.name{font-family:var(--bl);font-weight:400;font-size:clamp(64px,19vw,210px);line-height:.86;letter-spacing:-.005em;padding:6px var(--pad) 0;color:var(--paper)}
+.name .amp{color:var(--violet);display:inline-block;transform:translateY(.04em)}
+.name .l2{display:block;padding-left:.9em}
+.tag{padding:2px var(--pad) 0;font-size:15px;color:var(--mute);max-width:36ch}
+.tag b{color:var(--paper);font-weight:600}
+
+/* ---------- arm stage ---------- */
+.arm{position:relative;margin-top:8px;aspect-ratio:1800/2400;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.arm > img{position:absolute;inset:0;width:100%;height:100%}
+.design{position:absolute;left:69%;top:49%;width:40%;transform:translate(-50%,-50%) rotate(36deg);mix-blend-mode:multiply;pointer-events:none;overflow:visible}
+.design .st path,.design .st circle{fill:none;stroke:#6a3fd6;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.design .lines path,.design .lines circle{fill:none;stroke:#050306;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.design .shade *{fill:#0a070c;stroke:none}
+.sheetpaper{position:absolute;left:69%;top:49%;width:50%;aspect-ratio:200/440;transform:translate(-50%,-50%) rotate(36deg);background:rgba(238,230,211,.86);box-shadow:0 26px 40px -10px rgba(0,0,0,.8);pointer-events:none;transform-origin:50% 50%}
+.sheetpaper svg{position:absolute;inset:8% 12%;width:76%;height:84%}
+.sheetpaper svg *{fill:none;stroke:var(--violet);stroke-width:1.8;stroke-linecap:round}
+.sheetpaper span{position:absolute;left:8px;top:6px;font-family:var(--sheet);font-size:10px;color:#5b4a80}
+.needle{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(122,79,224,.55),0 0 18px 6px rgba(168,139,240,.6);pointer-events:none;opacity:0}
+.press{position:absolute;left:calc(var(--pad));top:36%;flex-direction:column;align-items:flex-start;display:flex;align-items:center;gap:14px;pointer-events:none}
+.ring{width:74px;height:74px;flex:none}
+.ring circle{fill:none;stroke-width:3}
+.ring .bg{stroke:rgba(238,230,211,.18)}
+.ring .fg{stroke:var(--violet2);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring text{fill:var(--paper);font-family:var(--sheet);font-size:15px;font-weight:700;text-anchor:middle}
+.press p{font-size:14px;line-height:1.35;color:var(--paper);max-width:15ch}
+.press p small{display:block;color:var(--mute);font-family:var(--sheet);font-size:11.5px;margin-top:3px}
+.depth{position:absolute;left:var(--pad);top:22px;font-family:var(--sheet);font-size:12px;color:var(--mute);line-height:1.5;pointer-events:none}
+.depth b{display:block;font-family:var(--bl);font-weight:400;font-size:64px;line-height:.9;color:var(--paper)}
+.depth b small{font-size:.4em;color:var(--mute);margin-left:4px}
+.pulse{animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* claim */
+.claim{position:relative;margin:0 var(--pad);margin-top:-30px;background:var(--paper);color:var(--ink);padding:18px 18px 18px;z-index:3;transform:rotate(-1.2deg);box-shadow:0 20px 40px -14px rgba(0,0,0,.9)}
+.claim .tape{position:absolute;top:-11px;left:50%;width:90px;height:22px;margin-left:-45px;background:rgba(168,139,240,.55);transform:rotate(3deg)}
+.claim .no{font-family:var(--sheet);font-size:12.5px;color:#5b4a80}
+.claim h2{font-family:var(--bl);font-weight:400;font-size:40px;line-height:.95;margin:4px 0 6px}
+.claim p{font-size:15px;color:#3c3542}
+.claim .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.claim .price{font-family:var(--sheet);font-weight:700;font-size:20px}
+.claim a{background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;padding:12px 16px;position:relative;overflow:hidden}
+.claim a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--violet);transform:scaleX(.18);transform-origin:0 50%;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.claim a:hover::after{transform:scaleX(1)}
+.claim.inked .no::after{content:" · inked once — sheet retired";color:var(--violet)}
+
+/* ---------- wall ---------- */
+section{position:relative}
+.h2{font-family:var(--bl);font-weight:400;font-size:clamp(48px,13vw,130px);line-height:.88}
+.h2 em{font-style:normal;color:var(--violet)}
+.wall{padding:clamp(70px,12vw,140px) var(--pad) 30px}
+.wall .sub{color:var(--mute);max-width:40ch;margin-top:10px}
+.wallpic{margin-top:22px;position:relative}
+.wallpic img{width:100%}
+.wallpic figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.flash{list-style:none;margin-top:24px;background:var(--paper);color:var(--ink);padding:8px 16px;display:grid;grid-template-columns:1fr;transform:rotate(.6deg)}
+.flash li{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;gap:8px;padding:13px 0;border-bottom:1px dashed #b6a98d}
+.flash li:last-child{border-bottom:0}
+.flash .n{font-family:var(--sheet);font-weight:700;color:#5b4a80}
+.flash b{font-family:var(--bl);font-weight:400;font-size:25px;line-height:1}
+.flash .s{font-size:13.5px;color:#5d5560;grid-column:2}
+.flash .p{font-family:var(--sheet);font-weight:700;font-size:17px;grid-column:3;grid-row:1}
+.flash .gone b{text-decoration:line-through;text-decoration-color:var(--violet);text-decoration-thickness:2px;color:#8b8191}
+.flash .gone .p{color:#8b8191}
+
+/* ---------- paper to skin ---------- */
+.skin{padding:clamp(60px,10vw,120px) 0 20px}
+.skin .wrap{padding:0 var(--pad)}
+.trio{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:0 var(--pad);margin-top:24px}
+.trio figure{margin:0}
+.trio figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.trio figcaption b{color:var(--paper);font-family:var(--bl);font-weight:400;font-size:22px;display:block;line-height:1}
+.trio .a{grid-column:1/5}
+.trio .b{grid-column:3/7;margin-top:-30px}
+.trio .c{grid-column:1/6}
+
+.foot{padding:50px var(--pad) 40px;background:var(--black2);margin-top:60px}
+.foot .big{font-family:var(--bl);font-size:clamp(56px,16vw,180px);line-height:.85;color:#2a2530}
+.foot dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:20px;font-size:15px}
+.foot dt{color:var(--mute)}
+.note{font-size:12.5px;color:var(--mute);margin-top:24px;padding-left:10px;border-left:2px solid var(--violet);max-width:60ch}
+
+@media (min-width:900px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:50px;align-items:start}
+  .hero .copy{grid-column:1}
+  .arm{grid-column:2;grid-row:1/4;margin-top:0;height:100vh;width:75vh}
+  .claim{grid-column:1}
+  .claim{max-width:460px;margin-top:40px}
+  .wall{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+  .trio{grid-template-columns:repeat(12,1fr);gap:20px}
+  .trio .a{grid-column:1/6}.trio .b{grid-column:6/10;margin-top:90px}.trio .c{grid-column:10/13;margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <div class="copy">
+    <header class="top">
+      <span class="open">Flash day <b>Sat</b> · walk-ins from noon</span>
+      <a class="book" href="#claim">Claim #07</a>
+    </header>
+    <h1 class="name">Stencil <span class="amp">&amp;</span><span class="l2">Thorn</span></h1>
+    <p class="tag">Every design on our wall is tattooed <b>once</b>. When it’s on you, the sheet comes down.</p>
+  </div>
+
+  <figure class="arm" id="arm" aria-label="Press and hold the forearm to transfer flash #07 and ink it">
+    <img src="img/forearm.jpg" alt="A bare forearm against black, lit from above" width="1800" height="2400">
+    <svg class="design" id="design" viewBox="0 0 200 440" aria-hidden="true">
+      <g class="st" id="st"></g>
+      <g class="shade" id="shade" opacity="0"></g>
+      <g class="lines" id="lines"></g>
+    </svg>
+    <div class="sheetpaper" id="paper" aria-hidden="true"><span>#07</span><svg viewBox="0 0 200 440" id="paperArt"></svg></div>
+    <i class="needle" id="needle" aria-hidden="true"></i>
+    <div class="depth" aria-hidden="true">needle depth<b><span id="mm">0.0</span><small>mm</small></b></div>
+    <div class="press" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" id="ringFg" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"/><text x="40" y="45" id="pct">0%</text></svg>
+      <p id="pressLabel"><span class="pulse">Press and hold the arm</span><small>longer hold · deeper ink</small></p>
+    </div>
+  </figure>
+
+  <div class="claim" id="claim">
+    <i class="tape" aria-hidden="true"></i>
+    <span class="no">FLASH #07 · 9 cm · forearm</span>
+    <h2>Dagger &amp; thorn</h2>
+    <p>Drawn by Mara for this wall. One person gets it.</p>
+    <div class="row"><span class="price">$260</span><a href="https://wa.me/?text=Hi%20Stencil%20%26%20Thorn%20%E2%80%94%20I%E2%80%99d%20like%20to%20claim%20flash%20%2307%20(Dagger%20%26%20thorn%2C%209%20cm%2C%20forearm).">Claim it before Saturday</a></div>
+  </div>
+</div>
+
+<svg class="thorn" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true" style="margin-top:56px"><path d="M0 9 C40 0 60 18 100 9 S160 0 200 9 S260 18 300 9 S360 0 400 9"/><path class="t" d="M48 7 l6 -6 l-1 8z M148 8 l6 -7 l-1 8z M248 10 l6 6 l-7 -1z M348 8 l6 -7 l-1 8z"/></svg>
+
+<section class="wall" aria-labelledby="wallH">
+  <div>
+    <h2 class="h2" id="wallH">The <em>wall</em></h2>
+    <p class="sub">Twelve sheets up at a time, drawn in the shop by Mara and June. Crossed out means it lives on somebody now.</p>
+    <ul class="flash">
+      <li><span class="n">#03</span><b>Swallow pair</b><span class="p">$180</span><span class="s">6 cm each · collarbone</span></li>
+      <li class="gone"><span class="n">#05</span><b>Hannya, small</b><span class="p">$320</span><span class="s">inked 14 Nov</span></li>
+      <li><span class="n">#07</span><b>Dagger &amp; thorn</b><span class="p">$260</span><span class="s">9 cm · forearm</span></li>
+      <li><span class="n">#09</span><b>Night rose</b><span class="p">$220</span><span class="s">8 cm · anywhere flat</span></li>
+      <li class="gone"><span class="n">#11</span><b>Skull &amp; moon</b><span class="p">$240</span><span class="s">inked 2 Dec</span></li>
+    </ul>
+  </div>
+  <figure class="wallpic"><img src="img/flash-wall.jpg" alt="Flash sheets on a table under warm lamp light" width="1800" height="1200" loading="lazy"><figcaption>Sheets drying after the Friday drawing session.</figcaption></figure>
+</section>
+
+<svg class="thorn" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9 C40 18 60 0 100 9 S160 18 200 9 S260 0 300 9 S360 18 400 9"/><path class="t" d="M52 11 l6 6 l-7 -1z M152 9 l6 -7 l-1 8z M252 8 l6 -7 l-1 8z M352 11 l6 6 l-7 -1z"/></svg>
+
+<section class="skin" aria-labelledby="skinH">
+  <div class="wrap"><h2 class="h2" id="skinH">Paper to <em>skin</em></h2></div>
+  <div class="trio">
+    <figure class="a"><img src="img/stencil.jpg" alt="Violet stencil transfer sheets being prepared" width="1800" height="2700" loading="lazy"><figcaption><b>The transfer</b>Violet first, so you can see it before you commit.</figcaption></figure>
+    <figure class="b"><img src="img/linework.jpg" alt="Artist inking over a violet stencil on an arm" width="1800" height="1303" loading="lazy"><figcaption><b>The line</b>One pass, steady hand, no rushing.</figcaption></figure>
+    <figure class="c"><img src="img/artist.jpg" alt="Tattoo artist working in a dark studio" width="1800" height="2700" loading="lazy"><figcaption><b>The shade</b>Built slowly. Darker the longer we sit.</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="big" aria-hidden="true">Stencil &amp; Thorn</div>
+  <dl>
+    <dt>Studio</dt><dd>2F, 88 Varga Street</dd>
+    <dt>Artists</dt><dd>Mara Quint, June Okoye</dd>
+    <dt>Hours</dt><dd>Tue–Sat 12:00–20:00 · flash day Saturdays</dd>
+  </dl>
+  <p class="note">Concept site. Stencil &amp; Thorn is a fictional business, designed by Amity Luna Studio to show what a tattoo studio website can do. Photography: Pexels.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(function(){
+  // ---- flash #07: dagger through a thorn vine, with a rose at the guard ----
+  var LINES = [
+    'M100 18 a13 13 0 1 1 -0.1 0',                                  // pommel
+    'M89 44 L111 44 L109 118 L91 118 Z',                            // grip
+    'M91 60 L109 66 M91 76 L109 82 M91 92 L109 98 M91 106 L109 112', // wraps
+    'M38 126 Q30 118 40 112 Q52 118 62 120 L138 120 Q148 118 160 112 Q170 118 162 126 Q150 132 138 134 L62 134 Q50 132 38 126 Z', // guard
+    'M84 134 L116 134 L100 424 Z',                                  // blade
+    'M100 140 L100 400',                                            // ridge
+    'M100 180 m-34 0 a34 30 0 1 0 68 0 a34 30 0 1 0 -68 0',          // rose outer
+    'M100 178 c-14 -16 -30 -2 -22 12 c8 14 34 12 38 -4 c4 -16 -14 -22 -22 -12 c-8 10 4 18 10 10', // rose spiral
+    'M70 196 q-18 10 -22 28 q16 -2 26 -16', 'M130 196 q18 10 22 28 q-16 -2 -26 -16', // outer petals
+    'M66 230 C140 250 150 290 70 300 S40 350 132 360 S150 400 100 416', // thorn vine
+    'M98 238 l-8 -12 l12 6 M128 268 l12 -6 l-6 12 M84 300 l-12 -6 l12 -4 M112 352 l10 -8 l-2 12 M128 392 l12 2 l-10 8', // thorns
+    'M150 280 q22 -6 30 10 q-22 8 -30 -10 Z', 'M48 334 q-22 -4 -28 12 q20 6 28 -12 Z' // leaves
+  ];
+  var SHADE = [
+    '<path d="M100 134 L116 134 L100 424 Z" opacity=".9"/>',
+    '<path d="M100 18 a13 13 0 0 1 0 26 Z" opacity=".8"/>',
+    '<path d="M100 44 L111 44 L109 118 L100 118 Z" opacity=".75"/>',
+    '<path d="M66 180 a34 30 0 0 0 68 0 a34 30 0 0 1 -68 0" opacity=".85"/>',
+    '<ellipse cx="100" cy="182" rx="33" ry="28" opacity=".6"/>',
+    '<path d="M150 280 q22 -6 30 10 q-14 -2 -30 -10 Z" opacity=".9"/>',
+    '<path d="M48 334 q-22 -4 -28 12 q14 -6 28 -12 Z" opacity=".9"/>'
+  ];
+  var NS = 'http://www.w3.org/2000/svg';
+  var st = document.getElementById('st'), lines = document.getElementById('lines'), shade = document.getElementById('shade'), paperArt = document.getElementById('paperArt');
+  var inkPaths = [];
+  LINES.forEach(function(d){
+    [st, lines, paperArt].forEach(function(g){ var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); g.appendChild(p); if (g === lines) inkPaths.push(p); });
+  });
+  shade.innerHTML = SHADE.join('');
+  var lens = inkPaths.map(function(p){ return p.getTotalLength(); }), total = lens.reduce(function(a, b){ return a + b; }, 0);
+  inkPaths.forEach(function(p, i){ p.style.strokeDasharray = lens[i] + ' ' + lens[i]; p.style.strokeDashoffset = lens[i]; });
+
+  var arm = document.getElementById('arm'), design = document.getElementById('design'), paper = document.getElementById('paper'), needle = document.getElementById('needle');
+  var mm = document.getElementById('mm'), ring = document.getElementById('ringFg'), pct = document.getElementById('pct'), label = document.getElementById('pressLabel');
+  var claim = document.getElementById('claim');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var h = 0, holding = false, last = 0, HOLD = 4.2; // seconds of hold for full ink
+  var clamp = function(v){ return Math.max(0, Math.min(1, v)); };
+
+  function render(){
+    // phase A 0–.18 the paper presses down and peels away, leaving violet
+    var a = clamp(h / .18), b = clamp((h - .18) / .52), c = clamp((h - .7) / .3);
+    paper.style.opacity = (1 - a).toFixed(3);
+    paper.style.transform = 'translate(-50%,-50%) rotate(36deg) translateY(' + (-a * 40) + 'px) scale(' + (1 - .04 * Math.sin(Math.min(1, a * 2) * Math.PI)) + ')';
+    st.style.opacity = (a * (1 - .8 * c)).toFixed(3);
+    // phase B the needle draws the lines in order
+    var drawn = b * total, acc = 0, tip = null;
+    for (var i = 0; i < inkPaths.length; i++) {
+      var L = lens[i], d = clamp((drawn - acc) / L);
+      inkPaths[i].style.strokeDashoffset = (L * (1 - d)).toFixed(2);
+      if (d > 0 && d < 1) tip = inkPaths[i].getPointAtLength(L * d);
+      acc += L;
+    }
+    lines.style.strokeWidth = (3.2 + 2.6 * c).toFixed(2);
+    // phase C shading packs in
+    shade.setAttribute('opacity', Math.min(1, c * 1.1).toFixed(3));
+    if (tip && holding) {
+      var m = design.getScreenCTM(), r = arm.getBoundingClientRect();
+      var pt = design.createSVGPoint(); pt.x = tip.x; pt.y = tip.y; pt = pt.matrixTransform(m);
+      needle.style.left = (pt.x - r.left) + 'px'; needle.style.top = (pt.y - r.top) + 'px'; needle.style.opacity = 1;
+    } else needle.style.opacity = 0;
+    mm.textContent = (h * 1.5).toFixed(1);
+    ring.style.strokeDashoffset = (213.6 * (1 - h)).toFixed(1);
+    pct.textContent = Math.round(h * 100) + '%';
+    if (h >= 1 && !claim.classList.contains('inked')) {
+      claim.classList.add('inked');
+      label.innerHTML = 'Healed in three weeks.<small>#07 is yours</small>';
+      if (window.gsap && !reduce) gsap.fromTo(claim, { rotation: -1.2 }, { rotation: -3, y: -6, duration: .5, yoyo: true, repeat: 1, ease: 'sine.inOut' });
+    }
+  }
+  function loop(t){
+    var dt = last ? (t - last) / 1000 : 0; last = t;
+    if (holding && h < 1) { h = clamp(h + dt / HOLD); render(); }
+    requestAnimationFrame(loop);
+  }
+  arm.addEventListener('pointerdown', function(e){ holding = true; arm.setPointerCapture && arm.setPointerCapture(e.pointerId); e.preventDefault(); label.firstChild && label.firstChild.classList && label.firstChild.classList.remove('pulse'); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(ev){ arm.addEventListener(ev, function(){ holding = false; needle.style.opacity = 0; }); });
+  arm.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  arm.tabIndex = 0;
+  arm.addEventListener('keydown', function(e){ if (e.key === ' ' || e.key === 'Enter') { h = clamp(h + .12); render(); e.preventDefault(); } });
+
+  if (reduce) { h = 1; render(); }
+  else { render(); requestAnimationFrame(loop); }
+
+  if (window.gsap && !reduce) {
+    gsap.registerPlugin(CustomEase, ScrollTrigger);
+    CustomEase.create('needle', 'M0,0 C0.2,0.8 0.32,1 1,1');
+    // the transfer sheet floats over the arm while it waits
+    gsap.fromTo('.sheetpaper', { boxShadow: '0 26px 40px -10px rgba(0,0,0,.8)' }, { boxShadow: '0 40px 60px -14px rgba(0,0,0,.95)', duration: 1.8, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    gsap.from('.name', { clipPath: 'inset(0 100% 0 0)', duration: 1.2, ease: 'needle' });
+    gsap.from('.thorn path', { strokeDasharray: 600, strokeDashoffset: 600, duration: 2, ease: 'needle', scrollTrigger: { trigger: '.thorn', start: 'top 90%' } });
+    gsap.utils.toArray('.flash li').forEach(function(li, i){ gsap.from(li, { x: -16, opacity: 0, duration: .7, ease: 'needle', delay: i * .07, scrollTrigger: { trigger: '.flash', start: 'top 85%' } }); });
+    gsap.utils.toArray('.trio figure, .wallpic').forEach(function(f){ gsap.from(f, { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'needle', scrollTrigger: { trigger: f, start: 'top 88%' } }); });
+    if (window.Lenis && !matchMedia('(pointer: coarse)').matches) { var lenis = new Lenis({ lerp: .12 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(function(t){ lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0); }
+  }
+})();
+</script>
+</body>
+</html>
